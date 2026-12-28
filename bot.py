@@ -1,3 +1,4 @@
+from live_ota import fetch_live_ota
 import os, json, re, asyncio, requests
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, filters, ContextTypes
@@ -104,8 +105,23 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
         kb = [[InlineKeyboardButton(f"{n} [{code}]", callback_data=f"dev_{code}")] for n, code in DEVICES.get(q.data[4:], [])] + [[InlineKeyboardButton("<< Back", callback_data="menu")]]
         await q.edit_message_text("Select your device model:", reply_markup=InlineKeyboardMarkup(kb))
     elif q.data.startswith("dev_"):
-        m = await q.edit_message_text(f"Fetching {q.data[4:]}...")
-        await send_link(q.message.chat_id, c, q.data[4:], m)
+        code = q.data[4:]
+        kb = InlineKeyboardMarkup([
+            [InlineKeyboardButton("🇨🇳 China (CN)", callback_data=f"qry_{code}_CN"), InlineKeyboardButton("🌍 Global (GLO)", callback_data=f"qry_{code}_GLO")],
+            [InlineKeyboardButton("🇪🇺 Europe (EU)", callback_data=f"qry_{code}_EU"), InlineKeyboardButton("🇮🇳 India (IN)", callback_data=f"qry_{code}_IN")],
+            [InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")]
+        ])
+        await q.edit_message_text(f"Selected Model: {code}\nSelect Target Region:", reply_markup=kb)
+    elif q.data.startswith("qry_"):
+        _, code, reg = q.data.split("_")
+        await q.edit_message_text(f"⏳ Querying OPPO Server ({code} - {reg})...")
+        db = load_json(DB_FILE, {})
+        if code not in db:
+            res = await asyncio.to_thread(fetch_live_ota, code, reg)
+            if res:
+                db[code] = {"url": res["url"], "ver": f"{res["ver"]} ({res["size"]})", "source": "live"}
+                save_json(DB_FILE, db)
+        await send_link(q.message.chat_id, c, code, q.message)
     elif q.data.startswith("req_"):
         model = q.data[4:]
         user = q.from_user

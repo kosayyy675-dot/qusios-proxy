@@ -32,30 +32,20 @@ def ask_gemini(prompt):
     if not key: return "NO_KEY"
     base = "https://generativelanguage.googleapis." + "com/v1beta/"
     sys_prompt = "You are the official AI assistant for OS channel (@os_to_update), an expert in OPPO & Realme devices and ColorOS / Realme UI. Reply concisely in the exact language the user speaks (Algerian Darija, Arabic, or English): "
-    models = ["models/gemini-flash-lite-latest", "models/gemini-flash-latest", "models/gemini-pro-latest", "models/gemma-3-27b-it", "models/gemma-3-12b-it"]
-    try:
-        ms = requests.get(f"{base}models?key={key}", timeout=8).json().get("models", [])
-        bad = ("audio", "image", "tts", "exp", "thinking", "vision", "2.0", "2.5", "embedding")
-        dyn = [m["name"] for m in ms if "generateContent" in m.get("supportedGenerationMethods", []) and not any(b in m["name"] for b in bad)]
-        models = list(dict.fromkeys(dyn + models))
-    except Exception:
-        pass
-    for target in models[:6]:
+    last_err = "UNKNOWN"
+    for target in ["models/gemini-flash-lite-latest", "models/gemini-flash-latest", "models/gemma-3-27b-it", "models/gemini-pro-latest"]:
         try:
             r = requests.post(f"{base}{target}:generateContent?key={key}", json={"contents": [{"parts": [{"text": sys_prompt + prompt}]}]}, timeout=20)
             if r.status_code == 200:
                 return r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-        except Exception:
-            pass
-    return "ERR"
+            last_err = f"{r.status_code}: {r.text[:80]}"
+        except Exception as e:
+            last_err = str(e)[:80]
+    return f"ERR ({last_err})"
 
 def detect_model(text):
-    m = re.search(r"\b(PJ|PH|PG|PF|PE|PK|CPH|RMX)[A-Z0-9]{3,6}\b", text.upper())
-    if m:
-        cat = load_json(CATALOG_FILE, {})
-        return m.group(0)
-    res = ask_gemini("Reply ONLY with exact OPPO/Realme model code (like PJY110 or CPH2637) or NONE: " + text).upper()
-    return res if re.match(r"^(PJ|PH|PG|PF|PE|PK|CPH|RMX)[A-Z0-9]{3,6}$", res) else "NONE"
+    m = re.search(r"\b(PJ|PH|PG|PF|PE|PK|CPH|RMX|NE|LE|KB|IN|DN|MT|IV)[A-Z0-9]{3,6}\b", text.upper())
+    return m.group(0) if m else "NONE"
 
 def main_kb():
     return InlineKeyboardMarkup([
@@ -136,7 +126,7 @@ async def on_msg(u: Update, c: ContextTypes.DEFAULT_TYPE):
         await send_link(u.message.chat_id, c, code, m)
     else:
         ans = await asyncio.to_thread(ask_gemini, u.message.text.strip())
-        await m.edit_text("Set GEMINI_KEY in Render first." if ans == "NO_KEY" else ("AI service busy, try again." if ans == "ERR" else ans[:4000]))
+        await m.edit_text("Set GEMINI_KEY in Render first." if ans == "NO_KEY" else (ans[:4000]))
 
 def main():
     app = Application.builder().token(TELEGRAM_TOKEN).connect_timeout(30).read_timeout(30).build()

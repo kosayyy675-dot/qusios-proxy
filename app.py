@@ -3,6 +3,11 @@ from flask import Flask, request, Response, stream_with_context
 
 app = Flask(__name__)
 
+import subprocess, threading
+def run_tg_bot():
+    subprocess.run(["python", "bot.py"])
+threading.Thread(target=run_tg_bot, daemon=True).start()
+
 @app.route("/")
 def home():
     return "qusiOS Direct OTA Proxy is Active!"

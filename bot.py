@@ -1,5 +1,6 @@
 from ver_manager import get_versions, save_version, sync
-from ota_fetch import regions, package_name, base_code, supported_models, android_versions, valid_start, status_of
+from ota_fetch import regions, package_name, base_code, supported_models, android_versions, valid_start, status_of, manual_query
+import discovery
 from live_ota import fetch_live_ota_status
 import os, json, re, asyncio, requests, datetime
 from urllib.parse import quote
@@ -258,6 +259,7 @@ def page_kb(n):
 def main_kb():
     return InlineKeyboardMarkup([
         [InlineKeyboardButton("✅ الأجهزة المؤكدة", callback_data="verified")],
+        [InlineKeyboardButton("🔧 استعلام يدوي", callback_data="manual")],
         [InlineKeyboardButton("📱 OPPO", callback_data="cat_OPPO"), InlineKeyboardButton("⚡ realme", callback_data="cat_REALME")],
         [InlineKeyboardButton("➕ OnePlus", callback_data="cat_ONEPLUS"), InlineKeyboardButton("📋 كل الأجهزة", callback_data="all_0")],
         [InlineKeyboardButton("🔎 بحث عن هاتف", callback_data="search"), InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help")],
@@ -323,8 +325,37 @@ STATUS_TEXT = {
     "network_error": "تعذر الاتصال بخادم الشركة. حاول بعد قليل.",
     "server_error": "رد خادم الشركة بخطأ أو برد غير صالح. هذا لا يعني عدم وجود تحديث.",
     "unsupported": "لا يوجد ملف استعلام لهذا الطراز أو المنطقة أو الإصدار في مكتبة oplus-ota.",
-    "version_unverified": "أعاد الخادم حزمة دون تحديد إصدار Android بشكل يمكن التحقق منه؛ لم أعرضها لتجنب اقتراح تحديث غير متوافق. أرسل رقم البناء الكامل أو أعد المحاولة لاحقاً.",
 }
+
+QUERY_HELP = ("🔧 استعلام يدوي (أي هاتف):\n\n/query MODEL REGION OTA_VERSION\n\n"
+              "مثال الصيغة:\n/query CPH0000 GLO CPH0000_11.F.00_0000_000000000000\n\n"
+              "انسخ OTA Version من معلومات هاتفك. المناطق: CN, GLO, EU, IN وغيرها.")
+
+async def query_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
+    track_user(u.effective_user.id)
+    if not await check_sub(c.bot, u.effective_user.id):
+        await u.message.reply_text("⚠️ اشترك في قناة التحديثات أولاً:", reply_markup=sub_kb())
+        return
+    if len(c.args) != 3:
+        await u.message.reply_text(QUERY_HELP)
+        return
+    model, reg, build = (a.upper() for a in c.args)
+    m = await u.message.reply_text("⏳ أسأل خادم الشركة...")
+    status, p = await asyncio.to_thread(manual_query, model, reg, build)
+    if status == "bad_input":
+        await m.edit_text(QUERY_HELP)
+        return
+    try:
+        discovery.record(model, reg, status, [p] if p else [])
+    except Exception:
+        pass
+    if status != "ok":
+        await m.edit_text(STATUS_TEXT.get(status, STATUS_TEXT["server_error"]))
+        return
+    base = os.environ.get("PUBLIC_BASE_URL", "https://qusios-proxy.onrender.com").rstrip("/")
+    kb = InlineKeyboardMarkup([[InlineKeyboardButton("⬇️ تحميل", url=base + "/dl?url=" + quote(p.url, safe=""))], [MENU]])
+    await m.edit_text(f"📦 {model} - {reg}\n{p.version}\nBuild: {p.ota_version}\n{p.android}\n"
+                      f"Security patch: {p.security_patch}\nالحجم: {p.size / 2**30:.2f} GB\nMD5: {p.md5}", reply_markup=kb)
 
 async def send_link(msg, code, reg, current, live=None, status="no_update", build=None):
     title = f"📦 {dev_name(code)} ({code}) - {reg}\nنظامك الحالي: {os_label(code, current)}"
@@ -412,6 +443,8 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
         c.user_data.pop("pending_ota_query", None)
         c.user_data.pop("awaiting_model_search", None)
         await q.edit_message_text("Select a series or send any phone name / question:", reply_markup=main_kb())
+    elif q.data == "manual":
+        await q.edit_message_text(QUERY_HELP, reply_markup=InlineKeyboardMarkup([[MENU]]))
     elif q.data == "verified":
         await q.edit_message_text(f"أجهزة رد سيرفرها بتحديث فعلي ({len(VERIFIED)} طرازا):", reply_markup=verified_brands_kb())
     elif q.data.startswith("vlist_"):
@@ -454,11 +487,9 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
         prompt = (
             f"📦 {dev_name(code)} ({code}) — {reg}\n\n"
             "لأفضل مسار تحديث، أرسل قيمة OTA Version الحالية كاملة من معلومات النظام، "
-            f"ويجب أن تبدأ بـ `{base_code(code)}_` وتحتوي على رقم البناء كاملاً.\n"
-            f"مهم: اخترت {os_label(code, int(cur))}؛ يجب أن يكون البناء المرسل من هذا الإصدار الحالي. "
-            "لن أعرض حزمة Android أقدم من الإصدار الذي اخترته.\n\n"
-            "إذا لم تكن تعرف رقم البناء، اضغط على زر الاستعلام العام؛ سيستخدم ملف تعريف OTA "
-            "المطابق للإصدار المختار، وقد لا يعرض كل التحديثات الوسيطة الخاصة ببنائك تحديداً."
+            f"ويجب أن تبدأ بـ `{base_code(code)}_` وتحتوي على رقم البناء كاملاً.\n\n"
+            "إذا لم تكن تعرفها، اضغط على زر الاستعلام العام؛ سيستخدم نقطة البداية الموجودة في كتالوج OTA، "
+            "وقد لا يعرض كل التحديثات الوسيطة الخاصة ببنائك تحديداً."
         )
         rows = [
             [InlineKeyboardButton("استخدم الاستعلام العام", callback_data=f"auto_{code}_{reg}_{cur}")],
@@ -552,6 +583,7 @@ def main():
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("stats", stats_cmd))
     app.add_handler(CommandHandler("add", add_cmd))
+    app.add_handler(CommandHandler("query", query_cmd))
     app.add_handler(CommandHandler("resetai", reset_ai))
     app.add_handler(CallbackQueryHandler(on_btn))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_msg))

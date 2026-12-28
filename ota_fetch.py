@@ -198,9 +198,6 @@ def check_chain(code, region, current_android=None, from_ota_version=None, max_s
 def _walk(variant, model, region, current_android, start, limit):
     chain, seen, current = [], {start}, start
     android = int(current_android or variant.android)
-    # The selected Android generation is a hard lower bound for this chain.
-    # Never fall back to an older catalog profile after a server response.
-    minimum_android = android
     for _ in range(limit):
         try:
             package = _query_with_retry(variant.product, current, variant.server,
@@ -221,24 +218,16 @@ def _walk(variant, model, region, current_android, start, limit):
         old_key, new_key = build_key(current), build_key(new)
         if old_key and new_key and new_key <= old_key:
             break  # never offer the same or an older build
-
-        returned = _android_number(_get(package, "android", ""))
-        if not returned:
-            log.warning("Rejecting OTA offer for %s/%s: Android version is not stated", model, region)
-            return ("ok" if chain else "version_unverified"), chain
-        if returned < minimum_android:
-            log.warning("Rejecting older OTA offer for %s/%s: selected Android %s, offer Android %s",
-                        model, region, minimum_android, returned)
-            return ("ok" if chain else "no_update"), chain
-        if not vendor_url(str(_get(package, "url", "") or "")):
+        offered = _android_number(package.android)
+        if current_android and offered and offered < int(current_android):
+            break  # never offer an older Android than the phone runs
+        if not vendor_url(str(package.url or "")):
             return ("ok" if chain else "server_error"), chain
-
         chain.append(package)
         seen.add(new)
         current = new
-        if returned != android:
-            # A newer major release may be followed only through its own
-            # matching query profile. Keep the original lower bound fixed.
+        returned = _android_number(package.android)
+        if returned and returned != android:
             nxt = _select_variant(model, region, returned)
             if nxt is None:
                 break
@@ -253,6 +242,34 @@ def fetch_update_chain(code, region, current_android=None, from_ota_version=None
 def latest(code: str, region: str, current_android: int | None = None):
     chain = fetch_update_chain(code, region, current_android=current_android, max_steps=1)
     return chain[0] if chain else None
+
+
+LETTER_ANDROID = {"A": 13, "C": 14, "F": 15, "H": 16}
+
+
+def manual_query(model, region, ota_version):
+    """Query any model with a real build read from the phone. Returns (status, package)."""
+    model, region = model.strip().upper(), region.strip().upper()
+    ota_version = ota_version.strip().upper()
+    if region not in catalog.REGIONS or not valid_start(model, region, ota_version) or not build_key(ota_version):
+        return "bad_input", None
+    nv, server = catalog.REGIONS[region]
+    android = LETTER_ANDROID.get(build_key(ota_version)[1], 16)
+    try:
+        p = _query_with_retry(model, ota_version, server, nv, android, "manual")
+    except OtaError as exc:
+        none = "no update" in str(exc) or "check failed" in str(exc)
+        return ("no_update" if none else "server_error"), None
+    except httpx.HTTPError:
+        return "network_error", None
+    except Exception:
+        log.exception("Manual query failed")
+        return "server_error", None
+    new = build_key(p.ota_version)
+    offered = _android_number(p.android)
+    if (new and new <= build_key(ota_version)) or (offered and offered < android):
+        return "no_update", None
+    return ("ok", p) if vendor_url(str(p.url or "")) else ("server_error", None)
 
 
 def status_of(code: str) -> str:

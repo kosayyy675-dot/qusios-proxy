@@ -79,4 +79,15 @@ class T(unittest.TestCase):
             self.assertEqual(len(kb) - 1, len(bot.VERIFIED[c]["regions"]), c)
             self.assertLessEqual(len(f"ver_{c}_GLO_16".encode()), 64)
 
+    def test_no_android_downgrade(self):
+        with mock.patch.object(of, "query", return_value=pkg(S, "Android 13")):
+            self.assertEqual(self.chain(), ("no_update", []))
+
+    def test_manual_query_any_model(self):
+        old, new = "CPH9999_11.F.01_0001_202501010000", "CPH9999_11.H.01_0001_202601010000"
+        with mock.patch.object(of, "query", return_value=pkg(new, "Android 16")) as q:
+            self.assertEqual(of.manual_query("CPH9999", "EU", old)[0], "ok")
+            self.assertEqual(q.call_args.args[4], 15)
+        self.assertEqual(of.manual_query("CPH9999", "EU", "junk")[0], "bad_input")
+
 unittest.main()

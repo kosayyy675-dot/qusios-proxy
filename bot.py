@@ -48,9 +48,9 @@ def detect_model(text):
 
 def main_kb():
     return InlineKeyboardMarkup([
-        [InlineKeyboardButton("📱 OPPO Devices", callback_data="brand_OPPO"), InlineKeyboardButton("⚡ Realme Devices", callback_data="brand_REALME")],
-        [InlineKeyboardButton("🗂️ Browse All 292 Models", callback_data="all_0")],
-        [InlineKeyboardButton("📘 Local Install Guide", callback_data="help"), InlineKeyboardButton("📢 Join Channel", url=f"https://t." f"me/{CHANNEL_USER}")]
+        [InlineKeyboardButton("📱 هواتف OPPO", callback_data="brand_OPPO"), InlineKeyboardButton("⚡ هواتف Realme", callback_data="brand_REALME")],
+        [InlineKeyboardButton("🗂️ كل الطرازات (292 موديل)", callback_data="all_0")],
+        [InlineKeyboardButton("📘 طريقة التثبيت اليدوي", callback_data="help"), InlineKeyboardButton("📢 قناتنا الرسمية", url=f"https://t." f"me/{CHANNEL_USER}")]
     ])
 
 async def start(u: Update, c: ContextTypes.DEFAULT_TYPE):
@@ -82,8 +82,8 @@ async def send_link(cid, ctx, model, msg):
         raw_u, v = db[model]["url"], db[model]["ver"]
         u = "https://qusios-proxy.onrender." + "com/dl?url=" + raw_u
         kb = InlineKeyboardMarkup([
-            [InlineKeyboardButton("⬇️ Download Full OTA (.zip)", url=u)],
-            [InlineKeyboardButton("📘 Install Guide", callback_data="help"), InlineKeyboardButton("🏠 Main Menu", callback_data="menu")]
+            [InlineKeyboardButton("⬇️ تيليشارجي ديراكت (.zip)", url=u)],
+            [InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")]
         ])
         card = (
             f"📦 **Official OTA Package Found**\n"
@@ -98,8 +98,8 @@ async def send_link(cid, ctx, model, msg):
         await msg.edit_text(card, reply_markup=kb, parse_mode="Markdown")
     else:
         kb = InlineKeyboardMarkup([
-            [InlineKeyboardButton("📩 Request This Firmware from Admin", callback_data=f"req_{model}")],
-            [InlineKeyboardButton("🏠 Main Menu", callback_data="menu")]
+            [InlineKeyboardButton("📩 اطلب هاد التحديث من الأدمن", callback_data=f"req_{model}")],
+            [InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")]
         ])
         card = (
             f"🔍 **Model:** `{model}` ({reg})\n\n"
@@ -117,8 +117,8 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
     elif q.data.startswith("brand_"):
         b = q.data.split("_")[1]
         kb = InlineKeyboardMarkup([
-            [InlineKeyboardButton("🇨🇳 China Region (CN)", callback_data=f"reg_{b}_CN")],
-            [InlineKeyboardButton("🌍 Global / International (GLO)", callback_data=f"reg_{b}_GLO")],
+            [InlineKeyboardButton("🇨🇳 النسخة الصينية (CN)", callback_data=f"reg_{b}_CN")],
+            [InlineKeyboardButton("🌍 النسخة العالمية (Global)", callback_data=f"reg_{b}_GLO")],
             [InlineKeyboardButton("<< Back", callback_data="menu")]
         ])
         await q.edit_message_text(f"Step 2: Select **{b}** firmware region:", reply_markup=kb, parse_mode="Markdown")
@@ -126,7 +126,7 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
         key = q.data[4:]
         devs = POPULAR.get(key, [])
         kb = [[InlineKeyboardButton(f"{n} [{code}]", callback_data=f"dev_{code}")] for n, code in devs]
-        kb.append([InlineKeyboardButton("🗂️ Browse All 292 Models", callback_data="all_0")])
+        kb.append([InlineKeyboardButton("🗂️ كل الطرازات (292 موديل)", callback_data="all_0")])
         kb.append([InlineKeyboardButton("<< Back", callback_data=f"brand_{key.split("_")[0]}")])
         await q.edit_message_text("Step 3: Select your exact model:", reply_markup=InlineKeyboardMarkup(kb))
     elif q.data.startswith("all_"):

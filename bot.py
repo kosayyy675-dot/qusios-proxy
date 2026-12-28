@@ -49,9 +49,9 @@ def detect_model(text):
 
 def main_kb():
     return InlineKeyboardMarkup([
-        [InlineKeyboardButton("OPPO A Series", callback_data="cat_OPPO_A"), InlineKeyboardButton("OPPO Reno Series", callback_data="cat_OPPO_RENO")],
-        [InlineKeyboardButton("Realme Devices", callback_data="cat_REALME_DZ")],
-        [InlineKeyboardButton("Local Install Guide", callback_data="help"), InlineKeyboardButton("Join Channel", url=f"https://t." f"me/{CHANNEL_USER}")]
+        [InlineKeyboardButton("📱 OPPO A Series", callback_data="cat_OPPO_A"), InlineKeyboardButton("✨ OPPO Reno Series", callback_data="cat_OPPO_RENO")],
+        [InlineKeyboardButton("⚡ Realme Devices", callback_data="cat_REALME_DZ")],
+        [InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), InlineKeyboardButton("📢 قناتنا @os_to_update", url=f"https://t." f"me/{CHANNEL_USER}")]
     ])
 
 async def start(u: Update, c: ContextTypes.DEFAULT_TYPE):
@@ -83,14 +83,14 @@ async def send_link(cid, ctx, model, msg):
         raw_u, v = db[model]["url"], db[model]["ver"]
         u = "https://qusios-proxy.onrender." + "com/dl?url=" + raw_u
         kb = InlineKeyboardMarkup([
-            [InlineKeyboardButton("Direct Download Link", url=u)],
-            [InlineKeyboardButton("Install Guide", callback_data="help"), InlineKeyboardButton("Main Menu", callback_data="menu")]
+            [InlineKeyboardButton("⬇️ تيليشارجي ديراكت (.zip)", url=u)],
+            [InlineKeyboardButton("Install Guide", callback_data="help"), InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")]
         ])
         await msg.edit_text(f"Firmware Ready!\n\nModel: {model}\nVersion: {v}\n\nClick below to start direct download:", reply_markup=kb)
     else:
         kb = InlineKeyboardMarkup([
-            [InlineKeyboardButton("Request This Firmware from Admin", callback_data=f"req_{model}")],
-            [InlineKeyboardButton("Main Menu", callback_data="menu")]
+            [InlineKeyboardButton("📩 اطلب التحديث من الأدمن", callback_data=f"req_{model}")],
+            [InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")]
         ])
         await msg.edit_text(f"Model: {model}\n\nThis firmware is not cached yet.\nTap below to request it from Admin:", reply_markup=kb)
 

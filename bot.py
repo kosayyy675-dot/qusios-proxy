@@ -141,8 +141,15 @@ async def is_sub(bot, uid):
     except Exception:
         return True
 
+async def check_sub(b,u):
+ if str(u)==str(ADMIN_ID):return True
+ try:return (await b.get_chat_member(f"@{CHANNEL_USER}",u)).status in ("member","administrator","creator")
+ except:return True
+def sub_kb():return InlineKeyboardMarkup([[InlineKeyboardButton("📢 اشترك في القناة @os_to_update",url=f"https://t." f"me/{CHANNEL_USER}")],[InlineKeyboardButton("✅ تحققت من الاشتراك",callback_data="chk_sub")]])
 async def start(u: Update, c: ContextTypes.DEFAULT_TYPE):
     track_user(u.effective_user.id)
+    if not await check_sub(c.bot,u.effective_user.id):await u.message.reply_text("⚠️ لازم تشترك في قناتنا الرسمية أولاً باه تستعمل البوت:",reply_markup=sub_kb());return
+
     if not await is_sub(c.bot, u.effective_user.id):
         kb = InlineKeyboardMarkup([[InlineKeyboardButton("📢 اشترك في القناة أولاً", url=f"https://t.me{CHANNEL_USER}")]])
         await u.message.reply_text("⚠️ باش تستعمل البوت وتتيليشارجي التحديثات مجاناً، لازم تشترك في قناتنا الرسمية أولاً ثم ابعث /start:", reply_markup=kb)
@@ -240,6 +247,8 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
 
 async def on_msg(u: Update, c: ContextTypes.DEFAULT_TYPE):
     track_user(u.effective_user.id)
+    if not await check_sub(c.bot,u.effective_user.id):await u.message.reply_text("⚠️ لازم تشترك في قناتنا الرسمية أولاً باه تستعمل البوت:",reply_markup=sub_kb());return
+
     if not await is_sub(c.bot, u.effective_user.id):
         kb = InlineKeyboardMarkup([[InlineKeyboardButton("📢 اشترك في القناة أولاً", url=f"https://t.me{CHANNEL_USER}")]])
         await u.message.reply_text("⚠️ باش تستعمل البوت وتتيليشارجي التحديثات مجاناً، لازم تشترك في قناتنا الرسمية أولاً ثم ابعث /start:", reply_markup=kb)

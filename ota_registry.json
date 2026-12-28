@@ -142,27 +142,27 @@
   "CPH2411:IN": {
     "state": "inconclusive",
     "last_status": "server_error",
-    "checked_at": 1798495927
+    "checked_at": 1798497104
   },
   "CPH2413:IN": {
     "state": "inconclusive",
     "last_status": "server_error",
-    "checked_at": 1798495929
+    "checked_at": 1798497105
   },
   "CPH2415:EU": {
     "state": "inconclusive",
     "last_status": "server_error",
-    "checked_at": 1798496231
+    "checked_at": 1798497485
   },
   "CPH2423:IN": {
     "state": "inconclusive",
     "last_status": "server_error",
-    "checked_at": 1798495932
+    "checked_at": 1798497109
   },
   "CPH2415:GLO": {
     "state": "inconclusive",
     "last_status": "server_error",
-    "checked_at": 1798496210
+    "checked_at": 1798497108
   },
   "CPH2447:IN": {
     "state": "verified_update",
@@ -732,7 +732,7 @@
   "CPH2465:EU": {
     "state": "inconclusive",
     "last_status": "server_error",
-    "checked_at": 1798496233
+    "checked_at": 1798497485
   },
   "CPH2493:EU": {
     "state": "verified_update",
@@ -751,7 +751,7 @@
   "CPH2551:EU": {
     "state": "inconclusive",
     "last_status": "server_error",
-    "checked_at": 1798496235
+    "checked_at": 1798497486
   },
   "CPH2581:EU": {
     "state": "verified_update",
@@ -960,6 +960,578 @@
         "security_patch": "2026-11-01",
         "published": 1796720416894,
         "md5": "d040a061e9a5b0d68a705b0129a037fd"
+      }
+    ]
+  },
+  "OPD2505:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497334,
+    "packages": [
+      {
+        "ota_version": "OPD2505_11.A.37_0370_202611111253",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796720420516,
+        "md5": "8e6dd06bd8ad17d1ac81f4206f674978"
+      }
+    ]
+  },
+  "RMX2202:EU": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798497487
+  },
+  "RMX3081:EU": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798497488
+  },
+  "RMX3085:EU": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798497489
+  },
+  "RMX3151:EU": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798497338
+  },
+  "RMX3241:EU": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798497339
+  },
+  "RMX3242:EU": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798497340
+  },
+  "RMX3357:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497343,
+    "packages": [
+      {
+        "ota_version": "RMX3357_11.F.28_3280_202410211614",
+        "android": "Android 13",
+        "security_patch": "2024-09-05",
+        "published": 1732028735547,
+        "md5": "23023783401c7237233e7655f846ecaa"
+      }
+    ]
+  },
+  "RMX3366:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497344,
+    "packages": [
+      {
+        "ota_version": "RMX3366_11.F.17_3170_202311161912",
+        "android": "Android 13",
+        "security_patch": "2023-11-05",
+        "published": 1702452237390,
+        "md5": "2029cfefa620ea98423fd341103ffa26"
+      }
+    ]
+  },
+  "RMX3370:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497344,
+    "packages": [
+      {
+        "ota_version": "RMX3370_11.F.21_3210_202410161710",
+        "android": "Android 13",
+        "security_patch": "2024-10-05",
+        "published": 1731061412069,
+        "md5": "14ecd984e6243cc0a221de53456f4b89"
+      }
+    ]
+  },
+  "RMX3478:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497346,
+    "packages": [
+      {
+        "ota_version": "RMX3478_11.F.10_2100_202502280228",
+        "android": "Android 14",
+        "security_patch": "2025-02-01",
+        "published": 1741936890050,
+        "md5": "4f49c1ddd387ec8dee45073441933eaa"
+      }
+    ]
+  },
+  "RMX3560:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497347,
+    "packages": [
+      {
+        "ota_version": "RMX3560_11.F.40_2400_202503241033",
+        "android": "Android 14",
+        "security_patch": "2025-03-01",
+        "published": 1744987203405,
+        "md5": "b849dc809e3ac011ae813fd28b1b2172"
+      }
+    ]
+  },
+  "RMX3563:CN": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798497491
+  },
+  "RMX3663:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497349,
+    "packages": [
+      {
+        "ota_version": "RMX3663_11.F.32_2320_202602070030",
+        "android": "Android 15",
+        "security_patch": "2026-02-01",
+        "published": 1774253269422,
+        "md5": "b8e4d6289361a280b96fd861e597eb83"
+      }
+    ]
+  },
+  "RMX3687:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497350,
+    "packages": [
+      {
+        "ota_version": "RMX3687_11.F.36_2360_202602271808",
+        "android": "Android 15",
+        "security_patch": "2026-02-01",
+        "published": 1774952921681,
+        "md5": "ef9317a0fbb59e5f18f06ef09060b9e2"
+      }
+    ]
+  },
+  "RMX3700:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497351,
+    "packages": [
+      {
+        "ota_version": "RMX3700_11.H.46_3460_202611231352",
+        "android": "Android 16",
+        "security_patch": "2026-12-01",
+        "published": 1798446729427,
+        "md5": "c14e122f4a3f83db500fc4abcf988530"
+      }
+    ]
+  },
+  "RMX3706:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497352,
+    "packages": [
+      {
+        "ota_version": "RMX3706_11.H.45_3450_202611041336",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796372037868,
+        "md5": "e5c6f5837207fb6756a2ec59cb6cbca9"
+      }
+    ]
+  },
+  "RMX3708:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497353,
+    "packages": [
+      {
+        "ota_version": "RMX3708_11.H.45_3450_202611041337",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796204986987,
+        "md5": "b10ad860acff3a06074070ecc28d036b"
+      }
+    ]
+  },
+  "RMX3740:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497354,
+    "packages": [
+      {
+        "ota_version": "RMX3740_11.F.44_2440_202606150844",
+        "android": "Android 15",
+        "security_patch": "2026-06-01",
+        "published": 1787564235448,
+        "md5": "dd08b9aa3ad580f3c685465977c58d7e"
+      }
+    ]
+  },
+  "RMX3770:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497355,
+    "packages": [
+      {
+        "ota_version": "RMX3770_11.F.44_2440_202606150843",
+        "android": "Android 15",
+        "security_patch": "2026-06-01",
+        "published": 1788342389537,
+        "md5": "7eb66742fb8d61efbb84a20321e1de99"
+      }
+    ]
+  },
+  "RMX3820:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497356,
+    "packages": [
+      {
+        "ota_version": "RMX3820_11.H.32_3320_202609292026",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1793345754704,
+        "md5": "ff1b788a94ab14cd805321fa629b3cb1"
+      }
+    ]
+  },
+  "RMX3823:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497357,
+    "packages": [
+      {
+        "ota_version": "RMX3823_11.H.32_3320_202609292027",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1793345798774,
+        "md5": "846474eff0fa5f8fd77bd67a59d47a9e"
+      }
+    ]
+  },
+  "RMX3841:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497358,
+    "packages": [
+      {
+        "ota_version": "RMX3841_11.F.48_2480_202611110041",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796872990193,
+        "md5": "88943a50da72f32219197a614ed66ca0"
+      }
+    ]
+  },
+  "RMX3843:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497359,
+    "packages": [
+      {
+        "ota_version": "RMX3843_11.F.48_2480_202611110046",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796873024847,
+        "md5": "1aa601e3e3859608add254e84c74295b"
+      }
+    ]
+  },
+  "RMX3850:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497360,
+    "packages": [
+      {
+        "ota_version": "RMX3850_11.F.72_2720_202611181250",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1797324936145,
+        "md5": "78a380160b5d992da5a818f389bacdbf"
+      }
+    ]
+  },
+  "RMX3852:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497361,
+    "packages": [
+      {
+        "ota_version": "RMX3852_11.F.71_2710_202611181250",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1797324974857,
+        "md5": "125ce0442025e4a5b0d47ba34fe0ef93"
+      }
+    ]
+  },
+  "RMX3867:CN": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798497492
+  },
+  "RMX3888:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497380,
+    "packages": [
+      {
+        "ota_version": "RMX3888_11.F.35_2350_202608121732",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1788167468392,
+        "md5": "ddb71bf6e93b7e5df3a37cdb6206708c"
+      }
+    ]
+  },
+  "RMX3920:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497380,
+    "packages": [
+      {
+        "ota_version": "RMX3920_11.F.31_2310_202611110008",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1795684528280,
+        "md5": "9829eb94fea1612f4e826360958e9ad7"
+      }
+    ]
+  },
+  "RMX3952:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497381,
+    "packages": [
+      {
+        "ota_version": "RMX3952_11.F.82_2820_202611032000",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1795171094654,
+        "md5": "11562dd1d5be2e02c54e5a7b8231af2a"
+      }
+    ]
+  },
+  "RMX3989:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497383,
+    "packages": [
+      {
+        "ota_version": "RMX3989_11.F.31_2310_202611110009",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1795684632797,
+        "md5": "ecae93ca1caaaf78a4b7a70a497dbf2c"
+      }
+    ]
+  },
+  "RMX3992:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497383,
+    "packages": [
+      {
+        "ota_version": "RMX3992_11.F.82_2820_202611032002",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1794995524903,
+        "md5": "a1a959ef2e0e92566346d0bb96d48f09"
+      }
+    ]
+  },
+  "RMX3993:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497385,
+    "packages": [
+      {
+        "ota_version": "RMX3993_11.F.82_2820_202611032001",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1795171340008,
+        "md5": "3ff28e35b26d9b3d107bac90816c3b52"
+      }
+    ]
+  },
+  "RMX5010:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497386,
+    "packages": [
+      {
+        "ota_version": "RMX5010_11.F.68_2680_202608101939",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1791540543361,
+        "md5": "04027c9429ccc424c9168f27f35cd0e9"
+      }
+    ]
+  },
+  "RMX5050:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497387,
+    "packages": [
+      {
+        "ota_version": "RMX5050_11.F.31_2310_202611061406",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1795597666786,
+        "md5": "5e1a77f0dc060f15864313614705de1c"
+      }
+    ]
+  },
+  "RMX5055:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497387,
+    "packages": [
+      {
+        "ota_version": "RMX5055_11.F.90_2900_202611120117",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796032108723,
+        "md5": "83791ac142fa0429f1e8d52cfaf732b9"
+      }
+    ]
+  },
+  "RMX5060:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497389,
+    "packages": [
+      {
+        "ota_version": "RMX5060_11.A.61_0610_202509190148",
+        "android": "Android 15",
+        "security_patch": "2025-09-01",
+        "published": 1759974306850,
+        "md5": "5b8b84c97f193111f4b9fac64520dcd8"
+      }
+    ]
+  },
+  "RMX5062:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497389,
+    "packages": [
+      {
+        "ota_version": "RMX5062_11.A.53_0530_202509111904",
+        "android": "Android 15",
+        "security_patch": "2025-09-01",
+        "published": 1759195960703,
+        "md5": "8925e79c85d5c64b487d690655c0f611"
+      }
+    ]
+  },
+  "RMX5071:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497391,
+    "packages": [
+      {
+        "ota_version": "RMX5071_11.F.27_2270_202611060927",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1795686391658,
+        "md5": "a1f23a82c33157d34e40cbfb7af3ad33"
+      }
+    ]
+  },
+  "RMX5075:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497392,
+    "packages": [
+      {
+        "ota_version": "RMX5075_11.F.27_2270_202611060926",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1795686392760,
+        "md5": "b9b4630092ac82dd495e880797a72776"
+      }
+    ]
+  },
+  "RMX5080:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497393,
+    "packages": [
+      {
+        "ota_version": "RMX5080_11.A.43_0430_202509040230",
+        "android": "Android 15",
+        "security_patch": "2025-08-01",
+        "published": 1758249048061,
+        "md5": "6cbde8afb862addea07a382eb3cefe53"
+      }
+    ]
+  },
+  "RMX5100:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497393,
+    "packages": [
+      {
+        "ota_version": "RMX5100_11.C.57_1570_202610102020",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1793238953948,
+        "md5": "c7f8f198d9cafc90456c076f5bcabafc"
+      }
+    ]
+  },
+  "RMX5105:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497395,
+    "packages": [
+      {
+        "ota_version": "RMX5105_11.C.32_1320_202609301638",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1793178923946,
+        "md5": "e9b097a0b00d0d1a639eac8705c0a5a9"
+      }
+    ]
+  },
+  "RMX5112:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497395,
+    "packages": [
+      {
+        "ota_version": "RMX5112_11.F.30_2300_202611241913",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1796376261158,
+        "md5": "dea290bc93f875348aea72ad2b387fe4"
+      }
+    ]
+  },
+  "RMX5200:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497396,
+    "packages": [
+      {
+        "ota_version": "RMX5200_11.A.73_0730_202608081346",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1797556150343,
+        "md5": "55da1cbec8e90562a86046b1baf594c5"
+      }
+    ]
+  },
+  "RMX6688:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798497412,
+    "packages": [
+      {
+        "ota_version": "RMX6688_11.F.10_2100_202610212204",
+        "android": "Android 17",
+        "security_patch": "2026-10-01",
+        "published": 1794297739075,
+        "md5": "f8d93fd45a3468a8a4d9f3bae6a25307"
       }
     ]
   }

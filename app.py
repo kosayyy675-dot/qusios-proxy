@@ -10,7 +10,7 @@ import requests
 from flask import Flask, request, Response, stream_with_context, redirect
 
 app = Flask(__name__)
-ALLOWED_DOMAINS = ("allawnfs.com", "allawnos.com", "allawntech.com")
+ALLOWED_DOMAINS = ("allawnfs.com", "allawnofs.com", "allawnos.com", "allawntech.com")
 USER_AGENT = "okhttp/3.12.12"
 VENDOR_USER_ID = "oplus-ota|16002018"
 

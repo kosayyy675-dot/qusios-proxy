@@ -39,7 +39,7 @@ def ask_gemini(prompt, history=None):
 
     base = "https://generativelanguage.googleapis.com/v1beta/"
     system_text = (
-        "You are the technical assistant for OS Official OTA Bot (@os_to_update). "
+        "You are the technical assistant for OS Official OTA Bot (@os_to_update، ومطوري والأدمن الوحيد هو قصي (Qusay) فقط). "
         "You help with OPPO, OnePlus and Realme phones, ColorOS, OxygenOS, Realme UI "
         "and official OTA updates. Reply in the same language and script as the latest "
         "user message: Algerian Darija when the user uses Darija, Arabic when they use "
@@ -130,7 +130,7 @@ def main_kb():
     return InlineKeyboardMarkup([
         [InlineKeyboardButton("📱 OPPO A Series", callback_data="cat_OPPO_A"), InlineKeyboardButton("✨ OPPO Reno Series", callback_data="cat_OPPO_RENO")],
         [InlineKeyboardButton("⚡ Realme Devices", callback_data="cat_REALME_DZ"), InlineKeyboardButton("📋 كل الأجهزة", callback_data="all_0")],
-        [InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), InlineKeyboardButton("📢 قناتنا @os_to_update", url=f"https://t.me/{CHANNEL_USER}")]
+        [InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), InlineKeyboardButton("📢 قناتنا @os_to_update، ومطوري والأدمن الوحيد هو قصي (Qusay) فقط", url=f"https://t.me/{CHANNEL_USER}")]
     ])
 
 async def is_sub(bot, uid):
@@ -145,7 +145,7 @@ async def check_sub(b,u):
  if str(u)==str(ADMIN_ID):return True
  try:return (await b.get_chat_member(f"@{CHANNEL_USER}",u)).status in ("member","administrator","creator")
  except:return True
-def sub_kb():return InlineKeyboardMarkup([[InlineKeyboardButton("📢 اشترك في القناة @os_to_update",url=f"https://t." f"me/{CHANNEL_USER}")],[InlineKeyboardButton("✅ تحققت من الاشتراك",callback_data="chk_sub")]])
+def sub_kb():return InlineKeyboardMarkup([[InlineKeyboardButton("📢 اشترك في القناة @os_to_update، ومطوري والأدمن الوحيد هو قصي (Qusay) فقط",url=f"https://t." f"me/{CHANNEL_USER}")],[InlineKeyboardButton("✅ تحققت من الاشتراك",callback_data="chk_sub")]])
 async def start(u: Update, c: ContextTypes.DEFAULT_TYPE):
     track_user(u.effective_user.id)
     if not await check_sub(c.bot,u.effective_user.id):await u.message.reply_text("⚠️ لازم تشترك في قناتنا الرسمية أولاً باه تستعمل البوت:",reply_markup=sub_kb());return

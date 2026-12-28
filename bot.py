@@ -1,4 +1,5 @@
-from ver_manager import get_versions, save_version, ver_tuple
+from ver_manager import get_versions, save_version
+from ota_fetch import regions, package_name, base_code, major, next_version
 from live_ota import fetch_live_ota
 import os, json, re, asyncio, requests
 from urllib.parse import quote
@@ -14,7 +15,7 @@ CATALOG_FILE = "devices_catalog.json"
 
 DEVICES = {
     "OPPO_A": [("OPPO A3 Pro 5G CN", "PJY110"), ("OPPO A3 Pro 5G Global", "CPH2639"), ("OPPO A3 / A3x Global", "CPH2683"), ("OPPO A60 Global", "CPH2631"), ("OPPO A78 4G/5G", "CPH2565"), ("OPPO A58 4G/5G", "CPH2577"), ("OPPO A98 5G", "CPH2529"), ("OPPO A79 5G", "CPH2553"), ("OPPO A2 Pro CN", "PJG110")],
-    "OPPO_RENO": [("Reno 13 Pro Global", "CPH2697"), ("Reno 13 Pro CN", "PKK110"), ("Reno 12 F 4G/5G", "CPH2637"), ("Reno 12 Pro Global", "CPH2629"), ("Reno 12 Pro CN", "PJX110"), ("Reno 11 F 5G", "CPH2603"), ("Reno 11 Pro Global", "CPH2607"), ("Reno 10 Pro+ CN", "PHU110"), ("Reno 8 T 4G/5G", "CPH2481")],
+    "OPPO_RENO": [("Reno 13 Pro Global", "CPH2697"), ("Reno 13 Pro CN", "PKK110"), ("Reno 12 F 4G/5G", "CPH2637"), ("Reno 12 Pro Global", "CPH2629"), ("Reno 11 F 5G", "CPH2603"), ("Reno 11 Pro Global", "CPH2607"), ("Reno 10 Pro+ CN", "PHU110"), ("Reno 8 T 4G/5G", "CPH2481")],
     "REALME_DZ": [("Realme C67 4G", "RMX3890"), ("Realme C65 / C63", "RMX3910"), ("Realme C55", "RMX3710"), ("Realme C53", "RMX3760"), ("Realme 13 Pro+ Global", "RMX3921"), ("Realme 12 Pro+ Global", "RMX3841"), ("Realme 12+ 5G", "RMX3867"), ("Realme 11 Pro+ Global", "RMX3741"), ("Realme GT 6 Global", "RMX3851"), ("Realme GT 6 CN", "RMX3800"), ("Realme GT Neo 6 CN", "RMX3852")]
 }
 
@@ -50,11 +51,39 @@ def detect_model(text):
     m = re.search(r"\b(PJ|PH|PG|PF|PE|PK|CPH|RMX|NE|LE|KB|IN|DN|MT|IV)[A-Z0-9]{3,6}\b", text.upper())
     return m.group(0) if m else "NONE"
 
+CATALOG = load_json(CATALOG_FILE, {})
+POPULAR = {code: n for items in DEVICES.values() for n, code in items}
+REGION_LABELS = {"CN": "🇨🇳 China (CN)", "GLO": "🌍 Global (GLO)", "EU": "🇪🇺 Europe (EU)", "IN": "🇮🇳 India (IN)"}
+MENU = InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")
+
+def dev_name(code):
+    real = CATALOG.get(code, {}).get("name", "")
+    if real and not real.startswith("OPPO/Realme ("):
+        return real.rsplit(" (", 1)[0]
+    return package_name(code) or POPULAR.get(code) or "OPPO/Realme"
+
+# one entry per model code (CODEIN merged into CODE when both exist)
+ALL_CODES = sorted((k for k in CATALOG if not (k.endswith("IN") and k[:-2] in CATALOG)),
+                   key=lambda k: (dev_name(k).lower(), k))
+
+def region_kb(code):
+    rows = [[InlineKeyboardButton(REGION_LABELS[r], callback_data=f"qry_{code}_{r}")] for r in regions(code)]
+    return InlineKeyboardMarkup(rows + [[MENU]])
+
+def page_kb(n):
+    rows = [[InlineKeyboardButton(f"{dev_name(k)} [{k}]", callback_data=f"dev_{k}")] for k in ALL_CODES[n * 10:n * 10 + 10]]
+    nav = []
+    if n:
+        nav.append(InlineKeyboardButton("⬅️", callback_data=f"all_{n - 1}"))
+    if (n + 1) * 10 < len(ALL_CODES):
+        nav.append(InlineKeyboardButton("➡️", callback_data=f"all_{n + 1}"))
+    return InlineKeyboardMarkup(rows + [nav, [MENU]])
+
 def main_kb():
     return InlineKeyboardMarkup([
         [InlineKeyboardButton("📱 OPPO A Series", callback_data="cat_OPPO_A"), InlineKeyboardButton("✨ OPPO Reno Series", callback_data="cat_OPPO_RENO")],
-        [InlineKeyboardButton("⚡ Realme Devices", callback_data="cat_REALME_DZ")],
-        [InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), InlineKeyboardButton("📢 قناتنا @os_to_update", url=f"https://t." f"me/{CHANNEL_USER}")]
+        [InlineKeyboardButton("⚡ Realme Devices", callback_data="cat_REALME_DZ"), InlineKeyboardButton("📋 كل الأجهزة", callback_data="all_0")],
+        [InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), InlineKeyboardButton("📢 قناتنا @os_to_update", url=f"https://t.me/{CHANNEL_USER}")]
     ])
 
 async def start(u: Update, c: ContextTypes.DEFAULT_TYPE):
@@ -83,32 +112,28 @@ async def add_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
         return
     await u.message.reply_text(f"Firmware Saved!\nModel: {model}")
 
-async def send_link(cid, ctx, model, msg, user_ver="", live=None):
-    cat = load_json(CATALOG_FILE, {})
-    dev_name = cat.get(model, {}).get("name", f"Device ({model})")
-    reg = "China (CN)" if model.startswith(("PJ", "PH", "PG", "PF", "PE", "PK")) else "Global / Export"
-    vers = get_versions(model)
-    if user_ver:
-        u_t = ver_tuple(user_ver)
-        newer = [x for x in vers if ver_tuple(x["ver"]) > u_t]
-        if newer: vers = newer
+async def send_link(msg, code, reg, current, live=None):
+    # stored links carry no region, so they are used only for single-region models
+    vers = get_versions(code) if len(regions(code)) == 1 else []
     if live:
         vers = [live] + [x for x in vers if x["ver"] != live["ver"]]
-    if vers:
-        kb = []
-        for idx, item in enumerate(vers[:6]):
-            u = "https://qusios-proxy.onrender." + "com/dl?url=" + quote(item["url"], safe="")
-            kb.append([InlineKeyboardButton(f"⬇️ {item["ver"]} (.zip)", url=u)])
-        kb.append([InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")])
-        note = f"\n🔎 تم فلترة الإصدارات الأحدث من `{user_ver}`:" if user_ver else "\nاختر الإصدار الأحدث من الموجود في إعدادات هاتفك:"
-        card = f"📦 **{dev_name}** (`{model}`)\n• **Region:** {reg}\n• **Available Builds:** {len(vers)}{note}"
-        await msg.edit_text(card, reply_markup=InlineKeyboardMarkup(kb), parse_mode="Markdown")
-    else:
-        kb = InlineKeyboardMarkup([
-            [InlineKeyboardButton("📩 اطلب التحديث من الأدمن", callback_data=f"req_{model}")],
-            [InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")]
-        ])
-        await msg.edit_text(f"🔍 **{dev_name}** (`{model}`)\n\nلا يوجد تحديث أحدث مسجل حالياً. اطلبه من الأدمن:", reply_markup=kb, parse_mode="Markdown")
+    item = next_version(vers, current)
+    title = f"📦 {dev_name(code)} ({code}) - {reg}\nإصدارك: ColorOS {current}"
+    if not item:
+        kb = InlineKeyboardMarkup([[InlineKeyboardButton("📩 اطلب التحديث من الأدمن", callback_data=f"req_{code}")], [MENU]])
+        await msg.edit_text(title + "\n\nلم أجد تحديثا مناسبا حاليا.", reply_markup=kb)
+        return
+    def button(x, label):
+        u = "https://qusios-proxy.onrender.com/dl?url=" + quote(x["url"], safe="")
+        return InlineKeyboardButton(f"⬇️ {label}: {x['ver']}", url=u)
+    same = major(item["ver"]) == current
+    rows = [[button(item, "آخر إصدار" if same else "التالي")]]
+    top = max(vers, key=lambda x: major(x["ver"]))
+    if major(top["ver"]) > major(item["ver"]):
+        rows.append([button(top, "الأحدث")])
+    rows.append([InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), MENU])
+    note = "\nلا يوجد إصدار رئيسي أحدث، هذا آخر بناء متوفر لإصدارك." if same else ""
+    await msg.edit_text(title + note, reply_markup=InlineKeyboardMarkup(rows))
 
 async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
     q = u.callback_query
@@ -119,20 +144,23 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
     elif q.data.startswith("cat_"):
         kb = [[InlineKeyboardButton(f"{n} [{code}]", callback_data=f"dev_{code}")] for n, code in DEVICES.get(q.data[4:], [])] + [[InlineKeyboardButton("<< Back", callback_data="menu")]]
         await q.edit_message_text("Select your device model:", reply_markup=InlineKeyboardMarkup(kb))
+    elif q.data.startswith("all_"):
+        await q.edit_message_text("اختر جهازك:", reply_markup=page_kb(int(q.data[4:])))
     elif q.data.startswith("dev_"):
         code = q.data[4:]
-        kb = InlineKeyboardMarkup([
-            [InlineKeyboardButton("🇨🇳 China (CN)", callback_data=f"qry_{code}_CN"), InlineKeyboardButton("🌍 Global (GLO)", callback_data=f"qry_{code}_GLO")],
-            [InlineKeyboardButton("🇪🇺 Europe (EU)", callback_data=f"qry_{code}_EU"), InlineKeyboardButton("🇮🇳 India (IN)", callback_data=f"qry_{code}_IN")],
-            [InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")]
-        ])
-        await q.edit_message_text(f"Selected Model: {code}\nSelect Target Region:", reply_markup=kb)
+        await q.edit_message_text(f"{dev_name(code)} ({code})\nاختر المنطقة:", reply_markup=region_kb(code))
     elif q.data.startswith("qry_"):
         _, code, reg = q.data.split("_")
+        rows = [[InlineKeyboardButton(f"ColorOS {v}", callback_data=f"ver_{code}_{reg}_{v}") for v in (14, 15, 16)], [MENU]]
+        await q.edit_message_text("ما هو إصدارك الحالي؟ (Realme UI 5 = 14، و6 = 15، و7 = 16)", reply_markup=InlineKeyboardMarkup(rows))
+    elif q.data.startswith("ver_"):
+        _, code, reg, cur = q.data.split("_")
+        if reg not in regions(code):
+            return
         await q.edit_message_text(f"⏳ Querying OPPO Server ({code} - {reg})...")
         res = await asyncio.to_thread(fetch_live_ota, code, reg)
         live = {"ver": f"{res['ver']} ({res['size']})", "url": res["url"]} if res else None
-        await send_link(q.message.chat_id, c, code, q.message, live=live)
+        await send_link(q.message, code, reg, int(cur), live)
     elif q.data.startswith("req_"):
         model = q.data[4:]
         user = q.from_user
@@ -150,11 +178,7 @@ async def on_msg(u: Update, c: ContextTypes.DEFAULT_TYPE):
     m = await u.message.reply_text("Processing...")
     code = await asyncio.to_thread(detect_model, u.message.text.strip())
     if code != "NONE":
-        vm = re.search(r"\b1[2-6]\.\d+\.\d+(?:\.\d+)?\b", u.message.text)
-        reg = "CN" if code.startswith("P") else "IN" if code.endswith("IN") else "GLO"
-        res = await asyncio.to_thread(fetch_live_ota, code.removesuffix("IN"), reg)
-        live = {"ver": f"{res['ver']} ({res['size']})", "url": res["url"]} if res else None
-        await send_link(u.message.chat_id, c, code, m, vm.group(0) if vm else "", live=live)
+        await m.edit_text(f"{dev_name(code)} ({code})\nاختر المنطقة:", reply_markup=region_kb(code))
     else:
         ans = await asyncio.to_thread(ask_gemini, u.message.text.strip())
         await m.edit_text("Set GEMINI_KEY in Render first." if ans == "NO_KEY" else (ans[:4000]))

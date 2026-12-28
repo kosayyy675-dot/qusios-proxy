@@ -1,9 +1,10 @@
-import os, requests
-from flask import Flask, request, Response, stream_with_context
+import os, requests, subprocess, threading
+from urllib.parse import urlparse, quote
+from flask import Flask, request, Response, stream_with_context, redirect
 
 app = Flask(__name__)
+ALLOWED = (".allawnfs.com", ".allawnos.com", ".allawntech.com")
 
-import subprocess, threading
 def run_tg_bot():
     subprocess.run(["python", "bot.py"])
 threading.Thread(target=run_tg_bot, daemon=True).start()
@@ -14,19 +15,25 @@ def home():
 
 @app.route("/dl")
 def download_proxy():
-    target_url = request.args.get("url")
-    if not target_url:
+    url = request.args.get("url")
+    if not url:
         return "Missing URL", 400
-    headers = {"User-Agent": "Dalvik/2.1.0 (Linux; U; Android 15; PJY110 Build/AP3A.240617.008)"}
+    p = urlparse(url)
+    if p.scheme not in ("http", "https") or not (p.hostname or "").endswith(ALLOWED):
+        return "Forbidden", 403
+    worker = os.environ.get("PROXY_URL")
+    if worker:
+        return redirect(worker + "?url=" + quote(url, safe=""))
+    headers = {"userId": "oplus-ota|16002018", "User-Agent": "okhttp/3.12.12"}
     if "Range" in request.headers:
         headers["Range"] = request.headers["Range"]
-    req = requests.get(target_url, headers=headers, stream=True, allow_redirects=True, timeout=30)
-    excluded = ["content-encoding", "content-length", "transfer-encoding", "connection"]
-    resp_headers = [(k, v) for k, v in req.raw.headers.items() if k.lower() not in excluded]
+    req = requests.get(url, headers=headers, stream=True, timeout=30)
+    excluded = ["content-encoding", "content-length", "transfer-encoding", "connection", "content-disposition"]
+    out = [(k, v) for k, v in req.raw.headers.items() if k.lower() not in excluded]
     if "Content-Length" in req.headers:
-        resp_headers.append(("Content-Length", req.headers["Content-Length"]))
-    resp_headers.append(("Content-Disposition", 'attachment; filename="ColorOS_OTA_Update.zip"'))
-    return Response(stream_with_context(req.iter_content(chunk_size=65536)), status=req.status_code, headers=resp_headers)
+        out.append(("Content-Length", req.headers["Content-Length"]))
+    out.append(("Content-Disposition", 'attachment; filename="ColorOS_OTA_Update.zip"'))
+    return Response(stream_with_context(req.iter_content(chunk_size=65536)), status=req.status_code, headers=out)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))

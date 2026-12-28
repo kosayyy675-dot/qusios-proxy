@@ -188,85 +188,85 @@
   "CPH2449": {
     "name": "OnePlus 11",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "CPH2493": {
     "name": "OnePlus Nord 3",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "CPH2581": {
     "name": "OnePlus 12",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "CPH2609": {
     "name": "OnePlus 12R/Ace 3",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "CPH2621": {
     "name": "OnePlus Nord CE 4 Lite",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "CPH2645": {
     "name": "OnePlus 13R/Ace 5",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "CPH2653": {
     "name": "OnePlus 13",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "CPH2663": {
     "name": "OnePlus Nord 4",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "CPH2709": {
     "name": "OnePlus Nord 5",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "CPH2719": {
     "name": "OnePlus Nord CE 5",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "CPH2747": {
     "name": "OnePlus 15",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "CPH2769": {
     "name": "OnePlus 15R/Ace6T",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "CPH2795": {
@@ -284,35 +284,263 @@
   "NE2213": {
     "name": "OnePlus 10 Pro",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "OPD2203": {
     "name": "OnePlus Pad",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "OPD2403": {
     "name": "OnePlus Pad 2",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "OPD2415": {
     "name": "OnePlus Pad 3",
     "regions": [
-      "GLO",
-      "EU"
+      "EU",
+      "GLO"
     ]
   },
   "OPD2504": {
     "name": "OnePlus Pad Go 2 WiFi",
     "regions": [
       "EU"
+    ]
+  },
+  "OPD2505": {
+    "name": "OnePlus Pad Go 2 5G",
+    "regions": [
+      "EU"
+    ]
+  },
+  "RMX3357": {
+    "name": "realme GT Neo 2T",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3366": {
+    "name": "realme GT Master Edition",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3370": {
+    "name": "realme GT Neo 2",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3478": {
+    "name": "realme 9 Pro 5G/Q5",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3560": {
+    "name": "realme GT Neo 3 80W",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3663": {
+    "name": "realme 10 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3687": {
+    "name": "realme 10 Pro+",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3700": {
+    "name": "realme GT Neo 5 SE",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3706": {
+    "name": "realme GT3/Neo5",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3708": {
+    "name": "realme GT Neo 5 240W",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3740": {
+    "name": "realme 11 Pro+ 5G",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3770": {
+    "name": "realme 11 Pro 5G",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3820": {
+    "name": "realme GT5",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3823": {
+    "name": "realme GT5 240W",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3841": {
+    "name": "realme 12 Pro+ 5G",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3843": {
+    "name": "realme 12 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3850": {
+    "name": "realme GT Neo 6 SE",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3852": {
+    "name": "realme GT Neo 6",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3888": {
+    "name": "realme GT 5 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3920": {
+    "name": "realme 13 Pro+ 5G",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3952": {
+    "name": "realme 13",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3989": {
+    "name": "realme 13 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3992": {
+    "name": "realme 12 5G",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3993": {
+    "name": "realme 12x",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX5010": {
+    "name": "realme GT7 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX5050": {
+    "name": "realme 14 Pro+ 5G",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX5055": {
+    "name": "realme 14 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX5060": {
+    "name": "realme Neo7",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX5062": {
+    "name": "realme Neo7 Turbo",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX5071": {
+    "name": "realme Neo7x",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX5075": {
+    "name": "realme 14/P3",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX5080": {
+    "name": "realme Neo7 SE",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX5100": {
+    "name": "realme 15 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX5105": {
+    "name": "realme 15 5G",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX5112": {
+    "name": "realme 15T",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX5200": {
+    "name": "realme GT 8 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX6688": {
+    "name": "realme GT 7",
+    "regions": [
+      "CN"
     ]
   }
 }

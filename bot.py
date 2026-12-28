@@ -1,6 +1,7 @@
 from ver_manager import get_versions, save_version, ver_tuple
 from live_ota import fetch_live_ota
 import os, json, re, asyncio, requests
+from urllib.parse import quote
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, filters, ContextTypes
 
@@ -73,13 +74,16 @@ async def stats_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
 
 async def add_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
     if u.effective_user.id != ADMIN_ID or len(c.args) < 2 or not c.args[-1].startswith("http"): return
-    db = load_json(DB_FILE, {})
     model = c.args[0].upper()
-    db[model] = {"url": c.args[-1], "ver": " ".join(c.args[1:-1]) or "Verified Official OTA", "source": "admin"}
-    save_json(DB_FILE, db)
+    ver = " ".join(c.args[1:-1]) or "Verified Official OTA"
+    try:
+        await asyncio.to_thread(save_version, model, ver, c.args[-1])
+    except Exception as e:
+        await u.message.reply_text(f"Save failed: {type(e).__name__}")
+        return
     await u.message.reply_text(f"Firmware Saved!\nModel: {model}")
 
-async def send_link(cid, ctx, model, msg, user_ver=""):
+async def send_link(cid, ctx, model, msg, user_ver="", live=None):
     cat = load_json(CATALOG_FILE, {})
     dev_name = cat.get(model, {}).get("name", f"Device ({model})")
     reg = "China (CN)" if model.startswith(("PJ", "PH", "PG", "PF", "PE", "PK")) else "Global / Export"
@@ -88,10 +92,12 @@ async def send_link(cid, ctx, model, msg, user_ver=""):
         u_t = ver_tuple(user_ver)
         newer = [x for x in vers if ver_tuple(x["ver"]) > u_t]
         if newer: vers = newer
+    if live:
+        vers = [live] + [x for x in vers if x["ver"] != live["ver"]]
     if vers:
         kb = []
         for idx, item in enumerate(vers[:6]):
-            u = "https://qusios-proxy.onrender." + "com/dl?url=" + item["url"]
+            u = "https://qusios-proxy.onrender." + "com/dl?url=" + quote(item["url"], safe="")
             kb.append([InlineKeyboardButton(f"⬇️ {item["ver"]} (.zip)", url=u)])
         kb.append([InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")])
         note = f"\n🔎 تم فلترة الإصدارات الأحدث من `{user_ver}`:" if user_ver else "\nاختر الإصدار الأحدث من الموجود في إعدادات هاتفك:"
@@ -124,13 +130,9 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
     elif q.data.startswith("qry_"):
         _, code, reg = q.data.split("_")
         await q.edit_message_text(f"⏳ Querying OPPO Server ({code} - {reg})...")
-        db = load_json(DB_FILE, {})
-        if code not in db:
-            res = await asyncio.to_thread(fetch_live_ota, code, reg)
-            if res:
-                db[code] = {"url": res["url"], "ver": f"{res["ver"]} ({res["size"]})", "source": "live"}
-                save_json(DB_FILE, db)
-        await send_link(q.message.chat_id, c, code, q.message)
+        res = await asyncio.to_thread(fetch_live_ota, code, reg)
+        live = {"ver": f"{res['ver']} ({res['size']})", "url": res["url"]} if res else None
+        await send_link(q.message.chat_id, c, code, q.message, live=live)
     elif q.data.startswith("req_"):
         model = q.data[4:]
         user = q.from_user
@@ -148,8 +150,11 @@ async def on_msg(u: Update, c: ContextTypes.DEFAULT_TYPE):
     m = await u.message.reply_text("Processing...")
     code = await asyncio.to_thread(detect_model, u.message.text.strip())
     if code != "NONE":
-        vm = re.search(r"\b1[2-6]\.\d+\.\d+(?:\.\d+)?\b", txt)
-        await send_link(u.message.chat_id, c, code, m, vm.group(0) if vm else "")
+        vm = re.search(r"\b1[2-6]\.\d+\.\d+(?:\.\d+)?\b", u.message.text)
+        reg = "CN" if code.startswith("P") else "IN" if code.endswith("IN") else "GLO"
+        res = await asyncio.to_thread(fetch_live_ota, code.removesuffix("IN"), reg)
+        live = {"ver": f"{res['ver']} ({res['size']})", "url": res["url"]} if res else None
+        await send_link(u.message.chat_id, c, code, m, vm.group(0) if vm else "", live=live)
     else:
         ans = await asyncio.to_thread(ask_gemini, u.message.text.strip())
         await m.edit_text("Set GEMINI_KEY in Render first." if ans == "NO_KEY" else (ans[:4000]))

@@ -127,8 +127,13 @@ REGION_LABELS = {
 }
 MENU = InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")
 
+# Model/region pairs that returned a real package in a live scan.
+VERIFIED = load_json("verified_models.json", {})
+
 def dev_name(code):
     key = base_code(code)
+    if key in VERIFIED:
+        return VERIFIED[key]["name"]
     real = CATALOG.get(key, {}).get("name", "")
     if real:
         return real.rsplit(" (", 1)[0]
@@ -209,6 +214,32 @@ def category_page_kb(category, page=0):
     rows.append([MENU])
     return InlineKeyboardMarkup(rows)
 
+def verified_codes(brand):
+    return sorted((m for m in VERIFIED if m in CATALOG and brand_for(m) == brand),
+                  key=lambda m: (dev_name(m).lower(), m))
+
+def verified_brands_kb():
+    rows = [[InlineKeyboardButton(f"{label} ({len(verified_codes(b))})", callback_data=f"vlist_{b}_0")]
+            for b, label in (("ONEPLUS", "OnePlus"), ("OPPO", "OPPO"), ("REALME", "realme"))
+            if verified_codes(b)]
+    return InlineKeyboardMarkup(rows + [[MENU]])
+
+def verified_page_kb(brand, page):
+    codes = verified_codes(brand)
+    rows = [[InlineKeyboardButton(f"{dev_name(m)} [{m}] {'/'.join(VERIFIED[m]['regions'])}",
+                                  callback_data=f"vdev_{m}")] for m in codes[page * 10:page * 10 + 10]]
+    nav = []
+    if page:
+        nav.append(InlineKeyboardButton("⬅️", callback_data=f"vlist_{brand}_{page - 1}"))
+    if (page + 1) * 10 < len(codes):
+        nav.append(InlineKeyboardButton("➡️", callback_data=f"vlist_{brand}_{page + 1}"))
+    return InlineKeyboardMarkup(rows + ([nav] if nav else []) + [[MENU]])
+
+def verified_region_kb(code):
+    rows = [[InlineKeyboardButton(REGION_LABELS.get(r, r), callback_data=f"qry_{code}_{r}")]
+            for r in VERIFIED.get(code, {}).get("regions", []) if r in regions(code)]
+    return InlineKeyboardMarkup(rows + [[MENU]])
+
 def region_kb(code):
     rows = [[InlineKeyboardButton(REGION_LABELS.get(r, r), callback_data=f"qry_{code}_{r}")] for r in regions(code)]
     if not rows:
@@ -226,6 +257,7 @@ def page_kb(n):
 
 def main_kb():
     return InlineKeyboardMarkup([
+        [InlineKeyboardButton("✅ الأجهزة المؤكدة", callback_data="verified")],
         [InlineKeyboardButton("📱 OPPO", callback_data="cat_OPPO"), InlineKeyboardButton("⚡ realme", callback_data="cat_REALME")],
         [InlineKeyboardButton("➕ OnePlus", callback_data="cat_ONEPLUS"), InlineKeyboardButton("📋 كل الأجهزة", callback_data="all_0")],
         [InlineKeyboardButton("🔎 بحث عن هاتف", callback_data="search"), InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help")],
@@ -379,6 +411,14 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
         c.user_data.pop("pending_ota_query", None)
         c.user_data.pop("awaiting_model_search", None)
         await q.edit_message_text("Select a series or send any phone name / question:", reply_markup=main_kb())
+    elif q.data == "verified":
+        await q.edit_message_text(f"أجهزة رد سيرفرها بتحديث فعلي ({len(VERIFIED)} طرازا):", reply_markup=verified_brands_kb())
+    elif q.data.startswith("vlist_"):
+        _, brand, page = q.data.split("_")
+        await q.edit_message_text("اختر جهازك:", reply_markup=verified_page_kb(brand, int(page)))
+    elif q.data.startswith("vdev_"):
+        code = q.data[5:]
+        await q.edit_message_text(f"{dev_name(code)} ({code})\nالمناطق المؤكدة:", reply_markup=verified_region_kb(code))
     elif q.data.startswith("cat_"):
         category = q.data[4:]
         codes = category_codes(category)

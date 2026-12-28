@@ -71,4 +71,12 @@ class T(unittest.TestCase):
             run(discovery.scan(limit=30))
             self.assertLessEqual(q.call_count, 6)
 
+    def test_verified_lists(self):
+        codes = [c for b in ("OPPO", "REALME", "ONEPLUS") for c in bot.verified_codes(b)]
+        self.assertEqual(sorted(codes), sorted(bot.VERIFIED))
+        for c in codes:
+            kb = bot.verified_region_kb(c).inline_keyboard
+            self.assertEqual(len(kb) - 1, len(bot.VERIFIED[c]["regions"]), c)
+            self.assertLessEqual(len(f"ver_{c}_GLO_16".encode()), 64)
+
 unittest.main()

@@ -1,0 +1,318 @@
+{
+  "NE2210": {
+    "name": "OnePlus 10 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "OPD2404": {
+    "name": "OnePlus Pad Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "OPD2413": {
+    "name": "OnePlus Pad 2 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "OPD2513": {
+    "name": "OnePlus Pad 3 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PGKM10": {
+    "name": "OnePlus 10R 80W",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PGP110": {
+    "name": "OnePlus 10T/Ace Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PGZ110": {
+    "name": "OnePlus Ace Racing Edition",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PHB110": {
+    "name": "OnePlus 11",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PHK110": {
+    "name": "OnePlus 11R/Ace 2",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PHN110": {
+    "name": "OPPO Find N3",
+    "regions": [
+      "CN"
+    ]
+  },
+  "CPH2447": {
+    "name": "OnePlus 11",
+    "regions": [
+      "IN"
+    ]
+  },
+  "PHP110": {
+    "name": "OnePlus Ace 2V",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PJA110": {
+    "name": "OnePlus Ace 2 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PJD110": {
+    "name": "OnePlus 12",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PJE110": {
+    "name": "OnePlus 12R/Ace 3",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PJF110": {
+    "name": "OnePlus Ace 3V",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PJX110": {
+    "name": "OnePlus Ace 3 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PJZ110": {
+    "name": "OnePlus 13",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PKG110": {
+    "name": "OnePlus 13R/Ace 5",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PKR110": {
+    "name": "OnePlus Ace 5 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PKX110": {
+    "name": "OnePlus 13T",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PLK110": {
+    "name": "OnePlus 15",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PLQ110": {
+    "name": "OnePlus Ace 6",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PLR110": {
+    "name": "OnePlus 15R/Ace6T",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PLU110": {
+    "name": "OnePlus Turbo 6",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PLZ110": {
+    "name": "OnePlus 15T",
+    "regions": [
+      "CN"
+    ]
+  },
+  "PYB110": {
+    "name": "OnePlus 16",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX2202": {
+    "name": "realme GT 5G",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3300": {
+    "name": "realme GT 2 Pro",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3310": {
+    "name": "realme GT 2",
+    "regions": [
+      "CN"
+    ]
+  },
+  "RMX3350": {
+    "name": "realme X7 Max/GT Neo",
+    "regions": [
+      "CN"
+    ]
+  },
+  "CPH2449": {
+    "name": "OnePlus 11",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "CPH2493": {
+    "name": "OnePlus Nord 3",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "CPH2581": {
+    "name": "OnePlus 12",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "CPH2609": {
+    "name": "OnePlus 12R/Ace 3",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "CPH2621": {
+    "name": "OnePlus Nord CE 4 Lite",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "CPH2645": {
+    "name": "OnePlus 13R/Ace 5",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "CPH2653": {
+    "name": "OnePlus 13",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "CPH2663": {
+    "name": "OnePlus Nord 4",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "CPH2709": {
+    "name": "OnePlus Nord 5",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "CPH2719": {
+    "name": "OnePlus Nord CE 5",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "CPH2747": {
+    "name": "OnePlus 15",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "CPH2769": {
+    "name": "OnePlus 15R/Ace6T",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "CPH2795": {
+    "name": "OnePlus Nord 6",
+    "regions": [
+      "GLO"
+    ]
+  },
+  "CPH2807": {
+    "name": "OnePlus Nord CE 6",
+    "regions": [
+      "GLO"
+    ]
+  },
+  "NE2213": {
+    "name": "OnePlus 10 Pro",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "OPD2203": {
+    "name": "OnePlus Pad",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "OPD2403": {
+    "name": "OnePlus Pad 2",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "OPD2415": {
+    "name": "OnePlus Pad 3",
+    "regions": [
+      "GLO",
+      "EU"
+    ]
+  },
+  "OPD2504": {
+    "name": "OnePlus Pad Go 2 WiFi",
+    "regions": [
+      "EU"
+    ]
+  }
+}

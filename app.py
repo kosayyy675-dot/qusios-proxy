@@ -1,5 +1,6 @@
 import fcntl
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -10,7 +11,7 @@ import requests
 from flask import Flask, request, Response, stream_with_context, redirect
 
 app = Flask(__name__)
-ALLOWED_DOMAINS = ("allawnfs.com", "allawnofs.com", "allawnos.com", "allawntech.com")
+ALLOWED_DOMAINS = ("allawnfs.com", "allawnos.com", "allawntech.com")
 USER_AGENT = "okhttp/3.12.12"
 VENDOR_USER_ID = "oplus-ota|16002018"
 
@@ -71,6 +72,11 @@ def download_proxy():
     for header in ("Range", "If-Range"):
         if request.headers.get(header):
             headers[header] = request.headers[header]
+    # Ask the source for a byte range so it answers with exact size information.
+    client_range = "Range" in headers
+    headers.setdefault("Range", "bytes=0-")
+    headers["Accept-Encoding"] = "identity"
+    started = time.monotonic()
 
     # Follow only a small number of HTTPS redirects that remain on vendor CDN domains.
     session = requests.Session()
@@ -94,11 +100,21 @@ def download_proxy():
             return "Too many redirects", 502
 
         excluded = {"content-encoding", "transfer-encoding", "connection", "keep-alive", "proxy-authenticate",
-                    "proxy-authorization", "te", "trailers", "upgrade", "content-disposition"}
+                    "proxy-authorization", "te", "trailers", "upgrade"}
         out = [(k, v) for k, v in response.headers.items() if k.lower() not in excluded]
         out.append(("Content-Disposition", 'attachment; filename="OTA_Update.zip"'))
+        status = response.status_code
+        whole = re.fullmatch(r"bytes 0-(\d+)/(\d+)", response.headers.get("Content-Range", ""))
+        # The client asked for the whole file: a 206 covering all of it is a plain 200.
+        if not client_range and status == 206 and whole and int(whole[1]) + 1 == int(whole[2]):
+            status = 200
+            out = [(k, v) for k, v in out if k.lower() not in ("content-range", "content-length")]
+            out.append(("Content-Length", whole[2]))
+        if status in (200, 206) and not any(k.lower() == "accept-ranges" for k, _ in out):
+            out.append(("Accept-Ranges", "bytes"))
+        print(f"dl {urlparse(current).hostname} status={response.status_code} "
+              f"wait={time.monotonic() - started:.1f}s", flush=True)
         if request.method == "HEAD":
-            status = response.status_code
             response.close()
             return Response(status=status, headers=out)
 
@@ -111,7 +127,7 @@ def download_proxy():
                 response.close()
                 session.close()
 
-        return Response(stream_with_context(generate()), status=response.status_code, headers=out, direct_passthrough=True)
+        return Response(stream_with_context(generate()), status=status, headers=out, direct_passthrough=True)
     except requests.RequestException:
         if response is not None:
             response.close()

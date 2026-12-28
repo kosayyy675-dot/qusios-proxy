@@ -50,7 +50,7 @@ def detect_model(text):
 def main_kb():
     return InlineKeyboardMarkup([
         [InlineKeyboardButton("OPPO A Series", callback_data="cat_OPPO_A"), InlineKeyboardButton("OPPO Reno Series", callback_data="cat_OPPO_RENO")],
-        [InlineKeyboardButton("Realme Devices", callback_data="cat_REALME_DZ")],
+        [InlineKeyboardButton("Realme Devices", callback_data="cat_REALME_DZ"), InlineKeyboardButton("All Models (292)", callback_data="all_0")],
         [InlineKeyboardButton("Local Install Guide", callback_data="help"), InlineKeyboardButton("Join Channel", url=f"https://t." f"me/{CHANNEL_USER}")]
     ])
 
@@ -114,6 +114,18 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
             await c.bot.send_message(ADMIN_ID, f"New Firmware Request!\n\nUser: {user.first_name} (@{user.username or 'no_user'})\nModel: {model}\n\nQuick Add:\n/add {model} ColorOS_15 LINK")
         except Exception:
             pass
+    elif q.data.startswith("all_"):
+        page = int(q.data.split("_")[1])
+        cat = sorted(load_json(CATALOG_FILE, {}).keys())
+        per_page = 20
+        chunk = cat[page*per_page:(page+1)*per_page]
+        rows = [[InlineKeyboardButton(chunk[i], callback_data=f"dev_{chunk[i]}")] + ([InlineKeyboardButton(chunk[i+1], callback_data=f"dev_{chunk[i+1]}")] if i+1 < len(chunk) else []) for i in range(0, len(chunk), 2)]
+        nav = []
+        if page > 0: nav.append(InlineKeyboardButton("<< Prev", callback_data=f"all_{page-1}"))
+        if (page+1)*per_page < len(cat): nav.append(InlineKeyboardButton("Next >>", callback_data=f"all_{page+1}"))
+        if nav: rows.append(nav)
+        rows.append([InlineKeyboardButton("<< Main Menu", callback_data="menu")])
+        await q.edit_message_text(f"All Supported Models (Page {page+1}/{(len(cat)-1)//per_page + 1}):", reply_markup=InlineKeyboardMarkup(rows))
     elif q.data == "help":
         txt = "Local Install Guide:\n\n1. Download the .zip OTA package.\n2. Open Settings > About Device.\n3. Tap the ColorOS / Realme UI banner at the top.\n4. Tap the 3 dots (top right) > Local Install.\n5. Select the downloaded .zip file and reboot."
         await q.edit_message_text(txt, reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("<< Back", callback_data="menu")]]))

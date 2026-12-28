@@ -2,4 +2,4 @@ flask
 requests
 gunicorn
 python-telegram-bot
-oplus-ota
+oplus-ota==0.1.0

@@ -1,199 +1,245 @@
-"""Verified, region-aware OTA lookups backed by the oplus-ota catalog.
+"""Catalog-backed OTA lookup helpers for OPPO, OnePlus and realme.
 
-No guessed model/build combinations are generated here. A device is queryable
-only when the installed oplus-ota catalog contains a matching model+region.
+The upstream oplus-ota catalog is the source of model/region query profiles.
+A catalog entry is not proof that a rollout is currently available: live query
+results are the only source used for download offers.
 """
-
 from __future__ import annotations
 
 import logging
 import re
+import time
+import threading
 from typing import Any
+from urllib.parse import urlparse
+
+import httpx
 
 from oplus_ota import catalog
-from oplus_ota.protocol import query
+from oplus_ota.protocol import OtaError, query
 
 log = logging.getLogger(__name__)
-VARIANTS = list(catalog.load())
+_CACHE_TTL = 45.0
+DOMAINS = ("allawnfs.com", "allawnos.com", "allawntech.com")
+_CACHE = {}
+_CACHE_LOCK = threading.Lock()
+try:
+    VARIANTS = list(catalog.load())
+except Exception:
+    log.exception("Unable to load upstream OTA catalog")
+    VARIANTS = []
+
+CN_PREFIXES = ("PJ", "PH", "PK", "PG", "PF", "PE")
+GLOBAL_REGIONS = {"GLO", "GL", "EU", "IN"}
 
 
 def base_code(code: str) -> str:
-    code = str(code or "").strip().upper()
-    return code[:-2] if code.endswith("IN") else code
+    value = str(code or "").strip().upper()
+    # Some catalog aliases append IN to the model code. The actual region is
+    # still verified against the upstream variant list below.
+    return value[:-2] if value.endswith("IN") and value[:-2].startswith("CPH") else value
 
 
-def _variant_model(v: Any) -> str:
-    return str(getattr(v, "model", "") or "").strip().upper()
+def _get(obj: Any, key: str, default: Any = "") -> Any:
+    if isinstance(obj, dict):
+        return obj.get(key, default)
+    return getattr(obj, key, default)
 
 
-def _variant_region(v: Any) -> str:
-    return str(getattr(v, "region", "") or "").strip().upper()
+def _model(v: Any) -> str:
+    return str(_get(v, "model", "") or "").strip().upper()
+
+
+def _region(v: Any) -> str:
+    return str(_get(v, "region", "") or "").strip().upper()
 
 
 def _android_number(value: Any) -> int:
-    if isinstance(value, int):
-        return value
     match = re.search(r"\d+", str(value or ""))
-    return int(match.group(0)) if match else 0
+    return int(match.group()) if match else 0
 
 
-def supported_models() -> list[str]:
-    """Model codes present in the upstream OTA catalog."""
-    return sorted({m for m in (_variant_model(v) for v in VARIANTS) if m})
+def _usable(v: Any) -> bool:
+    """Only expose profiles with the fields needed by protocol.query."""
+    return all(str(_get(v, field, "") or "").strip() for field in ("product", "server", "base_version"))
 
 
 def model_variants(code: str, region: str | None = None) -> list[Any]:
     model = base_code(code)
-    region = str(region or "").strip().upper()
-    return [
-        v for v in VARIANTS
-        if _variant_model(v) == model and (not region or _variant_region(v) == region)
-    ]
+    wanted_region = str(region or "").strip().upper()
+    return [v for v in VARIANTS if _model(v) == model and _usable(v)
+            and (not wanted_region or _region(v) == wanted_region)]
+
+
+def supported_models() -> list[str]:
+    return sorted({_model(v) for v in VARIANTS if _model(v) and _usable(v)})
 
 
 def regions(code: str) -> list[str]:
-    """Return only regions explicitly present for this model in the OTA catalog."""
-    available = sorted({_variant_region(v) for v in model_variants(code) if _variant_region(v)})
-    if str(code).strip().upper().endswith("IN"):
-        return ["IN"] if "IN" in available else []
-    return available
+    model = base_code(code)
+    available = {_region(v) for v in model_variants(model) if _region(v)}
+    if model.startswith(CN_PREFIXES):
+        available &= {"CN"}
+    elif model.startswith("CPH"):
+        available &= GLOBAL_REGIONS
+    # RMX and OnePlus model families can have different region suffixes;
+    # trust only explicit upstream model+region profiles for those.
+    return sorted(available)
 
 
 def android_versions(code: str, region: str) -> list[int]:
-    return sorted({
-        _android_number(getattr(v, "android", 0))
-        for v in model_variants(code, region)
-        if _android_number(getattr(v, "android", 0)) > 0
-    })
+    return sorted({_android_number(_get(v, "android", 0)) for v in model_variants(code, region)
+                   if _android_number(_get(v, "android", 0)) > 0})
 
 
 def package_name(code: str) -> str | None:
-    names = sorted({
-        str(getattr(v, "device", "") or "").strip()
-        for v in model_variants(code)
-        if str(getattr(v, "device", "") or "").strip()
-    })
-    return " / ".join(names) if names else None
+    names = sorted({str(_get(v, "device", "") or "").strip() for v in model_variants(code)
+                    if str(_get(v, "device", "") or "").strip()})
+    return names[0] if names else None
 
 
 def _select_variant(code: str, region: str, android: int | None = None) -> Any | None:
     candidates = model_variants(code, region)
+    if android:
+        candidates = [v for v in candidates if _android_number(_get(v, "android", 0)) == int(android)]
     if not candidates:
         return None
-    if android:
-        exact = [v for v in candidates if _android_number(getattr(v, "android", 0)) == int(android)]
-        if not exact:
-            return None
-        candidates = exact
-    # Prefer stable/manual profiles, then the most specific/newest catalog row.
-    candidates.sort(key=lambda v: (
-        str(getattr(v, "req_mode", "manual")) != "manual",
-        -_android_number(getattr(v, "android", 0)),
-        str(getattr(v, "base_version", "")),
-    ))
+    candidates.sort(key=lambda v: (str(_get(v, "req_mode", "manual")) != "manual",
+                                   -_android_number(_get(v, "android", 0)),
+                                   str(_get(v, "base_version", ""))))
     return candidates[0]
 
 
-def fetch_update_chain(
-    code: str,
-    region: str,
-    current_android: int | None = None,
-    from_ota_version: str | None = None,
-    max_steps: int = 5,
-) -> list[Any]:
-    """Query sequential OTA offers, advancing from each returned OTA version.
+class BadQuery(ValueError):
+    pass
 
-    When ``from_ota_version`` is omitted, the upstream catalog's baseline for
-    the selected Android generation is used. This is less exact than querying
-    from the phone's own OTA version, so callers should offer that input.
-    """
-    model = base_code(code)
-    region = str(region or "").strip().upper()
-    if region not in regions(model):
-        return []
 
-    variant = _select_variant(model, region, current_android)
-    if variant is None:
-        return []
+_INFLIGHT: dict = {}
+RETRIES = 3
+BACKOFF = 1.0
 
-    start_version = str(from_ota_version or getattr(variant, "base_version", "") or "").strip()
-    if not start_version or not start_version.startswith(model + "_"):
-        return []
 
-    try:
-        limit = max(1, min(int(max_steps), 8))
-    except (TypeError, ValueError):
-        limit = 5
+def valid_start(model: str, region: str, ota_version: str) -> bool:
+    """The prefix is the model, optionally followed by the region NV id."""
+    nv = catalog.REGIONS.get(region, ("", ""))[0]
+    prefix = str(ota_version or "").split("_", 1)[0].upper()
+    return "_" in str(ota_version) and prefix in {model, model + nv}
 
-    chain: list[Any] = []
-    seen = {start_version}
-    current_version = start_version
-    android = current_android or _android_number(getattr(variant, "android", 0))
 
-    for step in range(limit):
+def build_key(ota_version: str):
+    """Orderable key for MODEL_11.H.01_0001_202501010000, else None."""
+    m = re.fullmatch(r"[A-Z0-9]+_(\d+)\.([A-Z])\.(\d+)_(\d+)_(\d+)", str(ota_version).upper())
+    if not m:
+        return None
+    a, letter, b, c, stamp = m.groups()
+    return int(a), letter, int(b), int(c), int(stamp)
+
+
+def vendor_url(url: str) -> bool:
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    return parsed.scheme == "https" and any(host == d or host.endswith("." + d) for d in DOMAINS)
+
+
+def _query_with_retry(*args):
+    for attempt in range(RETRIES):
         try:
-            package = query(
-                getattr(variant, "product"),
-                current_version,
-                getattr(variant, "server"),
-                getattr(variant, "nv", ""),
-                android,
-                getattr(variant, "req_mode", "manual"),
-            )
+            return query(*args)
+        except (httpx.TransportError, httpx.HTTPStatusError) as exc:
+            status = getattr(getattr(exc, "response", None), "status_code", 0)
+            if (status and status < 500 and status != 429) or attempt == RETRIES - 1:
+                raise
+            time.sleep(BACKOFF * 2 ** attempt)
+
+
+def check_chain(code, region, current_android=None, from_ota_version=None, max_steps=5):
+    """Return (status, packages). Status: ok, no_update, network_error, server_error, unsupported."""
+    model, region = base_code(code), str(region or "").strip().upper()
+    limit = max(1, min(int(max_steps or 5), 8))
+    variant = _select_variant(model, region, current_android) if region in regions(model) else None
+    if variant is None:
+        return "unsupported", []
+    start = str(from_ota_version or variant.base_version).strip().upper()
+    if not valid_start(model, region, start):
+        return "unsupported", []
+    key = (model, region, int(current_android or 0), start, limit)
+    with _CACHE_LOCK:
+        lock = _INFLIGHT.setdefault(key, threading.Lock())
+    with lock:  # identical concurrent requests wait and then hit the cache
+        cached = _CACHE.get(key)
+        if cached and time.monotonic() - cached[0] < _CACHE_TTL:
+            return cached[1], list(cached[2])
+        status, chain = _walk(variant, model, region, current_android, start, limit)
+        if status in ("ok", "no_update"):
+            with _CACHE_LOCK:
+                if len(_CACHE) >= 256:
+                    _CACHE.clear()
+                _CACHE[key] = (time.monotonic(), status, list(chain))
+    return status, chain
+
+
+def _walk(variant, model, region, current_android, start, limit):
+    chain, seen, current = [], {start}, start
+    android = int(current_android or variant.android)
+    for _ in range(limit):
+        try:
+            package = _query_with_retry(variant.product, current, variant.server,
+                                        variant.nv, android, variant.req_mode)
+        except OtaError as exc:
+            log.info("No offer for %s/%s: %s", model, region, exc)
+            none = "no update" in str(exc) or "check failed" in str(exc)
+            return ("ok" if chain else "no_update" if none else "server_error"), chain
+        except httpx.HTTPError as exc:
+            log.warning("Network error for %s/%s: %s", model, region, type(exc).__name__)
+            return ("ok" if chain else "network_error"), chain
         except Exception as exc:
-            log.info("OTA query stopped for %s/%s at step %s: %s", model, region, step + 1, type(exc).__name__)
+            log.warning("Query failed for %s/%s: %s", model, region, type(exc).__name__)
+            return ("ok" if chain else "server_error"), chain
+        new = str(package.ota_version or "").strip()
+        if not new or new in seen:
             break
-
-        next_version = str(getattr(package, "ota_version", "") or "").strip()
-        package_url = str(getattr(package, "url", "") or "").strip()
-        if not package_url:
-            break
-
-        # A repeated / missing OTA identifier cannot safely advance the chain.
-        if next_version and next_version in seen:
-            break
-
+        old_key, new_key = build_key(current), build_key(new)
+        if old_key and new_key and new_key <= old_key:
+            break  # never offer the same or an older build
+        if not vendor_url(str(package.url or "")):
+            return ("ok" if chain else "server_error"), chain
         chain.append(package)
-        if not next_version:
-            break
-
-        seen.add(next_version)
-        current_version = next_version
-
-        returned_android = _android_number(getattr(package, "android", ""))
-        if returned_android and returned_android != android:
-            next_variant = _select_variant(model, region, returned_android)
-            # Do not query a new Android generation with an old generation's profile.
-            if next_variant is None:
+        seen.add(new)
+        current = new
+        returned = _android_number(package.android)
+        if returned and returned != android:
+            nxt = _select_variant(model, region, returned)
+            if nxt is None:
                 break
-            variant = next_variant
-            android = returned_android
+            variant, android = nxt, returned
+    return ("ok" if chain else "no_update"), chain
 
-    return chain
+
+def fetch_update_chain(code, region, current_android=None, from_ota_version=None, max_steps=5):
+    return check_chain(code, region, current_android, from_ota_version, max_steps)[1]
 
 
 def latest(code: str, region: str, current_android: int | None = None):
-    """Compatibility helper: return the first package from the selected branch."""
     chain = fetch_update_chain(code, region, current_android=current_android, max_steps=1)
     return chain[0] if chain else None
 
 
+def status_of(code: str) -> str:
+    """Supported / Unverified / Unsupported (catalog support, not rollout availability)."""
+    if regions(code):
+        return "Supported"
+    return "Unverified" if model_variants(code) else "Unsupported"
+
+
 def major(ver: str) -> int:
-    """Best-effort Android/ColorOS major parser retained for old DB entries."""
-    text = str(ver or "")
-    match = re.search(r"(?:ColorOS\s*|Realme\s*UI\s*|OxygenOS\s*|_|^)(1[3-8])(?=[._\s(]|$)", text, re.I)
+    match = re.search(r"(?:ColorOS\s*|Realme\s*UI\s*|OxygenOS\s*|_|^)(1[3-8])(?=[._\s(]|$)", str(ver or ""), re.I)
     return int(match.group(1)) if match else 0
 
 
 def next_version(versions: list[dict], current: int):
-    """Choose the nearest higher major, or newest build in the current major."""
-    def key(item):
-        nums = re.findall(r"\d+", str(item.get("ver", "")).split("(")[0])
-        return tuple(int(n) for n in nums[:6])
-
-    newer = [x for x in versions if major(x.get("ver", "")) > current]
-    if newer:
-        step = min(major(x.get("ver", "")) for x in newer)
-        return max((x for x in newer if major(x.get("ver", "")) == step), key=key)
+    """Legacy manual-link selector; do not use it to infer a live OTA chain."""
     same = [x for x in versions if major(x.get("ver", "")) == current]
-    return max(same, key=key) if same else None
+    if same:
+        return max(same, key=lambda x: tuple(int(n) for n in re.findall(r"\d+", str(x.get("ver", "")))[:6]))
+    newer = [x for x in versions if major(x.get("ver", "")) > current]
+    return min(newer, key=lambda x: major(x.get("ver", ""))) if newer else None

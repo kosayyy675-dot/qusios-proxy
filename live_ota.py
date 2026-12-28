@@ -1,9 +1,16 @@
-"""Convert sequential official OTA package results to bot-friendly records."""
+"""Normalize live vendor OTA offers for Telegram presentation."""
+from __future__ import annotations
+from urllib.parse import urlparse
+from ota_fetch import check_chain
 
-from ota_fetch import fetch_update_chain
+ALLOWED_DOMAINS = ("allawnfs.com", "allawnos.com", "allawntech.com")
 
 
-def _human_size(size):
+def _value(obj, name, default=""):
+    return obj.get(name, default) if isinstance(obj, dict) else getattr(obj, name, default)
+
+
+def _size(size):
     try:
         size = int(size or 0)
     except (TypeError, ValueError):
@@ -15,30 +22,54 @@ def _human_size(size):
     return f"{size / (1024 ** 2):.0f} MB"
 
 
+def _safe_url(raw):
+    parsed = urlparse(str(raw or "").strip())
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or not any(host == d or host.endswith("." + d) for d in ALLOWED_DOMAINS):
+        return ""
+    return parsed.geturl()
+
+
 def fetch_live_ota(model, region="CN", current_android=None, from_ota_version=None, max_steps=5):
-    """Return a list of verified OTA steps, or an empty list if none are offered."""
-    packages = fetch_update_chain(
-        model,
-        region,
-        current_android=current_android,
-        from_ota_version=from_ota_version,
-        max_steps=max_steps,
-    )
+    return fetch_live_ota_status(model, region, current_android, from_ota_version, max_steps)[1]
+
+
+def fetch_live_ota_status(model, region="CN", current_android=None, from_ota_version=None, max_steps=5):
+    status, packages = check_chain(model, region, current_android, from_ota_version, max_steps)
     result = []
     for package in packages:
-        url = str(getattr(package, "url", "") or "").strip()
+        url = _safe_url(_value(package, "url", ""))
         if not url:
             continue
+        size = _value(package, "size", 0)
+        try:
+            size_bytes = int(size or 0)
+        except (TypeError, ValueError):
+            size_bytes = 0
+        # Do not label beta/hidden/ARB unless the upstream object explicitly
+        # supplies such metadata. Unknown is safer than an invented guarantee.
+        channel = str(_value(package, "channel", "") or _value(package, "type", "") or _value(package, "release_type", "") or "Unknown")
+        is_beta = _value(package, "is_beta", _value(package, "beta", None))
+        is_hidden = _value(package, "is_hidden", _value(package, "hidden", None))
+        if is_beta is True:
+            channel = "Beta"
+        elif is_hidden is True:
+            channel = "Hidden"
+        arb = _value(package, "arb_safe", _value(package, "anti_rollback_safe", None))
         result.append({
-            "ver": str(getattr(package, "version", "") or getattr(package, "ota_version", "") or "Official OTA"),
-            "ota_version": str(getattr(package, "ota_version", "") or ""),
+            "ver": str(_value(package, "version", "") or _value(package, "ota_version", "") or "OTA package"),
+            "ota_version": str(_value(package, "ota_version", "") or ""),
             "url": url,
-            "size": _human_size(getattr(package, "size", 0)),
-            "size_bytes": int(getattr(package, "size", 0) or 0),
-            "md5": str(getattr(package, "md5", "") or ""),
-            "security_patch": str(getattr(package, "security_patch", "") or ""),
-            "android": str(getattr(package, "android", "") or ""),
-            "published": int(getattr(package, "published", 0) or 0),
-            "changelog": str(getattr(package, "changelog", "") or ""),
+            "size": _size(size_bytes),
+            "size_bytes": size_bytes,
+            "md5": str(_value(package, "md5", "") or ""),
+            "security_patch": str(_value(package, "security_patch", "") or ""),
+            "android": str(_value(package, "android", "") or ""),
+            "published": int(_value(package, "published", 0) or 0),
+            "changelog": str(_value(package, "changelog", "") or ""),
+            "channel": channel,
+            "is_beta": is_beta,
+            "is_hidden": is_hidden,
+            "arb_safe": arb,
         })
-    return result
+    return status, result

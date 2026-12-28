@@ -1,1462 +1,1250 @@
 {
-  "CPH2767": {
+  "CPH2411": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2767)"
-  },
-  "CPH2767IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2767IN)"
-  },
-  "CPH2769": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2769)"
-  },
-  "CPH2745": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2745)"
-  },
-  "CPH2745IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2745IN)"
-  },
-  "CPH2747": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2747)"
-  },
-  "CPH2723": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2723)"
-  },
-  "CPH2723IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2723IN)"
-  },
-  "CPH2653": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2653)"
-  },
-  "PKX110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PKX110)"
-  },
-  "CPH2691": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2691)"
-  },
-  "CPH2691IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2691IN)"
-  },
-  "CPH2645": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2645)"
-  },
-  "PKG110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PKG110)"
-  },
-  "CPH2649": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2649)"
-  },
-  "CPH2649IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2649IN)"
-  },
-  "PJZ110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PJZ110)"
-  },
-  "CPH2585": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO Reno 11 5G (IN)"
-  },
-  "CPH2585IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO Reno 11 5G (IN)"
-  },
-  "CPH2609": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2609)"
-  },
-  "PJE110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PJE110)"
-  },
-  "PJE110YS": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PJE110YS)"
-  },
-  "CPH2573": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2573)"
-  },
-  "CPH2573IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2573IN)"
-  },
-  "CPH2581": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2581)"
-  },
-  "PJD110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PJD110)"
-  },
-  "CPH2487": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2487)"
-  },
-  "PHK110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PHK110)"
-  },
-  "PHK110YS": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PHK110YS)"
-  },
-  "CPH2447": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2447)"
-  },
-  "CPH2449": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2449)"
-  },
-  "PHB110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PHB110)"
+    "reg": "IN",
+    "name": "OnePlus 10R 150W",
+    "status": "Supported"
   },
   "CPH2413": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2413)"
+    "reg": "IN",
+    "name": "OnePlus 10T/Ace Pro",
+    "status": "Supported"
   },
   "CPH2415": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2415)"
-  },
-  "PGP110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PGP110)"
+    "reg": "EU,GLO",
+    "name": "OnePlus 10T/Ace Pro",
+    "status": "Supported"
   },
   "CPH2423": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2423)"
+    "reg": "IN",
+    "name": "OnePlus 10R 80W",
+    "status": "Supported"
   },
-  "PGKM10": {
+  "CPH2447": {
     "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PGKM10)"
+    "reg": "IN",
+    "name": "OnePlus 11",
+    "status": "Supported"
   },
-  "CPH2411": {
+  "CPH2449": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2411)"
-  },
-  "NE2211": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (NE2211)"
-  },
-  "NE2213": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (NE2213)"
-  },
-  "NE2210": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (NE2210)"
-  },
-  "PKR110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PKR110)"
-  },
-  "PJF110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PJF110)"
-  },
-  "PJX110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO Reno 12 Pro (CN)"
-  },
-  "PHP110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PHP110)"
-  },
-  "PJA110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PJA110)"
-  },
-  "PGZ110": {
-    "pid": "",
-    "reg": "CN",
-    "name": "OPPO/Realme (PGZ110)"
-  },
-  "CPH2717": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2717)"
-  },
-  "CPH2717IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2717IN)"
-  },
-  "CPH2719": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2719)"
-  },
-  "CPH2807": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2807)"
-  },
-  "CPH2805": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2805)"
-  },
-  "CPH2805IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2805IN)"
-  },
-  "CPH2943": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2943)"
-  },
-  "CPH2943IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2943IN)"
-  },
-  "CPH2955": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2955)"
-  },
-  "CPH2955IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2955IN)"
-  },
-  "CPH2619": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2619)"
-  },
-  "CPH2619IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2619IN)"
-  },
-  "CPH2621": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2621)"
-  },
-  "CPH2613": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2613)"
-  },
-  "CPH2613IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2613IN)"
-  },
-  "CPH2467": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2467)"
+    "reg": "EU,GLO",
+    "name": "OnePlus 11",
+    "status": "Supported"
   },
   "CPH2465": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2465)"
+    "reg": "EU,GLO",
+    "name": "OnePlus Nord CE 3 Lite",
+    "status": "Supported"
+  },
+  "CPH2467": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus Nord CE 3 Lite",
+    "status": "Supported"
+  },
+  "CPH2487": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus 11R/Ace 2",
+    "status": "Supported"
+  },
+  "CPH2491": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus Nord 3",
+    "status": "Supported"
+  },
+  "CPH2493": {
+    "pid": "",
+    "reg": "EU,GLO",
+    "name": "OnePlus Nord 3",
+    "status": "Supported"
+  },
+  "CPH2551": {
+    "pid": "",
+    "reg": "EU,IN",
+    "name": "OnePlus Open",
+    "status": "Supported"
   },
   "CPH2569": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO A78 4G (Global)"
+    "reg": "IN",
+    "name": "OnePlus Nord CE 3",
+    "status": "Supported"
+  },
+  "CPH2573": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus 12",
+    "status": "Supported"
+  },
+  "CPH2581": {
+    "pid": "",
+    "reg": "EU,GLO",
+    "name": "OnePlus 12",
+    "status": "Supported"
+  },
+  "CPH2585": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus 12R/Ace 3",
+    "status": "Supported"
+  },
+  "CPH2609": {
+    "pid": "",
+    "reg": "EU,GLO",
+    "name": "OnePlus 12R/Ace 3",
+    "status": "Supported"
+  },
+  "CPH2613": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus Nord CE 4",
+    "status": "Supported"
+  },
+  "CPH2619": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus Nord CE 4 Lite",
+    "status": "Supported"
+  },
+  "CPH2621": {
+    "pid": "",
+    "reg": "EU,GLO",
+    "name": "OnePlus Nord CE 4 Lite",
+    "status": "Supported"
+  },
+  "CPH2645": {
+    "pid": "",
+    "reg": "EU,GLO",
+    "name": "OnePlus 13R/Ace 5",
+    "status": "Supported"
+  },
+  "CPH2649": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus 13",
+    "status": "Supported"
+  },
+  "CPH2653": {
+    "pid": "",
+    "reg": "EU,GLO",
+    "name": "OnePlus 13",
+    "status": "Supported"
+  },
+  "CPH2661": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus Nord 4",
+    "status": "Supported"
+  },
+  "CPH2663": {
+    "pid": "",
+    "reg": "EU,GLO",
+    "name": "OnePlus Nord 4",
+    "status": "Supported"
+  },
+  "CPH2691": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus 13R/Ace 5",
+    "status": "Supported"
   },
   "CPH2707": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2707)"
-  },
-  "CPH2707IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2707IN)"
+    "reg": "IN",
+    "name": "OnePlus Nord 5",
+    "status": "Supported"
   },
   "CPH2709": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2709)"
+    "reg": "EU,GLO",
+    "name": "OnePlus Nord 5",
+    "status": "Supported"
+  },
+  "CPH2717": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus Nord CE 5",
+    "status": "Supported"
+  },
+  "CPH2719": {
+    "pid": "",
+    "reg": "EU,GLO",
+    "name": "OnePlus Nord CE 5",
+    "status": "Supported"
+  },
+  "CPH2723": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus 13s",
+    "status": "Supported"
+  },
+  "CPH2745": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus 15",
+    "status": "Supported"
+  },
+  "CPH2747": {
+    "pid": "",
+    "reg": "EU,GLO",
+    "name": "OnePlus 15",
+    "status": "Supported"
+  },
+  "CPH2767": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus 15R/Ace6T",
+    "status": "Supported"
+  },
+  "CPH2769": {
+    "pid": "",
+    "reg": "EU,GLO",
+    "name": "OnePlus 15R/Ace6T",
+    "status": "Supported"
   },
   "CPH2793": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2793)"
-  },
-  "CPH2793IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2793IN)"
+    "reg": "IN",
+    "name": "OnePlus Nord 6",
+    "status": "Supported"
   },
   "CPH2795": {
     "pid": "",
     "reg": "GLO",
-    "name": "OPPO/Realme (CPH2795)"
+    "name": "OnePlus Nord 6",
+    "status": "Supported"
   },
-  "CPH2661": {
+  "CPH2805": {
+    "pid": "",
+    "reg": "IN",
+    "name": "OnePlus Nord CE 6",
+    "status": "Supported"
+  },
+  "CPH2807": {
     "pid": "",
     "reg": "GLO",
-    "name": "OPPO/Realme (CPH2661)"
+    "name": "OnePlus Nord CE 6",
+    "status": "Supported"
   },
-  "CPH2661IN": {
+  "CPH2943": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2661IN)"
+    "reg": "IN",
+    "name": "OnePlus Nord CE 6 Lite",
+    "status": "Supported"
   },
-  "CPH2663": {
+  "CPH2955": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2663)"
+    "reg": "IN",
+    "name": "OnePlus N6",
+    "status": "Supported"
   },
-  "CPH2491": {
+  "NE2210": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2491)"
+    "reg": "CN",
+    "name": "OnePlus 10 Pro",
+    "status": "Supported"
   },
-  "CPH2493": {
+  "NE2211": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2493)"
+    "reg": "IN",
+    "name": "OnePlus 10 Pro",
+    "status": "Supported"
   },
-  "CPH2551": {
+  "NE2213": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2551)"
+    "reg": "EU,GLO",
+    "name": "OnePlus 10 Pro",
+    "status": "Supported"
   },
-  "CPH2551IN": {
+  "OPD2203": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2551IN)"
+    "reg": "EU,GLO,IN",
+    "name": "OnePlus Pad",
+    "status": "Supported"
   },
-  "CPH2499": {
+  "OPD2403": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (CPH2499)"
+    "reg": "EU,GLO,IN",
+    "name": "OnePlus Pad 2",
+    "status": "Supported"
+  },
+  "OPD2404": {
+    "pid": "",
+    "reg": "CN",
+    "name": "OnePlus Pad Pro",
+    "status": "Supported"
+  },
+  "OPD2413": {
+    "pid": "",
+    "reg": "CN",
+    "name": "OnePlus Pad 2 Pro",
+    "status": "Supported"
+  },
+  "OPD2415": {
+    "pid": "",
+    "reg": "EU,GLO,IN",
+    "name": "OnePlus Pad 3",
+    "status": "Supported"
+  },
+  "OPD2504": {
+    "pid": "",
+    "reg": "EU,GLO,IN",
+    "name": "OnePlus Pad Go 2 WiFi",
+    "status": "Supported"
+  },
+  "OPD2505": {
+    "pid": "",
+    "reg": "EU,GLO,IN",
+    "name": "OnePlus Pad Go 2 5G",
+    "status": "Supported"
+  },
+  "OPD2513": {
+    "pid": "",
+    "reg": "CN",
+    "name": "加平板 3 Pro",
+    "status": "Supported"
+  },
+  "OPD2514": {
+    "pid": "",
+    "reg": "GLO,IN",
+    "name": "OnePlus Pad 4",
+    "status": "Supported"
+  },
+  "PGKM10": {
+    "pid": "",
+    "reg": "CN",
+    "name": "OnePlus 10R 80W",
+    "status": "Supported"
+  },
+  "PGP110": {
+    "pid": "",
+    "reg": "CN",
+    "name": "OnePlus 10T/Ace Pro",
+    "status": "Supported"
+  },
+  "PGZ110": {
+    "pid": "",
+    "reg": "CN",
+    "name": "OnePlus Ace Racing Edition",
+    "status": "Supported"
+  },
+  "PHB110": {
+    "pid": "",
+    "reg": "CN",
+    "name": "OnePlus 11",
+    "status": "Supported"
+  },
+  "PHK110": {
+    "pid": "",
+    "reg": "CN",
+    "name": "OnePlus 11R/Ace 2",
+    "status": "Supported"
   },
   "PHN110": {
     "pid": "",
     "reg": "CN",
-    "name": "OPPO/Realme (PHN110)"
+    "name": "OPPO Find N3",
+    "status": "Supported"
   },
-  "RMX5261": {
+  "PHP110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5261)"
+    "reg": "CN",
+    "name": "OnePlus Ace 2V",
+    "status": "Supported"
   },
-  "RMX5261IN": {
+  "PJA110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5261IN)"
+    "reg": "CN",
+    "name": "OnePlus Ace 2 Pro",
+    "status": "Supported"
   },
-  "RMX5171": {
+  "PJD110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5171)"
+    "reg": "CN",
+    "name": "OnePlus 12",
+    "status": "Supported"
   },
-  "RMX5171IN": {
+  "PJE110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5171IN)"
+    "reg": "CN",
+    "name": "OnePlus 12R/Ace 3",
+    "status": "Supported"
   },
-  "RMX5171RU": {
+  "PJF110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5171RU)"
+    "reg": "CN",
+    "name": "OnePlus Ace 3V",
+    "status": "Supported"
   },
-  "RMX5268": {
+  "PJX110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5268)"
+    "reg": "CN",
+    "name": "OnePlus Ace 3 Pro",
+    "status": "Supported"
   },
-  "RMX5268IN": {
+  "PJZ110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5268IN)"
+    "reg": "CN",
+    "name": "OnePlus 13",
+    "status": "Supported"
   },
-  "RMX5210": {
+  "PKG110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5210)"
+    "reg": "CN",
+    "name": "OnePlus 13R/Ace 5",
+    "status": "Supported"
   },
-  "RMX5210TR": {
+  "PKR110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5210TR)"
+    "reg": "CN",
+    "name": "OnePlus Ace 5 Pro",
+    "status": "Supported"
   },
-  "RMX5210RU": {
+  "PKX110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5210RU)"
+    "reg": "CN",
+    "name": "OnePlus 13T",
+    "status": "Supported"
   },
-  "RMX5210IN": {
+  "PLK110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5210IN)"
+    "reg": "CN",
+    "name": "OnePlus 15",
+    "status": "Supported"
   },
-  "RMX5200": {
+  "PLQ110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5200)"
+    "reg": "CN",
+    "name": "OnePlus Ace 6",
+    "status": "Supported"
   },
-  "RMX5085": {
+  "PLR110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5085)"
+    "reg": "CN",
+    "name": "OnePlus 15R/Ace6T",
+    "status": "Supported"
   },
-  "RMX5085TR": {
+  "PLU110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5085TR)"
+    "reg": "CN",
+    "name": "OnePlus Turbo 6",
+    "status": "Supported"
   },
-  "RMX5085RU": {
+  "PLZ110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5085RU)"
+    "reg": "CN",
+    "name": "OnePlus 15T",
+    "status": "Supported"
   },
-  "RMX5085IN": {
+  "PYB110": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5085IN)"
-  },
-  "RMX5011": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5011)"
-  },
-  "RMX5011TR": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5011TR)"
-  },
-  "RMX5011RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5011RU)"
-  },
-  "RMX5011IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5011IN)"
-  },
-  "RMX5010": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5010)"
-  },
-  "RMX5061": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5061)"
-  },
-  "RMX5061RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5061RU)"
-  },
-  "RMX5061IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5061IN)"
-  },
-  "RMX6688": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX6688)"
-  },
-  "RMX3853": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3853)"
-  },
-  "RMX3853TR": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3853TR)"
-  },
-  "RMX3853RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3853RU)"
-  },
-  "RMX3853IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3853IN)"
-  },
-  "RMX3850": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3850)"
-  },
-  "RMX3851": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme GT 6 (Global)"
-  },
-  "RMX3851TR": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3851TR)"
-  },
-  "RMX3851RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3851RU)"
-  },
-  "RMX3851IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3851IN)"
-  },
-  "RMX3852": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme GT Neo 6 (CN)"
-  },
-  "RMX3888": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme GT 5 Pro (CN)"
+    "reg": "CN",
+    "name": "OnePlus 16",
+    "status": "Supported"
   },
   "RMX2202": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX2202)"
-  },
-  "RMX2202RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX2202RU)"
-  },
-  "RMX3823": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3823)"
-  },
-  "RMX3820": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3820)"
-  },
-  "RMX3709": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3709)"
-  },
-  "RMX3709TR": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3709TR)"
-  },
-  "RMX3709RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3709RU)"
-  },
-  "RMX3706": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme GT 5 (CN)"
-  },
-  "RMX3301": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme GT 2 Pro (Global)"
-  },
-  "RMX3300": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3300)"
-  },
-  "RMX3311": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme GT 2 (Global)"
-  },
-  "RMX3312": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3312)"
-  },
-  "RMX3310": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3310)"
-  },
-  "RMX5071": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5071)"
-  },
-  "RMX5062": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 Pro (Global)"
-  },
-  "RMX5080": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Neo 7 (CN)"
-  },
-  "RMX5060": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 Pro (CN)"
-  },
-  "RMX3701": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 11 Pro+ 5G (CN)"
-  },
-  "RMX3700": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme GT Neo 5 (CN)"
-  },
-  "RMX3708": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 11 Pro 5G (CN)"
-  },
-  "RMX3563": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme C35"
-  },
-  "RMX3562": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme Narzo 50A Prime"
-  },
-  "RMX3561": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme C35"
-  },
-  "RMX3561RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme C35 (RU)"
-  },
-  "RMX3560": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme C35"
-  },
-  "RMX3357": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme Q5 Pro"
-  },
-  "RMX3370": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Neo2T"
+    "reg": "CN,EU,IN,RU,TH,TW",
+    "name": "realme GT 5G",
+    "status": "Supported"
   },
   "RMX3031": {
     "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 5G"
-  },
-  "RMX3350": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Neo 2"
-  },
-  "RMX3363": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Master Edition"
-  },
-  "RMX3360": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Master Edition"
-  },
-  "RMX3366": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Master Edition"
-  },
-  "RMX5131": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 (Global)"
-  },
-  "RMX5131TR": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 (TR)"
-  },
-  "RMX5131RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 (RU)"
-  },
-  "RMX5131IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 (IN)"
-  },
-  "RMX5120": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 Pro+ (Global)"
-  },
-  "RMX5120TR": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 Pro+ (TR)"
-  },
-  "RMX5120RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 Pro+ (RU)"
-  },
-  "RMX5120IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 Pro+ (IN)"
-  },
-  "RMX5250": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Neo 7 SE (Global)"
-  },
-  "RMX5250IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Neo 7 SE (IN)"
-  },
-  "RMX5111": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14 Pro+ (Global)"
-  },
-  "RMX5111IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14 Pro+ (IN)"
-  },
-  "RMX5112": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14 Pro+ Ultra"
-  },
-  "RMX5101": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14 Pro (Global)"
-  },
-  "RMX5101TR": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14 Pro (TR)"
-  },
-  "RMX5101RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14 Pro (RU)"
-  },
-  "RMX5101IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14 Pro (IN)"
-  },
-  "RMX5100": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14 Pro"
-  },
-  "RMX5106": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14 Pro+ (CN)"
-  },
-  "RMX5106IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14 Pro+ (IN)"
-  },
-  "RMX5105": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14 Pro (CN)"
-  },
-  "RMX3940": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 13 Pro+ 5G (Global)"
-  },
-  "RMX3940IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 13 Pro+ 5G (IN)"
-  },
-  "RMX5051": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 (CN)"
-  },
-  "RMX5051TR": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 (TR)"
-  },
-  "RMX5051RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 (RU)"
-  },
-  "RMX5051IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 (IN)"
-  },
-  "RMX5054": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 Ultra"
-  },
-  "RMX5050": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Neo 7 SE (CN)"
-  },
-  "RMX5055": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Neo 7 (Global)"
-  },
-  "RMX5056": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 (Global)"
-  },
-  "RMX5056IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT 7 (IN)"
-  },
-  "RMX5075": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Neo 7 Pro"
-  },
-  "RMX5070": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Neo 7 (CN)"
-  },
-  "RMX5070IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme GT Neo 7 (IN)"
-  },
-  "RMX3921": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 13 Pro+ (Global)"
-  },
-  "RMX3921IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 13 Pro 5G (IN)"
-  },
-  "RMX3920": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 13 Pro 5G (Global)"
-  },
-  "RMX3990": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme P2 Pro 5G (Global)"
-  },
-  "RMX3990IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme P2 Pro 5G (IN)"
-  },
-  "RMX3989": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme P2 Pro 5G"
-  },
-  "RMX3988": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 13 Pro (Global)"
-  },
-  "RMX5000": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14x 5G (Global)"
-  },
-  "RMX5000IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 14x 5G (IN)"
-  },
-  "RMX3952": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "realme 13+ 5G"
-  },
-  "RMX3951": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3951)"
-  },
-  "RMX3951IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3951IN)"
-  },
-  "RMX3993": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3993)"
-  },
-  "RMX3998": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3998)"
-  },
-  "RMX3998IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3998IN)"
-  },
-  "RMX3840": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3840)"
-  },
-  "RMX3840TR": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3840TR)"
-  },
-  "RMX3840RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3840RU)"
-  },
-  "RMX3840IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3840IN)"
-  },
-  "RMX3841": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 12 Pro+ (Global)"
-  },
-  "RMX3842": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3842)"
-  },
-  "RMX3842TR": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3842TR)"
-  },
-  "RMX3842RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3842RU)"
-  },
-  "RMX3842IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3842IN)"
-  },
-  "RMX3843": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 12 Pro (Global)"
-  },
-  "RMX3867": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 12+ 5G (Global)"
-  },
-  "RMX3867IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3867IN)"
-  },
-  "RMX3992": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3992)"
-  },
-  "RMX3999": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3999)"
-  },
-  "RMX3999IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3999IN)"
-  },
-  "RMX3785": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3785)"
-  },
-  "RMX3785IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3785IN)"
-  },
-  "RMX3771": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 11 Pro (Global)"
-  },
-  "RMX3770": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3770)"
-  },
-  "RMX3741": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 11 Pro+ (Global)"
-  },
-  "RMX3740": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3740)"
-  },
-  "RMX3780": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3780)"
-  },
-  "RMX3780IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3780IN)"
-  },
-  "RMX3686": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3686)"
-  },
-  "RMX3687": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3687)"
-  },
-  "RMX3661": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3661)"
-  },
-  "RMX3660": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3660)"
-  },
-  "RMX3663": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3663)"
-  },
-  "RMX3630": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3630)"
-  },
-  "RMX3612": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3612)"
-  },
-  "RMX3491": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3491)"
-  },
-  "RMX3393": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3393)"
-  },
-  "RMX3392": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3392)"
-  },
-  "RMX3472": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3472)"
-  },
-  "RMX3471": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3471)"
-  },
-  "RMX3478": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3478)"
-  },
-  "RMX3474": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3474)"
-  },
-  "RMX3461": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3461)"
-  },
-  "RMX3388": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3388)"
-  },
-  "RMX3521": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3521)"
-  },
-  "RMX3381": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3381)"
-  },
-  "RMX3151": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3151)"
+    "reg": "IN",
+    "name": "realme X7 Max/GT Neo",
+    "status": "Supported"
   },
   "RMX3081": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3081)"
-  },
-  "RMX3241": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3241)"
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA",
+    "name": "realme 8 Pro",
+    "status": "Supported"
   },
   "RMX3085": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3085)"
+    "reg": "EU,ID,IN,MEA,RU,SA,TH,TR",
+    "name": "realme 8",
+    "status": "Supported"
   },
-  "RMX3945": {
+  "RMX3151": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3945)"
-  },
-  "RMX3945IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3945IN)"
-  },
-  "RMX3782": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme C67 5G"
-  },
-  "RMX3997": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3997)"
-  },
-  "RMX3997IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3997IN)"
-  },
-  "RMX3950": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3950)"
-  },
-  "RMX3950IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3950IN)"
-  },
-  "RMX3197": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3197)"
+    "reg": "EU,ID,IN,RU",
+    "name": "realme 8i",
+    "status": "Supported"
   },
   "RMX3193": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3193)"
+    "reg": "IN",
+    "name": "realme C25",
+    "status": "Supported"
   },
-  "RMX3710": {
+  "RMX3197": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme C55 (Global)"
+    "reg": "IN",
+    "name": "realme C25s",
+    "status": "Supported"
   },
-  "RMX5264": {
+  "RMX3241": {
     "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5264)"
-  },
-  "RMX5264IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5264IN)"
-  },
-  "RMX5264RU": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5264RU)"
-  },
-  "RMX3944": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3944)"
-  },
-  "RMX3944IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX3944IN)"
-  },
-  "RMX5033": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5033)"
-  },
-  "RMX5033IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "OPPO/Realme (RMX5033IN)"
-  },
-  "RMX5003": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme C63 (Global)"
-  },
-  "RMX5003IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme C63 (IN)"
-  },
-  "RMX3868": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 12 Pro 5G (Global)"
-  },
-  "RMX3868IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 12 Pro 5G (IN)"
-  },
-  "RMX3869": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 12 Pro+ 5G (Global)"
-  },
-  "RMX3869IN": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 12 Pro+ 5G (IN)"
-  },
-  "RMX3750": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme Narzo 70 Pro 5G"
-  },
-  "RMX3396": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme GT Neo 3"
-  },
-  "RMX3395": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme GT Neo 3"
-  },
-  "RMX3430": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 9 Pro+ 5G"
-  },
-  "RMX3286": {
-    "pid": "",
-    "reg": "GLO",
-    "name": "Realme 8s 5G"
+    "reg": "BR,EU,ID,IN,LATAM,MY,RU,SA,TH,TW",
+    "name": "realme 8 5G",
+    "status": "Supported"
   },
   "RMX3242": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme GT Master Edition"
+    "reg": "EU,IN,LATAM,RU",
+    "name": "realme Narzo 30 5G",
+    "status": "Supported"
   },
-  "RMX5107": {
+  "RMX3286": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme 13 Pro 5G (Global)"
+    "reg": "EU,ID,IN,LATAM,MEA,RU,SA,TH,TW",
+    "name": "realme Narzo 50",
+    "status": "Supported"
   },
-  "RMX5107IN": {
+  "RMX3300": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme 13 Pro 5G (IN)"
+    "reg": "CN",
+    "name": "realme GT 2 Pro",
+    "status": "Supported"
   },
-  "RMX5116": {
+  "RMX3301": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme 13 Pro+ 5G (Global)"
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme GT 2 Pro",
+    "status": "Supported"
   },
-  "RMX5116IN": {
+  "RMX3310": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme 13 Pro+ 5G (IN)"
+    "reg": "CN",
+    "name": "realme GT 2",
+    "status": "Supported"
   },
-  "RMX5108": {
+  "RMX3311": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme 13 Pro 5G (Global)"
+    "reg": "BR,EU,ID,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme GT 2",
+    "status": "Supported"
   },
-  "RMX5108IN": {
+  "RMX3312": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme 13 Pro 5G (IN)"
+    "reg": "IN",
+    "name": "realme GT 2",
+    "status": "Supported"
   },
-  "RMX5110": {
+  "RMX3350": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme 13 Pro+ 5G (Global)"
+    "reg": "CN",
+    "name": "realme X7 Max/GT Neo",
+    "status": "Supported"
   },
-  "RMX5110IN": {
+  "RMX3357": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme 13 Pro+ 5G (IN)"
+    "reg": "CN",
+    "name": "realme GT Neo 2T",
+    "status": "Supported"
   },
-  "RMX5030": {
+  "RMX3360": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme C65 (Global)"
+    "reg": "IN",
+    "name": "realme GT Master Edition",
+    "status": "Supported"
   },
-  "RMX5030IN": {
+  "RMX3363": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme C65 (IN)"
+    "reg": "BR,EU,ID,LATAM,MEA,MY,RU,SA,TH,TW",
+    "name": "realme GT Master Edition",
+    "status": "Supported"
   },
-  "RMX5032": {
+  "RMX3366": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme C65 5G (Global)"
+    "reg": "CN",
+    "name": "realme GT Master Edition",
+    "status": "Supported"
   },
-  "RMX5032IN": {
+  "RMX3370": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme C65 5G (IN)"
+    "reg": "CN,EU,ID,IN,LATAM,MY,RU,TH,TR,TW",
+    "name": "realme GT Neo 2",
+    "status": "Supported"
   },
-  "RMX3987": {
+  "RMX3381": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme GT 6 (Global)"
+    "reg": "IN",
+    "name": "realme 8s 5G",
+    "status": "Supported"
   },
-  "RMX3987IN": {
+  "RMX3388": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme GT 6 (IN)"
+    "reg": "IN,MY",
+    "name": "realme 9 5G",
+    "status": "Supported"
   },
-  "RMX5004": {
+  "RMX3392": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme C63 5G (Global)"
+    "reg": "IN",
+    "name": "realme 9 Pro+",
+    "status": "Supported"
   },
-  "RMX5004IN": {
+  "RMX3393": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme C63 5G (IN)"
+    "reg": "BR,EU,ID,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme 9 Pro+",
+    "status": "Supported"
+  },
+  "RMX3395": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme Narzo 50 Pro",
+    "status": "Supported"
+  },
+  "RMX3396": {
+    "pid": "",
+    "reg": "TW",
+    "name": "realme Narzo 50 Pro",
+    "status": "Supported"
+  },
+  "RMX3430": {
+    "pid": "",
+    "reg": "ID,IN,TW",
+    "name": "realme Narzo 50A",
+    "status": "Supported"
+  },
+  "RMX3461": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme 9 5G Speed Edition",
+    "status": "Supported"
+  },
+  "RMX3471": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme 9 Pro 5G/Q5",
+    "status": "Supported"
+  },
+  "RMX3472": {
+    "pid": "",
+    "reg": "EU,ID,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme 9 Pro 5G/Q5",
+    "status": "Supported"
+  },
+  "RMX3474": {
+    "pid": "",
+    "reg": "EU,RU",
+    "name": "realme 9 SD695 5G",
+    "status": "Supported"
+  },
+  "RMX3478": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 9 Pro 5G/Q5",
+    "status": "Supported"
+  },
+  "RMX3491": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme 9i",
+    "status": "Supported"
+  },
+  "RMX3521": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR",
+    "name": "realme 9 4G",
+    "status": "Supported"
+  },
+  "RMX3560": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme GT Neo 3 80W",
+    "status": "Supported"
+  },
+  "RMX3561": {
+    "pid": "",
+    "reg": "EU,ID,IN,MEA,MY,RU,TH,TW",
+    "name": "realme GT Neo 3 80W",
+    "status": "Supported"
+  },
+  "RMX3563": {
+    "pid": "",
+    "reg": "CN,EU,ID,IN",
+    "name": "realme GT Neo 3 150W",
+    "status": "Supported"
+  },
+  "RMX3612": {
+    "pid": "",
+    "reg": "IN,SA,TH,TW",
+    "name": "realme 9i 5G",
+    "status": "Supported"
+  },
+  "RMX3630": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR",
+    "name": "realme 10",
+    "status": "Supported"
+  },
+  "RMX3660": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme 10 Pro",
+    "status": "Supported"
+  },
+  "RMX3661": {
+    "pid": "",
+    "reg": "ID,MY,RU,TH,TW",
+    "name": "realme 10 Pro",
+    "status": "Supported"
+  },
+  "RMX3663": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 10 Pro",
+    "status": "Supported"
+  },
+  "RMX3686": {
+    "pid": "",
+    "reg": "BR,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme 10 Pro+",
+    "status": "Supported"
+  },
+  "RMX3687": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 10 Pro+",
+    "status": "Supported"
+  },
+  "RMX3700": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme GT Neo 5 SE",
+    "status": "Supported"
+  },
+  "RMX3701": {
+    "pid": "",
+    "reg": "MEA",
+    "name": "realme GT Neo 5 SE",
+    "status": "Supported"
+  },
+  "RMX3706": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme GT3/Neo5",
+    "status": "Supported"
+  },
+  "RMX3708": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme GT Neo 5 240W",
+    "status": "Supported"
+  },
+  "RMX3709": {
+    "pid": "",
+    "reg": "MEA,RU,SA,TR",
+    "name": "realme GT3/Neo5",
+    "status": "Supported"
+  },
+  "RMX3710": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,RU,SA,TR",
+    "name": "realme Narzo N55",
+    "status": "Supported"
+  },
+  "RMX3740": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 11 Pro+ 5G",
+    "status": "Supported"
+  },
+  "RMX3741": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme 11 Pro+ 5G",
+    "status": "Supported"
+  },
+  "RMX3750": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme Narzo 60",
+    "status": "Supported"
+  },
+  "RMX3770": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 11 Pro 5G",
+    "status": "Supported"
+  },
+  "RMX3771": {
+    "pid": "",
+    "reg": "EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme 11 Pro 5G",
+    "status": "Supported"
+  },
+  "RMX3780": {
+    "pid": "",
+    "reg": "BR,EU,IN,LATAM,MEA,MY,SA,TH,TW",
+    "name": "realme 11 5G",
+    "status": "Supported"
+  },
+  "RMX3782": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme C67 5G",
+    "status": "Supported"
+  },
+  "RMX3785": {
+    "pid": "",
+    "reg": "BR,IN,LATAM,MY,SA,TH,TW",
+    "name": "realme 11x 5G",
+    "status": "Supported"
+  },
+  "RMX3820": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme GT5",
+    "status": "Supported"
+  },
+  "RMX3823": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme GT5 240W",
+    "status": "Supported"
+  },
+  "RMX3840": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme 12 Pro+ 5G",
+    "status": "Supported"
+  },
+  "RMX3841": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 12 Pro+ 5G",
+    "status": "Supported"
+  },
+  "RMX3842": {
+    "pid": "",
+    "reg": "BR,EU,IN,MEA,RU,SA,TR",
+    "name": "realme 12 Pro",
+    "status": "Supported"
+  },
+  "RMX3843": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 12 Pro",
+    "status": "Supported"
   },
   "RMX3844": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme 12+ 5G (Global)"
+    "reg": "IN,MEA",
+    "name": "realme P1 Pro 5G",
+    "status": "Supported"
   },
-  "RMX3844IN": {
+  "RMX3850": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme 12+ 5G (IN)"
+    "reg": "CN",
+    "name": "realme GT Neo 6 SE",
+    "status": "Supported"
+  },
+  "RMX3851": {
+    "pid": "",
+    "reg": "BR,EU,IN,LATAM,MEA,RU,SA,TH,TR",
+    "name": "realme GT6",
+    "status": "Supported"
+  },
+  "RMX3852": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme GT Neo 6",
+    "status": "Supported"
+  },
+  "RMX3853": {
+    "pid": "",
+    "reg": "BR,EU,IN,LATAM,MEA,RU,SA,TH,TR",
+    "name": "realme GT6T/6SE",
+    "status": "Supported"
+  },
+  "RMX3867": {
+    "pid": "",
+    "reg": "BR,CN,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme 12+ 5G",
+    "status": "Supported"
+  },
+  "RMX3868": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme Narzo 70 Pro",
+    "status": "Supported"
+  },
+  "RMX3869": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme Narzo 70 5G",
+    "status": "Supported"
   },
   "RMX3870": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme 12 5G (Global)"
+    "reg": "IN",
+    "name": "realme P1 5G",
+    "status": "Supported"
   },
-  "RMX3870IN": {
+  "RMX3888": {
     "pid": "",
-    "reg": "GLO",
-    "name": "Realme 12 5G (IN)"
+    "reg": "CN",
+    "name": "realme GT 5 Pro",
+    "status": "Supported"
+  },
+  "RMX3920": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 13 Pro+ 5G",
+    "status": "Supported"
+  },
+  "RMX3921": {
+    "pid": "",
+    "reg": "ID,IN,LATAM,MEA,MY,PH,TW",
+    "name": "realme 13 Pro+ 5G",
+    "status": "Supported"
+  },
+  "RMX3940": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme 14x 5G",
+    "status": "Supported"
+  },
+  "RMX3944": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme Narzo 80x 5G",
+    "status": "Supported"
+  },
+  "RMX3945": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme C73 5G",
+    "status": "Supported"
+  },
+  "RMX3950": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme C63 5G",
+    "status": "Supported"
+  },
+  "RMX3951": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme 13",
+    "status": "Supported"
+  },
+  "RMX3952": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 13",
+    "status": "Supported"
+  },
+  "RMX3987": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme P2 Pro 5G",
+    "status": "Supported"
+  },
+  "RMX3988": {
+    "pid": "",
+    "reg": "ID,LATAM,MEA,MY,PH,TW",
+    "name": "realme 13 Pro",
+    "status": "Supported"
+  },
+  "RMX3989": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 13 Pro",
+    "status": "Supported"
+  },
+  "RMX3990": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme 13 Pro",
+    "status": "Supported"
+  },
+  "RMX3992": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 12 5G",
+    "status": "Supported"
+  },
+  "RMX3993": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 12x",
+    "status": "Supported"
+  },
+  "RMX3997": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,SA,TH,TW",
+    "name": "realme C65 5G",
+    "status": "Supported"
+  },
+  "RMX3998": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme 12x",
+    "status": "Supported"
+  },
+  "RMX3999": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme 12 5G",
+    "status": "Supported"
+  },
+  "RMX5000": {
+    "pid": "",
+    "reg": "BR,ID,IN,LATAM,MEA,MY,TH,TW",
+    "name": "Realme 13+ 5G",
+    "status": "Supported"
+  },
+  "RMX5003": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme Narzo 70 Turbo 5G",
+    "status": "Supported"
+  },
+  "RMX5004": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme P1 Speed 5G",
+    "status": "Supported"
+  },
+  "RMX5010": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme GT7 Pro",
+    "status": "Supported"
+  },
+  "RMX5011": {
+    "pid": "",
+    "reg": "EU,IN,MEA,RU,TH,TR",
+    "name": "realme GT7 Pro",
+    "status": "Supported"
+  },
+  "RMX5030": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme P3 Ultra 5G",
+    "status": "Supported"
+  },
+  "RMX5032": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme P3 Pro 5G",
+    "status": "Supported"
+  },
+  "RMX5033": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme Narzo 80 Pro 5G",
+    "status": "Supported"
+  },
+  "RMX5050": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 14 Pro+ 5G",
+    "status": "Supported"
+  },
+  "RMX5051": {
+    "pid": "",
+    "reg": "BR,IN,LATAM,MEA,RU,SA,TH,TR",
+    "name": "realme 14 Pro+ 5G",
+    "status": "Supported"
+  },
+  "RMX5054": {
+    "pid": "",
+    "reg": "EU",
+    "name": "realme 14 Pro+ 5G",
+    "status": "Supported"
+  },
+  "RMX5055": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 14 Pro",
+    "status": "Supported"
+  },
+  "RMX5056": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme 14 Pro",
+    "status": "Supported"
+  },
+  "RMX5060": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme Neo7",
+    "status": "Supported"
+  },
+  "RMX5061": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TW",
+    "name": "realme GT 7",
+    "status": "Supported"
+  },
+  "RMX5062": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme Neo7 Turbo",
+    "status": "Supported"
+  },
+  "RMX5070": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme 14/P3",
+    "status": "Supported"
+  },
+  "RMX5071": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme Neo7x",
+    "status": "Supported"
+  },
+  "RMX5075": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 14/P3",
+    "status": "Supported"
+  },
+  "RMX5080": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme Neo7 SE",
+    "status": "Supported"
+  },
+  "RMX5085": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme GT 7T",
+    "status": "Supported"
+  },
+  "RMX5100": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 15 Pro",
+    "status": "Supported"
+  },
+  "RMX5101": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme 15 Pro",
+    "status": "Supported"
+  },
+  "RMX5105": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 15 5G",
+    "status": "Supported"
+  },
+  "RMX5106": {
+    "pid": "",
+    "reg": "IN,KZ",
+    "name": "realme 15 5G",
+    "status": "Supported"
+  },
+  "RMX5107": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme P4 Power 5G",
+    "status": "Supported"
+  },
+  "RMX5108": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme P4x 5G",
+    "status": "Supported"
+  },
+  "RMX5110": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme P4 5G",
+    "status": "Supported"
+  },
+  "RMX5111": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme 15T",
+    "status": "Supported"
+  },
+  "RMX5112": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme 15T",
+    "status": "Supported"
+  },
+  "RMX5116": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme P4 Pro 5G",
+    "status": "Supported"
+  },
+  "RMX5120": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme 16 Pro",
+    "status": "Supported"
+  },
+  "RMX5131": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme 16 Pro+",
+    "status": "Supported"
+  },
+  "RMX5171": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,KZ,LATAM,MEA,MY,RU,TH,TW,VN",
+    "name": "realme 16 5G",
+    "status": "Supported"
+  },
+  "RMX5200": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme GT 8 Pro",
+    "status": "Supported"
+  },
+  "RMX5210": {
+    "pid": "",
+    "reg": "BR,EU,ID,IN,LATAM,MEA,MY,RU,SA,TH,TR,TW",
+    "name": "realme GT 8 Pro",
+    "status": "Supported"
+  },
+  "RMX5250": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme 15x 5G",
+    "status": "Supported"
+  },
+  "RMX5261": {
+    "pid": "",
+    "reg": "IN",
+    "name": "realme Narzo 100 Lite 5G",
+    "status": "Supported"
+  },
+  "RMX5264": {
+    "pid": "",
+    "reg": "EU,IN,MEA,RU,TH",
+    "name": "realme narzo 90x",
+    "status": "Supported"
+  },
+  "RMX5268": {
+    "pid": "",
+    "reg": "IN,MEA,MY,TH,VN",
+    "name": "realme 16T",
+    "status": "Supported"
+  },
+  "RMX6688": {
+    "pid": "",
+    "reg": "CN",
+    "name": "realme GT 7",
+    "status": "Supported"
   }
 }

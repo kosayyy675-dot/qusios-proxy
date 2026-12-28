@@ -87,7 +87,9 @@ def download_proxy():
                 return "Invalid vendor redirect", 502
             current = urljoin(current, location)
             if not allowed_url(current):
-                return "Redirect outside allowed OTA domains", 403
+                p = urlparse(current)  # show only scheme and host, never the signed query
+                print("Blocked redirect:", p.scheme, p.hostname, flush=True)
+                return f"Redirect outside allowed OTA domains: {p.scheme}://{p.hostname}", 403
         else:
             return "Too many redirects", 502
 

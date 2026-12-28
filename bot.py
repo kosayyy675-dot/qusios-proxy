@@ -148,8 +148,7 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
         total_p = max(1, (len(cat) - 1) // per_page + 1)
         await q.edit_message_text(f"All Supported Models (Page {page+1}/{total_p}):", reply_markup=InlineKeyboardMarkup(rows))
     elif q.data.startswith("dev_"):
-        m = await q.edit_message_text(f"Fetching OTA info for {q.data[4:]}...")
-        await send_link(q.message.chat_id, c, q.data[4:], m)
+        await send_link(q.message.chat_id, c, q.data[4:], q.message)
     elif q.data.startswith("req_"):
         model = q.data[4:]
         user = q.from_user

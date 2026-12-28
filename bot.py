@@ -133,8 +133,21 @@ def main_kb():
         [InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), InlineKeyboardButton("📢 قناتنا @os_to_update", url=f"https://t.me/{CHANNEL_USER}")]
     ])
 
+async def is_sub(bot, uid):
+    if uid == ADMIN_ID: return True
+    try:
+        m = await bot.get_chat_member(f"@{CHANNEL_USER}", uid)
+        return m.status in ("member", "administrator", "creator")
+    except Exception:
+        return True
+
 async def start(u: Update, c: ContextTypes.DEFAULT_TYPE):
     track_user(u.effective_user.id)
+    if not await is_sub(c.bot, u.effective_user.id):
+        kb = InlineKeyboardMarkup([[InlineKeyboardButton("📢 اشترك في القناة أولاً", url=f"https://t.me{CHANNEL_USER}")]])
+        await u.message.reply_text("⚠️ باش تستعمل البوت وتتيليشارجي التحديثات مجاناً، لازم تشترك في قناتنا الرسمية أولاً ثم ابعث /start:", reply_markup=kb)
+        return
+
     welcome = (
         f"Welcome {u.effective_user.first_name} to **qusiOS** Official OTA Bot!\n\n"
         "Get direct high-speed official ColorOS & Realme UI firmware links, or ask our AI assistant anything about OPPO & Realme.\n\n"
@@ -227,6 +240,11 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
 
 async def on_msg(u: Update, c: ContextTypes.DEFAULT_TYPE):
     track_user(u.effective_user.id)
+    if not await is_sub(c.bot, u.effective_user.id):
+        kb = InlineKeyboardMarkup([[InlineKeyboardButton("📢 اشترك في القناة أولاً", url=f"https://t.me{CHANNEL_USER}")]])
+        await u.message.reply_text("⚠️ باش تستعمل البوت وتتيليشارجي التحديثات مجاناً، لازم تشترك في قناتنا الرسمية أولاً ثم ابعث /start:", reply_markup=kb)
+        return
+
     m = await u.message.reply_text("Processing...")
     code = await asyncio.to_thread(detect_model, u.message.text.strip())
     if code != "NONE":

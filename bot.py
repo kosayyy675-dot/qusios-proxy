@@ -7,7 +7,7 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, filters, ContextTypes
 
 TELEGRAM_TOKEN = os.environ.get("BOT_TOKEN", "")
-ADMIN_ID = 6542067332
+ADMIN_ID = int(os.environ.get("ADMIN_ID", "0") or "0")
 CHANNEL_USER = "os_to_update"
 DB_FILE = "firmware_db.json"
 USERS_FILE = "users_db.json"
@@ -31,21 +31,68 @@ def track_user(user_id):
         users.add(user_id)
         save_json(USERS_FILE, list(users))
 
-def ask_gemini(prompt):
+def ask_gemini(prompt, history=None):
+    """Gemini chat with separate system instructions and bounded per-user history."""
     key = os.environ.get("GEMINI_KEY", "").strip()
-    if not key: return "NO_KEY"
-    base = "https://generativelanguage.googleapis." + "com/v1beta/"
-    sys_prompt = "You are the official AI assistant for OS channel (@os_to_update), an expert in OPPO & Realme devices and ColorOS / Realme UI. Reply concisely in the exact language the user speaks (Algerian Darija, Arabic, or English): "
-    last_err = "UNKNOWN"
-    for target in ["models/gemini-flash-lite-latest", "models/gemini-flash-latest", "models/gemma-3-27b-it", "models/gemini-pro-latest"]:
+    if not key:
+        return "NO_KEY"
+
+    base = "https://generativelanguage.googleapis.com/v1beta/"
+    system_text = (
+        "You are the technical assistant for OS Official OTA Bot (@os_to_update). "
+        "You help with OPPO, OnePlus and Realme phones, ColorOS, OxygenOS, Realme UI "
+        "and official OTA updates. Reply in the same language and script as the latest "
+        "user message: Algerian Darija when the user uses Darija, Arabic when they use "
+        "Arabic, and English when they use English. Do not randomly mix languages. "
+        "Be concise, accurate and friendly. Do not repeat previous explanations unless "
+        "the user asks. If information is uncertain or may have changed, say so. "
+        "Never invent firmware links, build numbers, release dates or device support. "
+        "Do not claim to be OPPO/OnePlus/Realme staff or that this bot is an official "
+        "manufacturer service. For download/security problems, recommend official sources."
+    )
+
+    contents = []
+    for item in (history or [])[-10:]:
+        if item.get("role") in ("user", "model") and item.get("text"):
+            contents.append({"role": item["role"], "parts": [{"text": item["text"][:3000]}]})
+    contents.append({"role": "user", "parts": [{"text": prompt[:3000]}]})
+
+    last_err = "service unavailable"
+    for model in ("gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash-lite"):
         try:
-            r = requests.post(f"{base}{target}:generateContent?key={key}", json={"contents": [{"parts": [{"text": sys_prompt + prompt}]}]}, timeout=20)
-            if r.status_code == 200:
-                return r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-            last_err = f"{r.status_code}: {r.text[:80]}"
-        except Exception as e:
-            last_err = str(e)[:80]
-    return f"ERR ({last_err})"
+            response = requests.post(
+                f"{base}models/{model}:generateContent",
+                params={"key": key},
+                json={
+                    "system_instruction": {"parts": [{"text": system_text}]},
+                    "contents": contents,
+                    "generationConfig": {
+                        "temperature": 0.45,
+                        "topP": 0.9,
+                        "maxOutputTokens": 700
+                    }
+                },
+                timeout=(10, 35)
+            )
+            if response.status_code == 200:
+                data = response.json()
+                candidates = data.get("candidates") or []
+                if candidates:
+                    parts = candidates[0].get("content", {}).get("parts", [])
+                    answer = "".join(p.get("text", "") for p in parts if p.get("text")).strip()
+                    if answer:
+                        return answer[:3900]
+                last_err = "empty response"
+            else:
+                # Do not expose API response bodies, which may contain account details.
+                last_err = f"HTTP {response.status_code}"
+                if response.status_code not in (404, 429, 500, 502, 503):
+                    break
+        except requests.RequestException as exc:
+            last_err = type(exc).__name__
+        except (ValueError, KeyError, TypeError):
+            last_err = "invalid API response"
+    return f"AI_ERROR:{last_err}"
 
 def detect_model(text):
     m = re.search(r"\b(PJ|PH|PG|PF|PE|PK|CPH|RMX|NE|LE|KB|IN|DN|MT|IV)[A-Z0-9]{3,6}\b", text.upper())
@@ -100,6 +147,11 @@ async def stats_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
     users = load_json(USERS_FILE, [])
     db = load_json(DB_FILE, {})
     await u.message.reply_text(f"qusiOS Bot Stats:\n\n- Total Users: {len(users)}\n- Cached Firmwares: {len(db)}")
+
+async def reset_ai(u: Update, c: ContextTypes.DEFAULT_TYPE):
+    c.user_data.pop("ai_history", None)
+    await u.message.reply_text("تم مسح سياق المحادثة مع المساعد. / AI chat context cleared.")
+
 
 async def add_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
     if u.effective_user.id != ADMIN_ID or len(c.args) < 2 or not c.args[-1].startswith("http"): return
@@ -180,14 +232,28 @@ async def on_msg(u: Update, c: ContextTypes.DEFAULT_TYPE):
     if code != "NONE":
         await m.edit_text(f"{dev_name(code)} ({code})\nاختر المنطقة:", reply_markup=region_kb(code))
     else:
-        ans = await asyncio.to_thread(ask_gemini, u.message.text.strip())
-        await m.edit_text("Set GEMINI_KEY in Render first." if ans == "NO_KEY" else (ans[:4000]))
+        history = c.user_data.get("ai_history", [])
+        ans = await asyncio.to_thread(ask_gemini, u.message.text.strip(), history)
+        if ans == "NO_KEY":
+            await m.edit_text("المساعد غير مهيأ حالياً. يرجى ضبط GEMINI_KEY في Render.")
+        elif ans.startswith("AI_ERROR:"):
+            await m.edit_text("تعذر على المساعد الرد الآن بسبب مشكلة مؤقتة في خدمة الذكاء الاصطناعي. حاول بعد قليل.")
+        else:
+            history = (history + [
+                {"role": "user", "text": u.message.text.strip()},
+                {"role": "model", "text": ans}
+            ])[-12:]
+            c.user_data["ai_history"] = history
+            await m.edit_text(ans[:4000])
 
 def main():
+    if not TELEGRAM_TOKEN:
+        raise RuntimeError("BOT_TOKEN environment variable is missing")
     app = Application.builder().token(TELEGRAM_TOKEN).connect_timeout(30).read_timeout(30).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("stats", stats_cmd))
     app.add_handler(CommandHandler("add", add_cmd))
+    app.add_handler(CommandHandler("resetai", reset_ai))
     app.add_handler(CallbackQueryHandler(on_btn))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_msg))
     print("qusiOS CLOUD PRO BOT RUNNING!")

@@ -7,6 +7,7 @@ ADMIN_ID = 6542067332
 CHANNEL_USER = "os_to_update"
 DB_FILE = "firmware_db.json"
 USERS_FILE = "users_db.json"
+CATALOG_FILE = "devices_catalog.json"
 
 DEVICES = {
     "OPPO_A": [("OPPO A3 Pro 5G CN", "PJY110"), ("OPPO A3 Pro 5G Global", "CPH2639"), ("OPPO A3 / A3x Global", "CPH2683"), ("OPPO A60 Global", "CPH2631"), ("OPPO A78 4G/5G", "CPH2565"), ("OPPO A58 4G/5G", "CPH2577"), ("OPPO A98 5G", "CPH2529"), ("OPPO A79 5G", "CPH2553"), ("OPPO A2 Pro CN", "PJG110")],
@@ -30,10 +31,18 @@ def ask_gemini(prompt):
     key = os.environ.get("GEMINI_KEY", "").strip()
     if not key: return "NO_KEY"
     base = "https://generativelanguage.googleapis." + "com/v1beta/"
-    sys_prompt = "You are the official AI assistant for qusiOS channel (@os_to_update), an expert in OPPO & Realme devices and ColorOS / Realme UI. Reply concisely and clearly in the exact language the user speaks (Algerian Darija, Arabic, or English): "
-    for target in ["models/gemini-flash-lite-latest", "models/gemini-flash-latest", "models/gemma-3-27b-it"]:
+    sys_prompt = "You are the official AI assistant for OS channel (@os_to_update), an expert in OPPO & Realme devices and ColorOS / Realme UI. Reply concisely in the exact language the user speaks (Algerian Darija, Arabic, or English): "
+    models = ["models/gemini-flash-lite-latest", "models/gemini-flash-latest", "models/gemini-pro-latest", "models/gemma-3-27b-it", "models/gemma-3-12b-it"]
+    try:
+        ms = requests.get(f"{base}models?key={key}", timeout=8).json().get("models", [])
+        bad = ("audio", "image", "tts", "exp", "thinking", "vision", "2.0", "2.5", "embedding")
+        dyn = [m["name"] for m in ms if "generateContent" in m.get("supportedGenerationMethods", []) and not any(b in m["name"] for b in bad)]
+        models = list(dict.fromkeys(dyn + models))
+    except Exception:
+        pass
+    for target in models[:6]:
         try:
-            r = requests.post(f"{base}{target}:generateContent?key={key}", json={"contents": [{"parts": [{"text": sys_prompt + prompt}]}]}, timeout=25)
+            r = requests.post(f"{base}{target}:generateContent?key={key}", json={"contents": [{"parts": [{"text": sys_prompt + prompt}]}]}, timeout=20)
             if r.status_code == 200:
                 return r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
         except Exception:
@@ -42,7 +51,9 @@ def ask_gemini(prompt):
 
 def detect_model(text):
     m = re.search(r"\b(PJ|PH|PG|PF|PE|PK|CPH|RMX)[A-Z0-9]{3,6}\b", text.upper())
-    if m: return m.group(0)
+    if m:
+        cat = load_json(CATALOG_FILE, {})
+        return m.group(0)
     res = ask_gemini("Reply ONLY with exact OPPO/Realme model code (like PJY110 or CPH2637) or NONE: " + text).upper()
     return res if re.match(r"^(PJ|PH|PG|PF|PE|PK|CPH|RMX)[A-Z0-9]{3,6}$", res) else "NONE"
 

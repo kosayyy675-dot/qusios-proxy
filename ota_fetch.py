@@ -198,6 +198,9 @@ def check_chain(code, region, current_android=None, from_ota_version=None, max_s
 def _walk(variant, model, region, current_android, start, limit):
     chain, seen, current = [], {start}, start
     android = int(current_android or variant.android)
+    # The selected Android generation is a hard lower bound for this chain.
+    # Never fall back to an older catalog profile after a server response.
+    minimum_android = android
     for _ in range(limit):
         try:
             package = _query_with_retry(variant.product, current, variant.server,
@@ -218,13 +221,24 @@ def _walk(variant, model, region, current_android, start, limit):
         old_key, new_key = build_key(current), build_key(new)
         if old_key and new_key and new_key <= old_key:
             break  # never offer the same or an older build
-        if not vendor_url(str(package.url or "")):
+
+        returned = _android_number(_get(package, "android", ""))
+        if not returned:
+            log.warning("Rejecting OTA offer for %s/%s: Android version is not stated", model, region)
+            return ("ok" if chain else "version_unverified"), chain
+        if returned < minimum_android:
+            log.warning("Rejecting older OTA offer for %s/%s: selected Android %s, offer Android %s",
+                        model, region, minimum_android, returned)
+            return ("ok" if chain else "no_update"), chain
+        if not vendor_url(str(_get(package, "url", "") or "")):
             return ("ok" if chain else "server_error"), chain
+
         chain.append(package)
         seen.add(new)
         current = new
-        returned = _android_number(package.android)
-        if returned and returned != android:
+        if returned != android:
+            # A newer major release may be followed only through its own
+            # matching query profile. Keep the original lower bound fixed.
             nxt = _select_variant(model, region, returned)
             if nxt is None:
                 break

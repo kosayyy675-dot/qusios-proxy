@@ -241,6 +241,9 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
             await c.bot.send_message(ADMIN_ID, f"New Firmware Request!\n\nUser: {user.first_name} (@{user.username or 'no_user'})\nModel: {model}\n\nQuick Add:\n/add {model} ColorOS_15 LINK")
         except Exception:
             pass
+    elif q.data == "fail_help":
+        txt = "⚠️ حلول مشاكل فشل التثبيت (Verification / Installation Failed):\n\n✅ تطمّن: كل الملفات في البوت رسمية 100% ومن سيرفر الشركة مباشرة.\n\nإذا ظهر لك فشل التثبيت فالسبب أحد 4 أمور:\n1️⃣ اختلاف المنطقة: لا تثبّت روم عالمي على هاتف صيني (CN) أو العكس، ولا تخلط بين الهندي (IN) والأوروبي (EU).\n2️⃣ الرجوع لإصدار أقدم: لا يمكن تثبيت تحديث أقدم من الإصدار الموجود حالياً في هاتفك.\n3️⃣ تلف الملف: إذا انقطع النت أثناء التحميل في المتصفح قد يتلف الملف؛ استعمل تطبيق ADM أو 1DM.\n4️⃣ نقص المساحة: اترك 15GB فارغة على الأقل لفك ضغط التحديث."
+        await q.edit_message_text(txt, reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")]]))
     elif q.data == "help":
         txt = "Local Install Guide:\n\n1. Download the .zip OTA package.\n2. Open Settings > About Device.\n3. Tap the ColorOS / Realme UI banner at the top.\n4. Tap the 3 dots (top right) > Local Install.\n5. Select the downloaded .zip file and reboot."
         await q.edit_message_text(txt, reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("<< Back", callback_data="menu")]]))

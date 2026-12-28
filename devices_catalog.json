@@ -1,1170 +1,1462 @@
 {
   "CPH2767": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2767)"
   },
   "CPH2767IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2767IN)"
   },
   "CPH2769": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2769)"
   },
   "CPH2745": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2745)"
   },
   "CPH2745IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2745IN)"
   },
   "CPH2747": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2747)"
   },
   "CPH2723": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2723)"
   },
   "CPH2723IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2723IN)"
   },
   "CPH2653": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2653)"
   },
   "PKX110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PKX110)"
   },
   "CPH2691": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2691)"
   },
   "CPH2691IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2691IN)"
   },
   "CPH2645": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2645)"
   },
   "PKG110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PKG110)"
   },
   "CPH2649": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2649)"
   },
   "CPH2649IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2649IN)"
   },
   "PJZ110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PJZ110)"
   },
   "CPH2585": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO Reno 11 5G (IN)"
   },
   "CPH2585IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO Reno 11 5G (IN)"
   },
   "CPH2609": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2609)"
   },
   "PJE110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PJE110)"
   },
   "PJE110YS": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PJE110YS)"
   },
   "CPH2573": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2573)"
   },
   "CPH2573IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2573IN)"
   },
   "CPH2581": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2581)"
   },
   "PJD110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PJD110)"
   },
   "CPH2487": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2487)"
   },
   "PHK110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PHK110)"
   },
   "PHK110YS": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PHK110YS)"
   },
   "CPH2447": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2447)"
   },
   "CPH2449": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2449)"
   },
   "PHB110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PHB110)"
   },
   "CPH2413": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2413)"
   },
   "CPH2415": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2415)"
   },
   "PGP110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PGP110)"
   },
   "CPH2423": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2423)"
   },
   "PGKM10": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PGKM10)"
   },
   "CPH2411": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2411)"
   },
   "NE2211": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (NE2211)"
   },
   "NE2213": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (NE2213)"
   },
   "NE2210": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (NE2210)"
   },
   "PKR110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PKR110)"
   },
   "PJF110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PJF110)"
   },
   "PJX110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO Reno 12 Pro (CN)"
   },
   "PHP110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PHP110)"
   },
   "PJA110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PJA110)"
   },
   "PGZ110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PGZ110)"
   },
   "CPH2717": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2717)"
   },
   "CPH2717IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2717IN)"
   },
   "CPH2719": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2719)"
   },
   "CPH2807": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2807)"
   },
   "CPH2805": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2805)"
   },
   "CPH2805IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2805IN)"
   },
   "CPH2943": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2943)"
   },
   "CPH2943IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2943IN)"
   },
   "CPH2955": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2955)"
   },
   "CPH2955IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2955IN)"
   },
   "CPH2619": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2619)"
   },
   "CPH2619IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2619IN)"
   },
   "CPH2621": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2621)"
   },
   "CPH2613": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2613)"
   },
   "CPH2613IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2613IN)"
   },
   "CPH2467": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2467)"
   },
   "CPH2465": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2465)"
   },
   "CPH2569": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO A78 4G (Global)"
   },
   "CPH2707": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2707)"
   },
   "CPH2707IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2707IN)"
   },
   "CPH2709": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2709)"
   },
   "CPH2793": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2793)"
   },
   "CPH2793IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2793IN)"
   },
   "CPH2795": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2795)"
   },
   "CPH2661": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2661)"
   },
   "CPH2661IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2661IN)"
   },
   "CPH2663": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2663)"
   },
   "CPH2491": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2491)"
   },
   "CPH2493": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2493)"
   },
   "CPH2551": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2551)"
   },
   "CPH2551IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2551IN)"
   },
   "CPH2499": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (CPH2499)"
   },
   "PHN110": {
     "pid": "",
-    "reg": "CN"
+    "reg": "CN",
+    "name": "OPPO/Realme (PHN110)"
   },
   "RMX5261": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5261)"
   },
   "RMX5261IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5261IN)"
   },
   "RMX5171": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5171)"
   },
   "RMX5171IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5171IN)"
   },
   "RMX5171RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5171RU)"
   },
   "RMX5268": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5268)"
   },
   "RMX5268IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5268IN)"
   },
   "RMX5210": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5210)"
   },
   "RMX5210TR": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5210TR)"
   },
   "RMX5210RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5210RU)"
   },
   "RMX5210IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5210IN)"
   },
   "RMX5200": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5200)"
   },
   "RMX5085": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5085)"
   },
   "RMX5085TR": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5085TR)"
   },
   "RMX5085RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5085RU)"
   },
   "RMX5085IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5085IN)"
   },
   "RMX5011": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5011)"
   },
   "RMX5011TR": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5011TR)"
   },
   "RMX5011RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5011RU)"
   },
   "RMX5011IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5011IN)"
   },
   "RMX5010": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5010)"
   },
   "RMX5061": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5061)"
   },
   "RMX5061RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5061RU)"
   },
   "RMX5061IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5061IN)"
   },
   "RMX6688": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX6688)"
   },
   "RMX3853": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3853)"
   },
   "RMX3853TR": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3853TR)"
   },
   "RMX3853RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3853RU)"
   },
   "RMX3853IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3853IN)"
   },
   "RMX3850": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3850)"
   },
   "RMX3851": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme GT 6 (Global)"
   },
   "RMX3851TR": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3851TR)"
   },
   "RMX3851RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3851RU)"
   },
   "RMX3851IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3851IN)"
   },
   "RMX3852": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme GT Neo 6 (CN)"
   },
   "RMX3888": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme GT 5 Pro (CN)"
   },
   "RMX2202": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX2202)"
   },
   "RMX2202RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX2202RU)"
   },
   "RMX3823": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3823)"
   },
   "RMX3820": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3820)"
   },
   "RMX3709": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3709)"
   },
   "RMX3709TR": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3709TR)"
   },
   "RMX3709RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3709RU)"
   },
   "RMX3706": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme GT 5 (CN)"
   },
   "RMX3301": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme GT 2 Pro (Global)"
   },
   "RMX3300": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3300)"
   },
   "RMX3311": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme GT 2 (Global)"
   },
   "RMX3312": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3312)"
   },
   "RMX3310": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3310)"
   },
   "RMX5071": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5071)"
   },
   "RMX5062": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 Pro (Global)"
   },
   "RMX5080": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Neo 7 (CN)"
   },
   "RMX5060": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 Pro (CN)"
   },
   "RMX3701": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 11 Pro+ 5G (CN)"
   },
   "RMX3700": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme GT Neo 5 (CN)"
   },
   "RMX3708": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 11 Pro 5G (CN)"
   },
   "RMX3563": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme C35"
   },
   "RMX3562": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme Narzo 50A Prime"
   },
   "RMX3561": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme C35"
   },
   "RMX3561RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme C35 (RU)"
   },
   "RMX3560": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme C35"
   },
   "RMX3357": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme Q5 Pro"
   },
   "RMX3370": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Neo2T"
   },
   "RMX3031": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 5G"
   },
   "RMX3350": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Neo 2"
   },
   "RMX3363": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Master Edition"
   },
   "RMX3360": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Master Edition"
   },
   "RMX3366": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Master Edition"
   },
   "RMX5131": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 (Global)"
   },
   "RMX5131TR": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 (TR)"
   },
   "RMX5131RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 (RU)"
   },
   "RMX5131IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 (IN)"
   },
   "RMX5120": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 Pro+ (Global)"
   },
   "RMX5120TR": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 Pro+ (TR)"
   },
   "RMX5120RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 Pro+ (RU)"
   },
   "RMX5120IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 Pro+ (IN)"
   },
   "RMX5250": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Neo 7 SE (Global)"
   },
   "RMX5250IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Neo 7 SE (IN)"
   },
   "RMX5111": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14 Pro+ (Global)"
   },
   "RMX5111IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14 Pro+ (IN)"
   },
   "RMX5112": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14 Pro+ Ultra"
   },
   "RMX5101": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14 Pro (Global)"
   },
   "RMX5101TR": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14 Pro (TR)"
   },
   "RMX5101RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14 Pro (RU)"
   },
   "RMX5101IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14 Pro (IN)"
   },
   "RMX5100": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14 Pro"
   },
   "RMX5106": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14 Pro+ (CN)"
   },
   "RMX5106IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14 Pro+ (IN)"
   },
   "RMX5105": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14 Pro (CN)"
   },
   "RMX3940": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 13 Pro+ 5G (Global)"
   },
   "RMX3940IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 13 Pro+ 5G (IN)"
   },
   "RMX5051": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 (CN)"
   },
   "RMX5051TR": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 (TR)"
   },
   "RMX5051RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 (RU)"
   },
   "RMX5051IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 (IN)"
   },
   "RMX5054": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 Ultra"
   },
   "RMX5050": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Neo 7 SE (CN)"
   },
   "RMX5055": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Neo 7 (Global)"
   },
   "RMX5056": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 (Global)"
   },
   "RMX5056IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT 7 (IN)"
   },
   "RMX5075": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Neo 7 Pro"
   },
   "RMX5070": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Neo 7 (CN)"
   },
   "RMX5070IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme GT Neo 7 (IN)"
   },
   "RMX3921": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 13 Pro+ (Global)"
   },
   "RMX3921IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 13 Pro 5G (IN)"
   },
   "RMX3920": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 13 Pro 5G (Global)"
   },
   "RMX3990": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme P2 Pro 5G (Global)"
   },
   "RMX3990IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme P2 Pro 5G (IN)"
   },
   "RMX3989": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme P2 Pro 5G"
   },
   "RMX3988": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 13 Pro (Global)"
   },
   "RMX5000": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14x 5G (Global)"
   },
   "RMX5000IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 14x 5G (IN)"
   },
   "RMX3952": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "realme 13+ 5G"
   },
   "RMX3951": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3951)"
   },
   "RMX3951IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3951IN)"
   },
   "RMX3993": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3993)"
   },
   "RMX3998": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3998)"
   },
   "RMX3998IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3998IN)"
   },
   "RMX3840": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3840)"
   },
   "RMX3840TR": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3840TR)"
   },
   "RMX3840RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3840RU)"
   },
   "RMX3840IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3840IN)"
   },
   "RMX3841": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 12 Pro+ (Global)"
   },
   "RMX3842": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3842)"
   },
   "RMX3842TR": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3842TR)"
   },
   "RMX3842RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3842RU)"
   },
   "RMX3842IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3842IN)"
   },
   "RMX3843": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 12 Pro (Global)"
   },
   "RMX3867": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 12+ 5G (Global)"
   },
   "RMX3867IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3867IN)"
   },
   "RMX3992": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3992)"
   },
   "RMX3999": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3999)"
   },
   "RMX3999IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3999IN)"
   },
   "RMX3785": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3785)"
   },
   "RMX3785IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3785IN)"
   },
   "RMX3771": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 11 Pro (Global)"
   },
   "RMX3770": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3770)"
   },
   "RMX3741": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 11 Pro+ (Global)"
   },
   "RMX3740": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3740)"
   },
   "RMX3780": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3780)"
   },
   "RMX3780IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3780IN)"
   },
   "RMX3686": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3686)"
   },
   "RMX3687": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3687)"
   },
   "RMX3661": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3661)"
   },
   "RMX3660": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3660)"
   },
   "RMX3663": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3663)"
   },
   "RMX3630": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3630)"
   },
   "RMX3612": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3612)"
   },
   "RMX3491": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3491)"
   },
   "RMX3393": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3393)"
   },
   "RMX3392": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3392)"
   },
   "RMX3472": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3472)"
   },
   "RMX3471": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3471)"
   },
   "RMX3478": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3478)"
   },
   "RMX3474": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3474)"
   },
   "RMX3461": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3461)"
   },
   "RMX3388": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3388)"
   },
   "RMX3521": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3521)"
   },
   "RMX3381": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3381)"
   },
   "RMX3151": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3151)"
   },
   "RMX3081": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3081)"
   },
   "RMX3241": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3241)"
   },
   "RMX3085": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3085)"
   },
   "RMX3945": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3945)"
   },
   "RMX3945IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3945IN)"
   },
   "RMX3782": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme C67 5G"
   },
   "RMX3997": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3997)"
   },
   "RMX3997IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3997IN)"
   },
   "RMX3950": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3950)"
   },
   "RMX3950IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3950IN)"
   },
   "RMX3197": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3197)"
   },
   "RMX3193": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3193)"
   },
   "RMX3710": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme C55 (Global)"
   },
   "RMX5264": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5264)"
   },
   "RMX5264IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5264IN)"
   },
   "RMX5264RU": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5264RU)"
   },
   "RMX3944": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3944)"
   },
   "RMX3944IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX3944IN)"
   },
   "RMX5033": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5033)"
   },
   "RMX5033IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "OPPO/Realme (RMX5033IN)"
   },
   "RMX5003": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme C63 (Global)"
   },
   "RMX5003IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme C63 (IN)"
   },
   "RMX3868": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 12 Pro 5G (Global)"
   },
   "RMX3868IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 12 Pro 5G (IN)"
   },
   "RMX3869": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 12 Pro+ 5G (Global)"
   },
   "RMX3869IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 12 Pro+ 5G (IN)"
   },
   "RMX3750": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme Narzo 70 Pro 5G"
   },
   "RMX3396": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme GT Neo 3"
   },
   "RMX3395": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme GT Neo 3"
   },
   "RMX3430": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 9 Pro+ 5G"
   },
   "RMX3286": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 8s 5G"
   },
   "RMX3242": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme GT Master Edition"
   },
   "RMX5107": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 13 Pro 5G (Global)"
   },
   "RMX5107IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 13 Pro 5G (IN)"
   },
   "RMX5116": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 13 Pro+ 5G (Global)"
   },
   "RMX5116IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 13 Pro+ 5G (IN)"
   },
   "RMX5108": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 13 Pro 5G (Global)"
   },
   "RMX5108IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 13 Pro 5G (IN)"
   },
   "RMX5110": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 13 Pro+ 5G (Global)"
   },
   "RMX5110IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 13 Pro+ 5G (IN)"
   },
   "RMX5030": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme C65 (Global)"
   },
   "RMX5030IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme C65 (IN)"
   },
   "RMX5032": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme C65 5G (Global)"
   },
   "RMX5032IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme C65 5G (IN)"
   },
   "RMX3987": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme GT 6 (Global)"
   },
   "RMX3987IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme GT 6 (IN)"
   },
   "RMX5004": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme C63 5G (Global)"
   },
   "RMX5004IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme C63 5G (IN)"
   },
   "RMX3844": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 12+ 5G (Global)"
   },
   "RMX3844IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 12+ 5G (IN)"
   },
   "RMX3870": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 12 5G (Global)"
   },
   "RMX3870IN": {
     "pid": "",
-    "reg": "GLO"
+    "reg": "GLO",
+    "name": "Realme 12 5G (IN)"
   }
 }

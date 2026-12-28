@@ -88,7 +88,7 @@ async def send_link(cid, ctx, model, msg):
         card = (
             f"📦 **Official OTA Package Found**\n"
             f"━━━━━━━━━━━━━━━━━━━━\n"
-            f"• **Model:** `{model}`\n"
+            f"• **Device:** **{dev_name}**\n• **Model:** `{model}`\n"
             f"• **Region:** {reg}\n"
             f"• **Version:** {v}\n"
             f"• **Format:** Full Recovery/Local ZIP\n"
@@ -102,7 +102,7 @@ async def send_link(cid, ctx, model, msg):
             [InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")]
         ])
         card = (
-            f"🔍 **Model:** `{model}` ({reg})\n\n"
+            f"🔍 **Device:** **{dev_name}**\n• **Model:** `{model}` ({reg})\n\n"
             f"This OTA link is not uploaded to the cloud database yet.\n"
             f"Tap below to notify Admin to fetch & publish it:"
         )
@@ -131,15 +131,15 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
         await q.edit_message_text("Step 3: Select your exact model:", reply_markup=InlineKeyboardMarkup(kb))
     elif q.data.startswith("all_"):
         page = int(q.data.split("_")[1])
-        cat = sorted(load_json(CATALOG_FILE, {}).keys())
-        per_page = 20
+        cat_dict = load_json(CATALOG_FILE, {})
+        cat = sorted(cat_dict.keys())
+        per_page = 10
         chunk = cat[page*per_page:(page+1)*per_page]
         rows = []
-        for i in range(0, len(chunk), 2):
-            row = [InlineKeyboardButton(chunk[i], callback_data=f"dev_{chunk[i]}")]
-            if i + 1 < len(chunk):
-                row.append(InlineKeyboardButton(chunk[i+1], callback_data=f"dev_{chunk[i+1]}"))
-            rows.append(row)
+        for code in chunk:
+            dname = cat_dict.get(code, {}).get("name", code)
+            label = f"{dname} [{code}]" if code not in dname else dname
+            rows.append([InlineKeyboardButton(label[:42], callback_data=f"dev_{code}")])
         nav = []
         if page > 0: nav.append(InlineKeyboardButton("<< Prev", callback_data=f"all_{page-1}"))
         if (page+1)*per_page < len(cat): nav.append(InlineKeyboardButton("Next >>", callback_data=f"all_{page+1}"))

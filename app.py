@@ -94,7 +94,7 @@ def download_proxy():
             return "Too many redirects", 502
 
         excluded = {"content-encoding", "transfer-encoding", "connection", "keep-alive", "proxy-authenticate",
-                    "proxy-authorization", "te", "trailers", "upgrade"}
+                    "proxy-authorization", "te", "trailers", "upgrade", "content-disposition"}
         out = [(k, v) for k, v in response.headers.items() if k.lower() not in excluded]
         out.append(("Content-Disposition", 'attachment; filename="OTA_Update.zip"'))
         if request.method == "HEAD":

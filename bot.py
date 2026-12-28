@@ -1,3 +1,4 @@
+from ver_manager import get_versions, save_version, ver_tuple
 from live_ota import fetch_live_ota
 import os, json, re, asyncio, requests
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
@@ -78,22 +79,30 @@ async def add_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
     save_json(DB_FILE, db)
     await u.message.reply_text(f"Firmware Saved!\nModel: {model}")
 
-async def send_link(cid, ctx, model, msg):
-    db = load_json(DB_FILE, {})
-    if model in db:
-        raw_u, v = db[model]["url"], db[model]["ver"]
-        u = "https://qusios-proxy.onrender." + "com/dl?url=" + raw_u
-        kb = InlineKeyboardMarkup([
-            [InlineKeyboardButton("⬇️ تيليشارجي ديراكت (.zip)", url=u)],
-            [InlineKeyboardButton("Install Guide", callback_data="help"), InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")]
-        ])
-        await msg.edit_text(f"Firmware Ready!\n\nModel: {model}\nVersion: {v}\n\nClick below to start direct download:", reply_markup=kb)
+async def send_link(cid, ctx, model, msg, user_ver=""):
+    cat = load_json(CATALOG_FILE, {})
+    dev_name = cat.get(model, {}).get("name", f"Device ({model})")
+    reg = "China (CN)" if model.startswith(("PJ", "PH", "PG", "PF", "PE", "PK")) else "Global / Export"
+    vers = get_versions(model)
+    if user_ver:
+        u_t = ver_tuple(user_ver)
+        newer = [x for x in vers if ver_tuple(x["ver"]) > u_t]
+        if newer: vers = newer
+    if vers:
+        kb = []
+        for idx, item in enumerate(vers[:6]):
+            u = "https://qusios-proxy.onrender." + "com/dl?url=" + item["url"]
+            kb.append([InlineKeyboardButton(f"⬇️ {item["ver"]} (.zip)", url=u)])
+        kb.append([InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")])
+        note = f"\n🔎 تم فلترة الإصدارات الأحدث من `{user_ver}`:" if user_ver else "\nاختر الإصدار الأحدث من الموجود في إعدادات هاتفك:"
+        card = f"📦 **{dev_name}** (`{model}`)\n• **Region:** {reg}\n• **Available Builds:** {len(vers)}{note}"
+        await msg.edit_text(card, reply_markup=InlineKeyboardMarkup(kb), parse_mode="Markdown")
     else:
         kb = InlineKeyboardMarkup([
             [InlineKeyboardButton("📩 اطلب التحديث من الأدمن", callback_data=f"req_{model}")],
             [InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")]
         ])
-        await msg.edit_text(f"Model: {model}\n\nThis firmware is not cached yet.\nTap below to request it from Admin:", reply_markup=kb)
+        await msg.edit_text(f"🔍 **{dev_name}** (`{model}`)\n\nلا يوجد تحديث أحدث مسجل حالياً. اطلبه من الأدمن:", reply_markup=kb, parse_mode="Markdown")
 
 async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
     q = u.callback_query
@@ -139,7 +148,8 @@ async def on_msg(u: Update, c: ContextTypes.DEFAULT_TYPE):
     m = await u.message.reply_text("Processing...")
     code = await asyncio.to_thread(detect_model, u.message.text.strip())
     if code != "NONE":
-        await send_link(u.message.chat_id, c, code, m)
+        vm = re.search(r"\b1[2-6]\.\d+\.\d+(?:\.\d+)?\b", txt)
+        await send_link(u.message.chat_id, c, code, m, vm.group(0) if vm else "")
     else:
         ans = await asyncio.to_thread(ask_gemini, u.message.text.strip())
         await m.edit_text("Set GEMINI_KEY in Render first." if ans == "NO_KEY" else (ans[:4000]))

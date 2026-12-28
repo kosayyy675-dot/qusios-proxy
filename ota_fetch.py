@@ -272,6 +272,49 @@ def manual_query(model, region, ota_version):
     return ("ok", p) if vendor_url(str(p.url or "")) else ("server_error", None)
 
 
+BRANCHES = (("A", 13), ("C", 14), ("F", 15), ("H", 16), ("J", 16))
+
+
+def scan_branches(model, region):
+    """Ask for the latest full package of every branch from a baseline version.
+    Returns (status, packages ordered from oldest to newest)."""
+    model, region = model.strip().upper(), region.strip().upper()
+    if region not in catalog.REGIONS or not re.fullmatch(r"[A-Z0-9]{5,12}", model):
+        return "bad_input", []
+    nv, server = catalog.REGIONS[region]
+    suffix = {"IN": "IN", "EU": "EEA"}.get(region)
+    found, errors = {}, []
+    for product in [model] + ([model + suffix] if suffix else []):
+        for letter, android in BRANCHES:
+            base = f"{model}{nv}_11.{letter}.01_0001_100001010000"
+            try:
+                p = _query_with_retry(product, base, server, nv, android, "manual")
+            except OtaError as exc:
+                if not ("no update" in str(exc) or "check failed" in str(exc)):
+                    errors.append("server_error")
+                continue
+            except httpx.HTTPError:
+                errors.append("network_error")
+                if errors.count("network_error") >= 2:
+                    return ("ok" if found else "network_error"), _ordered(found)
+                continue
+            except Exception:
+                log.exception("Branch query failed")
+                errors.append("server_error")
+                continue
+            if vendor_url(str(p.url or "")):
+                found[p.ota_version] = p
+        if found:
+            break
+    if found:
+        return "ok", _ordered(found)
+    return (errors[0] if errors else "no_update"), []
+
+
+def _ordered(found):
+    return sorted(found.values(), key=lambda p: (_android_number(p.android), build_key(p.ota_version) or ()))
+
+
 def status_of(code: str) -> str:
     """Supported / Unverified / Unsupported (catalog support, not rollout availability)."""
     if regions(code):

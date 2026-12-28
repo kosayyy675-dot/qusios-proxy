@@ -90,4 +90,12 @@ class T(unittest.TestCase):
             self.assertEqual(q.call_args.args[4], 15)
         self.assertEqual(of.manual_query("CPH9999", "EU", "junk")[0], "bad_input")
 
+    def test_scan_orders_branches(self):
+        a = pkg("RMX3842_11.A.50_0001_202401010000", "Android 14")
+        c = pkg("RMX3842_11.C.20_0001_202501010000", "Android 15")
+        none = OtaError("no update offered")
+        with mock.patch.object(of, "query", side_effect=[c, a, a, none, none]):
+            status, found = of.scan_branches("RMX3842", "IN")
+        self.assertEqual((status, found), ("ok", [a, c]))
+
 unittest.main()

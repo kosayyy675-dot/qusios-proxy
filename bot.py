@@ -1,5 +1,5 @@
 from ver_manager import get_versions, save_version
-from ota_fetch import regions, package_name, base_code, major, next_version
+from ota_fetch import regions, package_name, base_code, major, next_version, supported_models, android_versions
 from live_ota import fetch_live_ota
 import os, json, re, asyncio, requests
 from urllib.parse import quote
@@ -98,23 +98,60 @@ def detect_model(text):
     m = re.search(r"\b(PJ|PH|PG|PF|PE|PK|CPH|RMX|NE|LE|KB|IN|DN|MT|IV)[A-Z0-9]{3,6}\b", text.upper())
     return m.group(0) if m else "NONE"
 
-CATALOG = load_json(CATALOG_FILE, {})
-POPULAR = {code: n for items in DEVICES.values() for n, code in items}
-REGION_LABELS = {"CN": "🇨🇳 China (CN)", "GLO": "🌍 Global (GLO)", "EU": "🇪🇺 Europe (EU)", "IN": "🇮🇳 India (IN)"}
+# Build the visible device list from the upstream OTA catalog, not from guesses.
+# The JSON file is curated on startup, while real-time update availability is
+# still checked against the vendor server for the selected model/region/build.
+_RAW_CATALOG = load_json(CATALOG_FILE, {})
+_CATALOG_MODELS = set(supported_models())
+CATALOG = {}
+for _model in sorted(_CATALOG_MODELS):
+    _old = _RAW_CATALOG.get(_model, {}) if isinstance(_RAW_CATALOG, dict) else {}
+    _old_name = str(_old.get("name", "") or "")
+    _generic = _old_name.startswith(("OPPO/Realme (", "OPPO (", "Realme (", "OnePlus ("))
+    _name = package_name(_model) or (_old_name if not _generic else "") or _model
+    _regions = regions(_model)
+    if _regions:
+        CATALOG[_model] = {
+            "pid": str(_old.get("pid", "") or ""),
+            "reg": ",".join(_regions),
+            "name": _name,
+        }
+if CATALOG and CATALOG != _RAW_CATALOG:
+    save_json(CATALOG_FILE, CATALOG)
+
+POPULAR = {code: n for items in DEVICES.values() for n, code in items if base_code(code) in CATALOG}
+REGION_LABELS = {
+    "CN": "🇨🇳 China (CN)", "GLO": "🌍 Global (GLO)", "GL": "🌍 Global (GL)",
+    "EU": "🇪🇺 Europe (EU)", "IN": "🇮🇳 India (IN)", "SG": "🇸🇬 Singapore (SG)",
+    "ID": "🇮🇩 Indonesia (ID)", "MY": "🇲🇾 Malaysia (MY)", "TH": "🇹🇭 Thailand (TH)",
+    "RU": "🇷🇺 Russia (RU)", "TR": "🇹🇷 Türkiye (TR)", "TW": "🇹🇼 Taiwan (TW)",
+    "VN": "🇻🇳 Vietnam (VN)",
+}
 MENU = InlineKeyboardButton("🏠 القائمة الرئيسية", callback_data="menu")
 
 def dev_name(code):
-    real = CATALOG.get(code, {}).get("name", "")
-    if real and not real.startswith("OPPO/Realme ("):
+    key = base_code(code)
+    real = CATALOG.get(key, {}).get("name", "")
+    if real:
         return real.rsplit(" (", 1)[0]
-    return package_name(code) or POPULAR.get(code) or "OPPO/Realme"
+    return package_name(key) or POPULAR.get(key) or "OPPO/Realme"
 
-# one entry per model code (CODEIN merged into CODE when both exist)
-ALL_CODES = sorted((k for k in CATALOG if not (k.endswith("IN") and k[:-2] in CATALOG)),
-                   key=lambda k: (dev_name(k).lower(), k))
+
+def os_label(code, android):
+    name = dev_name(code).lower()
+    if "oneplus" in name:
+        return f"OxygenOS {android}"
+    if "realme" in name or base_code(code).startswith("RMX"):
+        # realme UI 5/6/7/8 is based on Android 14/15/16/17 respectively.
+        return f"Realme UI {int(android) - 9} (Android {android})"
+    return f"ColorOS {android}"
+
+
+# One entry per supported model. The upstream OTA catalog is the whitelist.
+ALL_CODES = sorted(CATALOG, key=lambda k: (dev_name(k).lower(), k))
 
 def region_kb(code):
-    rows = [[InlineKeyboardButton(REGION_LABELS[r], callback_data=f"qry_{code}_{r}")] for r in regions(code)]
+    rows = [[InlineKeyboardButton(REGION_LABELS.get(r, r), callback_data=f"qry_{code}_{r}")] for r in regions(code)]
     return InlineKeyboardMarkup(rows + [[MENU]])
 
 def page_kb(n):
@@ -185,27 +222,66 @@ async def add_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
     await u.message.reply_text(f"Firmware Saved!\nModel: {model}")
 
 async def send_link(msg, code, reg, current, live=None):
-    # stored links carry no region, so they are used only for single-region models
-    vers = get_versions(code) if len(regions(code)) == 1 else []
+    title = f"📦 {dev_name(code)} ({code}) - {reg}\nنظامك الحالي: {os_label(code, current)}"
     if live:
-        vers = [live] + [x for x in vers if x["ver"] != live["ver"]]
-    item = next_version(vers, current)
-    title = f"📦 {dev_name(code)} ({code}) - {reg}\nإصدارك: ColorOS {current}"
-    if not item:
-        kb = InlineKeyboardMarkup([[InlineKeyboardButton("📩 اطلب التحديث من الأدمن", callback_data=f"req_{code}")], [MENU]])
-        await msg.edit_text(title + "\n\nلم أجد تحديثا مناسبا حاليا.", reply_markup=kb)
+        rows = []
+        details = ["\nالمسار الذي أعاده خادم OTA، بالترتيب:"]
+        for index, item in enumerate(live[:5], 1):
+            version = item.get("ver") or item.get("ota_version") or "Official OTA"
+            patch = item.get("security_patch")
+            android = item.get("android")
+            details.append(f"\n{index}. {version} — {item.get('size', 'الحجم غير متاح')}")
+            if patch:
+                details.append(f"\n   Security patch: {patch}")
+            if android:
+                details.append(f"\n   Android: {android}")
+            url = "https://qusios-proxy.onrender.com/dl?url=" + quote(item["url"], safe="")
+            short_version = str(version)[:28]
+            label = f"خطوة {index}" if len(live) > 1 else "التحديث المتاح"
+            rows.append([InlineKeyboardButton(f"⬇️ {label}: {short_version}", url=url)])
+        if len(live) >= 5:
+            details.append("\n\nتم عرض أول 5 نتائج متتابعة كحد أقصى.")
+        details.append("\n\nملاحظة: هذه عروض أرجعها خادم OTA؛ لا تفترض أن تثبيت كل حزمة إلزامي. اتبع تعليمات الشركة لجهازك، وقد يعرض الخادم ترقية مباشرة إذا كانت مدعومة.")
+        rows.append([InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), MENU])
+        await msg.edit_text(title + "\n" + "".join(details), reply_markup=InlineKeyboardMarkup(rows))
         return
-    def button(x, label):
-        u = "https://qusios-proxy.onrender.com/dl?url=" + quote(x["url"], safe="")
-        return InlineKeyboardButton(f"⬇️ {label}: {x['ver']}", url=u)
-    same = major(item["ver"]) == current
-    rows = [[button(item, "آخر إصدار" if same else "التالي")]]
-    top = max(vers, key=lambda x: major(x["ver"]))
-    if major(top["ver"]) > major(item["ver"]):
-        rows.append([button(top, "الأحدث")])
-    rows.append([InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), MENU])
-    note = "\nلا يوجد إصدار رئيسي أحدث، هذا آخر بناء متوفر لإصدارك." if same else ""
-    await msg.edit_text(title + note, reply_markup=InlineKeyboardMarkup(rows))
+
+    # Keep manually saved admin links as a clearly-labelled fallback only.
+    # They are not mixed with live server results or presented as a verified chain.
+    vers = get_versions(code) if len(regions(code)) == 1 else []
+    item = next_version(vers, current)
+    if not item:
+        kb = InlineKeyboardMarkup([
+            [InlineKeyboardButton("📩 اطلب فحص التحديث من الأدمن", callback_data=f"req_{code}")],
+            [MENU],
+        ])
+        await msg.edit_text(title + "\n\nلم يعرض خادم الشركة تحديثاً لهذا المسار حالياً، ولم أجد رابطاً محفوظاً مناسباً.", reply_markup=kb)
+        return
+    url = "https://qusios-proxy.onrender.com/dl?url=" + quote(item["url"], safe="")
+    rows = [
+        [InlineKeyboardButton(f"⬇️ رابط محفوظ: {item['ver']}", url=url)],
+        [InlineKeyboardButton("📘 طريقة التثبيت", callback_data="help"), MENU],
+    ]
+    await msg.edit_text(title + "\n\nتنبيه: هذا رابط محفوظ يدوياً وليس نتيجة فحص حيّ حالياً؛ تحقق من توافقه مع جهازك ومنطقته.", reply_markup=InlineKeyboardMarkup(rows))
+
+
+def normalize_ota_version(value, code):
+    value = str(value or "").strip().upper()
+    expected = base_code(code)
+    if len(value) > 120 or not re.fullmatch(r"[A-Z0-9]{5,16}_[A-Z0-9][A-Z0-9._-]{4,}", value):
+        return None
+    if value.split("_", 1)[0] != expected:
+        return None
+    return value
+
+
+async def run_ota_search(msg, code, reg, current, from_ota_version=None):
+    try:
+        chain = await asyncio.to_thread(fetch_live_ota, code, reg, int(current), from_ota_version, 5)
+    except Exception as exc:
+        print("OTA lookup failed:", code, reg, type(exc).__name__)
+        chain = []
+    await send_link(msg, code, reg, int(current), chain)
 
 async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
     q = u.callback_query
@@ -214,7 +290,7 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
     if q.data == "menu":
         await q.edit_message_text("Select a series or send any phone name / question:", reply_markup=main_kb())
     elif q.data.startswith("cat_"):
-        kb = [[InlineKeyboardButton(f"{n} [{code}]", callback_data=f"dev_{code}")] for n, code in DEVICES.get(q.data[4:], [])] + [[InlineKeyboardButton("<< Back", callback_data="menu")]]
+        kb = [[InlineKeyboardButton(f"{n} [{code}]", callback_data=f"dev_{code}")] for n, code in DEVICES.get(q.data[4:], []) if base_code(code) in CATALOG] + [[InlineKeyboardButton("<< Back", callback_data="menu")]]
         await q.edit_message_text("Select your device model:", reply_markup=InlineKeyboardMarkup(kb))
     elif q.data.startswith("all_"):
         await q.edit_message_text("اختر جهازك:", reply_markup=page_kb(int(q.data[4:])))
@@ -223,16 +299,39 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
         await q.edit_message_text(f"{dev_name(code)} ({code})\nاختر المنطقة:", reply_markup=region_kb(code))
     elif q.data.startswith("qry_"):
         _, code, reg = q.data.split("_")
-        rows = [[InlineKeyboardButton(f"ColorOS {v}", callback_data=f"ver_{code}_{reg}_{v}") for v in (14, 15, 16)], [MENU]]
-        await q.edit_message_text("ما هو إصدارك الحالي؟ (Realme UI 5 = 14، و6 = 15، و7 = 16)", reply_markup=InlineKeyboardMarkup(rows))
+        if reg not in regions(code):
+            return
+        choices = android_versions(code, reg)
+        if not choices:
+            await q.edit_message_text("لا توجد نسخة Android موثقة لهذا الطراز والمنطقة في كتالوج OTA.", reply_markup=InlineKeyboardMarkup([[MENU]]))
+            return
+        rows = [[InlineKeyboardButton(os_label(code, v), callback_data=f"ver_{code}_{reg}_{v}")] for v in choices]
+        rows.append([MENU])
+        await q.edit_message_text("اختر إصدار النظام الحالي الموجود على هاتفك:", reply_markup=InlineKeyboardMarkup(rows))
     elif q.data.startswith("ver_"):
         _, code, reg, cur = q.data.split("_")
         if reg not in regions(code):
             return
-        await q.edit_message_text(f"⏳ Querying OPPO Server ({code} - {reg})...")
-        res = await asyncio.to_thread(fetch_live_ota, code, reg)
-        live = {"ver": f"{res['ver']} ({res['size']})", "url": res["url"]} if res else None
-        await send_link(q.message, code, reg, int(cur), live)
+        c.user_data["pending_ota_query"] = {"code": code, "region": reg, "android": int(cur)}
+        prompt = (
+            f"📦 {dev_name(code)} ({code}) — {reg}\n\n"
+            "لأفضل مسار تحديث، أرسل قيمة OTA Version الحالية كاملة من معلومات النظام، "
+            f"ويجب أن تبدأ بـ `{base_code(code)}_` وتحتوي على رقم البناء كاملاً.\n\n"
+            "إذا لم تكن تعرفها، اضغط على زر الاستعلام العام؛ سيستخدم نقطة البداية الموجودة في كتالوج OTA، "
+            "وقد لا يعرض كل التحديثات الوسيطة الخاصة ببنائك تحديداً."
+        )
+        rows = [
+            [InlineKeyboardButton("استخدم الاستعلام العام", callback_data=f"auto_{code}_{reg}_{cur}")],
+            [MENU],
+        ]
+        await q.edit_message_text(prompt, reply_markup=InlineKeyboardMarkup(rows), parse_mode="Markdown")
+    elif q.data.startswith("auto_"):
+        _, code, reg, cur = q.data.split("_")
+        if reg not in regions(code):
+            return
+        c.user_data.pop("pending_ota_query", None)
+        await q.edit_message_text(f"⏳ أفحص المسار المتاح لـ {code} — {reg}...")
+        await run_ota_search(q.message, code, reg, int(cur), None)
     elif q.data.startswith("req_"):
         model = q.data[4:]
         user = q.from_user
@@ -255,6 +354,26 @@ async def on_msg(u: Update, c: ContextTypes.DEFAULT_TYPE):
     if not await is_sub(c.bot, u.effective_user.id):
         kb = InlineKeyboardMarkup([[InlineKeyboardButton("📢 اشترك في القناة أولاً", url=f"https://t.me{CHANNEL_USER}")]])
         await u.message.reply_text("⚠️ باش تستعمل البوت وتتيليشارجي التحديثات مجاناً، لازم تشترك في قناتنا الرسمية أولاً ثم ابعث /start:", reply_markup=kb)
+        return
+
+    pending = c.user_data.get("pending_ota_query")
+    if pending:
+        raw = u.message.text.strip()
+        if raw.lower() in ("cancel", "الغاء", "إلغاء", "رجوع"):
+            c.user_data.pop("pending_ota_query", None)
+            await u.message.reply_text("تم إلغاء فحص OTA.", reply_markup=main_kb())
+            return
+        ota_version = normalize_ota_version(raw, pending["code"])
+        if not ota_version:
+            await u.message.reply_text(
+                f"صيغة غير مطابقة. أرسل OTA Version يبدأ بـ `{base_code(pending['code'])}_`، "
+                "أو اضغط زر الاستعلام العام في الرسالة السابقة.",
+                parse_mode="Markdown",
+            )
+            return
+        c.user_data.pop("pending_ota_query", None)
+        m = await u.message.reply_text("⏳ أفحص التحديثات انطلاقاً من بناء هاتفك الحالي...")
+        await run_ota_search(m, pending["code"], pending["region"], pending["android"], ota_version)
         return
 
     m = await u.message.reply_text("Processing...")

@@ -72,4 +72,10 @@ def fetch_live_ota_status(model, region="CN", current_android=None, from_ota_ver
             "is_hidden": is_hidden,
             "arb_safe": arb,
         })
+    try:
+        import discovery
+        if status != "unsupported":
+            discovery.record(model, region, status, result)
+    except Exception:
+        pass  # the registry must never break a user's lookup
     return status, result

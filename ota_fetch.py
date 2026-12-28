@@ -7,6 +7,7 @@ results are the only source used for download offers.
 from __future__ import annotations
 
 import logging
+import os
 import re
 import time
 import threading
@@ -141,9 +142,25 @@ def vendor_url(url: str) -> bool:
     return parsed.scheme == "https" and any(host == d or host.endswith("." + d) for d in DOMAINS)
 
 
+_RATE_LOCK = threading.Lock()
+_LAST_QUERY = 0.0
+MIN_INTERVAL = float(os.environ.get("OTA_MIN_INTERVAL", "1.0"))
+
+
+def _throttle():
+    """At most one vendor query per MIN_INTERVAL seconds in this process."""
+    global _LAST_QUERY
+    with _RATE_LOCK:
+        wait = _LAST_QUERY + MIN_INTERVAL - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _LAST_QUERY = time.monotonic()
+
+
 def _query_with_retry(*args):
     for attempt in range(RETRIES):
         try:
+            _throttle()
             return query(*args)
         except (httpx.TransportError, httpx.HTTPStatusError) as exc:
             status = getattr(getattr(exc, "response", None), "status_code", 0)

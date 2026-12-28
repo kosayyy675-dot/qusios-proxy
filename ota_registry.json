@@ -1,0 +1,966 @@
+{
+  "NE2210:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798495808,
+    "packages": [
+      {
+        "ota_version": "NE2210_11.J.94_4940_202606031902",
+        "android": "Android 16",
+        "security_patch": "2026-06-01",
+        "published": 1782740050705,
+        "md5": "53e8751e9ce8ad0f1a1fafa289ee53ac"
+      }
+    ]
+  },
+  "OPD2404:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798495809,
+    "packages": [
+      {
+        "ota_version": "OPD2404_11.F.30_2300_202608140040",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1789828839492,
+        "md5": "a9f6605437808910dbd2b5119e664f0d"
+      }
+    ]
+  },
+  "OPD2413:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798495810,
+    "packages": [
+      {
+        "ota_version": "OPD2413_11.C.35_1350_202609120016",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1792141917602,
+        "md5": "aef84a65577444a3a7d2bbae6c068b3a"
+      }
+    ]
+  },
+  "OPD2513:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798495811,
+    "packages": [
+      {
+        "ota_version": "OPD2513_11.A.36_0360_202608071148",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1787834743201,
+        "md5": "4617f09f6bba39b5e0ced0d5e029a56c"
+      }
+    ]
+  },
+  "PGKM10:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798495812,
+    "packages": [
+      {
+        "ota_version": "PGKM10_11.H.13_3130_202503311910",
+        "android": "Android 15",
+        "security_patch": "2025-03-01",
+        "published": 1758513649294,
+        "md5": "b8e7af8494e77594394840797cd22f44"
+      }
+    ]
+  },
+  "PGP110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798495814,
+    "packages": [
+      {
+        "ota_version": "PGP110_11.H.25_3250_202606302344",
+        "android": "Android 15",
+        "security_patch": "2026-07-01",
+        "published": 1785459114296,
+        "md5": "82b83c3a733e802b0af51454230f10dc"
+      }
+    ]
+  },
+  "PGZ110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798495814,
+    "packages": [
+      {
+        "ota_version": "PGZ110_11.H.17_3170_202601122014",
+        "android": "Android 15",
+        "security_patch": "2026-01-01",
+        "published": 1770193013183,
+        "md5": "2907f06261e58fddc5024498f8c6b01e"
+      }
+    ]
+  },
+  "PHB110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798495816,
+    "packages": [
+      {
+        "ota_version": "PHB110_11.H.14_3140_202610122342",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1793355025070,
+        "md5": "85b55baf6bbb6bb00c542ac503a2477e"
+      }
+    ]
+  },
+  "PHK110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798495817,
+    "packages": [
+      {
+        "ota_version": "PHK110_11.H.59_3590_202611030133",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796031325389,
+        "md5": "e68bfe89f524752adc44ca85aff2f615"
+      }
+    ]
+  },
+  "PHN110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798495817,
+    "packages": [
+      {
+        "ota_version": "PHN110_11.H.22_3220_202608061838",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1788517117669,
+        "md5": "d52b7e99f85ac6243e72188fdcb7778e"
+      }
+    ]
+  },
+  "CPH2411:IN": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798495927
+  },
+  "CPH2413:IN": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798495929
+  },
+  "CPH2415:EU": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798496231
+  },
+  "CPH2423:IN": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798495932
+  },
+  "CPH2415:GLO": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798496210
+  },
+  "CPH2447:IN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798495934,
+    "packages": [
+      {
+        "ota_version": "CPH2447_11.H.17_3170_202611170007",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796033558587,
+        "md5": "fd73fe2e58cf53d90e853786c8a7b961"
+      }
+    ]
+  },
+  "PHP110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496028,
+    "packages": [
+      {
+        "ota_version": "PHP110_11.H.12_3120_202609081744",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1794283847412,
+        "md5": "b09c8557f6e308aeb0ede4c14ef8643b"
+      }
+    ]
+  },
+  "PJA110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496028,
+    "packages": [
+      {
+        "ota_version": "PJA110_11.H.15_3150_202611201550",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796808152072,
+        "md5": "8c94b00ed89b650636d08fc1dd51d6b4"
+      }
+    ]
+  },
+  "PJD110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496030,
+    "packages": [
+      {
+        "ota_version": "PJD110_11.F.57_2570_202608111410",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1788868379676,
+        "md5": "ec2001b7d8e6b945308f152aa773a26b"
+      }
+    ]
+  },
+  "PJE110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496031,
+    "packages": [
+      {
+        "ota_version": "PJE110_11.F.32_2320_202610191534",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1794389287438,
+        "md5": "e24f761bbadffeab86ecf56ce42b1434"
+      }
+    ]
+  },
+  "PJF110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496032,
+    "packages": [
+      {
+        "ota_version": "PJF110_11.F.16_2160_202610141722",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1793617159567,
+        "md5": "ed5ace3cdc7b71351599c542ce077099"
+      }
+    ]
+  },
+  "PJX110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496033,
+    "packages": [
+      {
+        "ota_version": "PJX110_11.F.18_2180_202610152246",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1793860348118,
+        "md5": "085e8b4d31677c1f4232480631533c67"
+      }
+    ]
+  },
+  "PJZ110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496034,
+    "packages": [
+      {
+        "ota_version": "PJZ110_11.C.93_1930_202608031342",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1787561403194,
+        "md5": "6bd2956979795c267a062462ad7fc50f"
+      }
+    ]
+  },
+  "PKG110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496035,
+    "packages": [
+      {
+        "ota_version": "PKG110_11.F.56_2560_202608111940",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1789107358631,
+        "md5": "91661e97ec24bbfa08f3198530abdb02"
+      }
+    ]
+  },
+  "PKR110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496036,
+    "packages": [
+      {
+        "ota_version": "PKR110_11.C.29_1290_202608112008",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1789005755309,
+        "md5": "f08ebc8857b31c98d9565c3542c82b3f"
+      }
+    ]
+  },
+  "PKX110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496038,
+    "packages": [
+      {
+        "ota_version": "PKX110_11.C.58_1580_202608011802",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1787737928372,
+        "md5": "918612b11b727fb05d9c6190ce1cd8d1"
+      }
+    ]
+  },
+  "PLK110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496038,
+    "packages": [
+      {
+        "ota_version": "PLK110_11.A.75_0750_202609100021",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1791967534780,
+        "md5": "b7bb3c38d5ab12ec276fcadff4e30222"
+      }
+    ]
+  },
+  "PLQ110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496039,
+    "packages": [
+      {
+        "ota_version": "PLQ110_11.A.57_0570_202608071758",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1788314545628,
+        "md5": "426959f59655e11efc126bc788a9a77f"
+      }
+    ]
+  },
+  "PLR110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496040,
+    "packages": [
+      {
+        "ota_version": "PLR110_11.A.65_0650_202608071634",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1787908649741,
+        "md5": "2ce9f884cfc5cc27611d4d59f168b887"
+      }
+    ]
+  },
+  "PLU110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496041,
+    "packages": [
+      {
+        "ota_version": "PLU110_11.A.55_0550_202609111240",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1791539189553,
+        "md5": "8067ee9258680e3b1ddafc9446cfe34e"
+      }
+    ]
+  },
+  "PLZ110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496042,
+    "packages": [
+      {
+        "ota_version": "PLZ110_11.A.37_0370_202607300001",
+        "android": "Android 16",
+        "security_patch": "2026-08-01",
+        "published": 1787564977463,
+        "md5": "c613b61ceaf628f331eefc5856f3d88f"
+      }
+    ]
+  },
+  "PYB110:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496044,
+    "packages": [
+      {
+        "ota_version": "PYB110_11.A.49_0490_202612141916",
+        "android": "Android 17",
+        "security_patch": "2026-12-01",
+        "published": 1798183529893,
+        "md5": "1b344c1a13d36be8841e1303909b2c57"
+      }
+    ]
+  },
+  "RMX2202:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496044,
+    "packages": [
+      {
+        "ota_version": "RMX2202_11.H.15_4150_202503041942",
+        "android": "Android 14",
+        "security_patch": "2025-03-01",
+        "published": 1747197225869,
+        "md5": "d3d930f37a86df31e559096f65b3f5a6"
+      }
+    ]
+  },
+  "RMX3300:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496046,
+    "packages": [
+      {
+        "ota_version": "RMX3300_11.H.21_4210_202602281643",
+        "android": "Android 15",
+        "security_patch": "2026-02-01",
+        "published": 1774600677302,
+        "md5": "1a2c2cb0e5896c903caba1239b422081"
+      }
+    ]
+  },
+  "RMX3310:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496046,
+    "packages": [
+      {
+        "ota_version": "RMX3310_11.H.29_3290_202603191640",
+        "android": "Android 15",
+        "security_patch": "2026-01-01",
+        "published": 1777299554972,
+        "md5": "59dc4eae65586e3b4ad51266e657cafa"
+      }
+    ]
+  },
+  "RMX3350:CN": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496048,
+    "packages": [
+      {
+        "ota_version": "RMX3350_11.F.28_3280_202410211612",
+        "android": "Android 13",
+        "security_patch": "2024-09-05",
+        "published": 1732028749264,
+        "md5": "823bc7165a72a445c0d38978cf20c28b"
+      }
+    ]
+  },
+  "CPH2449:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496211,
+    "packages": [
+      {
+        "ota_version": "CPH2449_11.H.17_3170_202611170008",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796033556310,
+        "md5": "346a3349b4d31b5c8a14de6b0eb23b6d"
+      }
+    ]
+  },
+  "CPH2465:GLO": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798496212
+  },
+  "CPH2493:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496213,
+    "packages": [
+      {
+        "ota_version": "CPH2493_11.H.15_3150_202611231823",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796377302880,
+        "md5": "4176d3f87a63e28bd8f6ab262858ecdf"
+      }
+    ]
+  },
+  "CPH2581:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496214,
+    "packages": [
+      {
+        "ota_version": "CPH2581_11.F.58_2580_202610081611",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1793615518975,
+        "md5": "cb100dbc743a6dae1d69036352db7421"
+      }
+    ]
+  },
+  "CPH2609:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496215,
+    "packages": [
+      {
+        "ota_version": "CPH2609_11.F.34_2340_202611060039",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796033604099,
+        "md5": "0f806a60891223c1e25e2eedd35a2d09"
+      }
+    ]
+  },
+  "CPH2621:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496216,
+    "packages": [
+      {
+        "ota_version": "CPH2621_11.F.85_2850_202610312027",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1795503720448,
+        "md5": "caa73ec88e1426af2023e93fa258af5c"
+      }
+    ]
+  },
+  "CPH2645:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496217,
+    "packages": [
+      {
+        "ota_version": "CPH2645_11.F.57_2570_202609141925",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1791967529795,
+        "md5": "4798301016a2e1bc344cda05afdfcedb"
+      }
+    ]
+  },
+  "CPH2653:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496218,
+    "packages": [
+      {
+        "ota_version": "CPH2653_11.F.94_2940_202609141259",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1791801253640,
+        "md5": "d1ad561d34a539c2c5bf3005bc2bc0ef"
+      }
+    ]
+  },
+  "CPH2663:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496219,
+    "packages": [
+      {
+        "ota_version": "CPH2663_11.F.18_2180_202611132025",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796375976956,
+        "md5": "c6d26b41c3ca75f64372d253042b455e"
+      }
+    ]
+  },
+  "CPH2709:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496220,
+    "packages": [
+      {
+        "ota_version": "CPH2709_11.C.26_1260_202611172139",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796204538719,
+        "md5": "694c78803d8f73a2047f0255924fef82"
+      }
+    ]
+  },
+  "CPH2719:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496221,
+    "packages": [
+      {
+        "ota_version": "CPH2719_11.C.39_1390_202611111918",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796376001893,
+        "md5": "ce32cea6fea17c5a34fbc45ee4e5ff54"
+      }
+    ]
+  },
+  "CPH2747:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496222,
+    "packages": [
+      {
+        "ota_version": "CPH2747_11.A.48_0480_202609111034",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1791942742957,
+        "md5": "f18405ee46ef1867265e17928cc88c2d"
+      }
+    ]
+  },
+  "CPH2769:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496223,
+    "packages": [
+      {
+        "ota_version": "CPH2769_11.A.52_0520_202609111127",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1792054226866,
+        "md5": "cada613891a83ed763b2ab6c873446b0"
+      }
+    ]
+  },
+  "CPH2795:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496224,
+    "packages": [
+      {
+        "ota_version": "CPH2795_11.A.23_0230_202610122111",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1793176580765,
+        "md5": "e782d2512ec86e9eb4009e8f2735318a"
+      }
+    ]
+  },
+  "CPH2807:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496225,
+    "packages": [
+      {
+        "ota_version": "CPH2807_11.A.21_0210_202610081617",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1793184394889,
+        "md5": "6f29ee004455f5cbac9fb9006f954542"
+      }
+    ]
+  },
+  "NE2213:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496226,
+    "packages": [
+      {
+        "ota_version": "NE2213_11.J.94_4940_202606122010",
+        "android": "Android 16",
+        "security_patch": "2026-06-01",
+        "published": 1783513464596,
+        "md5": "63eaf2e1411c43a50b10bb95c2cbf5a6"
+      }
+    ]
+  },
+  "OPD2203:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496227,
+    "packages": [
+      {
+        "ota_version": "OPD2203_11.H.10_3100_202611110934",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796288518031,
+        "md5": "fa786f79aa7b91ae0c3a7e45ac689068"
+      }
+    ]
+  },
+  "OPD2403:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496228,
+    "packages": [
+      {
+        "ota_version": "OPD2403_11.F.33_2330_202611102228",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1795773363478,
+        "md5": "f7d10f5a3f0de4e509f8d8b369bdd79a"
+      }
+    ]
+  },
+  "OPD2415:GLO": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496229,
+    "packages": [
+      {
+        "ota_version": "OPD2415_11.C.28_1280_202609120012",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1791529255540,
+        "md5": "15ec42387ec4224a61abe2af8cf832fb"
+      }
+    ]
+  },
+  "CPH2449:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496232,
+    "packages": [
+      {
+        "ota_version": "CPH2449_11.H.17_3170_202611170008",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796635515308,
+        "md5": "860d61d87b234ce72246ca7be7bf22f8"
+      }
+    ]
+  },
+  "CPH2465:EU": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798496233
+  },
+  "CPH2493:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496234,
+    "packages": [
+      {
+        "ota_version": "CPH2493_11.H.15_3150_202611231823",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796630647118,
+        "md5": "33d77ce0e181af38c41a8c0ddacd9d70"
+      }
+    ]
+  },
+  "CPH2551:EU": {
+    "state": "inconclusive",
+    "last_status": "server_error",
+    "checked_at": 1798496235
+  },
+  "CPH2581:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496236,
+    "packages": [
+      {
+        "ota_version": "CPH2581_11.F.58_2580_202610081611",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1794291760220,
+        "md5": "54198f0ee0efc9b43851533bd8774349"
+      }
+    ]
+  },
+  "CPH2609:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496237,
+    "packages": [
+      {
+        "ota_version": "CPH2609_11.F.34_2340_202611060039",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796635518970,
+        "md5": "b5a68b547e212d9faf2adb59261951b3"
+      }
+    ]
+  },
+  "CPH2621:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496238,
+    "packages": [
+      {
+        "ota_version": "CPH2621_11.F.85_2850_202610312027",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1795503723262,
+        "md5": "c57e6cf9f53efd7dd32b6cd2b93b4a39"
+      }
+    ]
+  },
+  "CPH2645:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496239,
+    "packages": [
+      {
+        "ota_version": "CPH2645_11.F.57_2570_202609141925",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1791967529273,
+        "md5": "e14b0041b27009b22d236384ef0ddd81"
+      }
+    ]
+  },
+  "CPH2653:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496240,
+    "packages": [
+      {
+        "ota_version": "CPH2653_11.F.94_2940_202609141259",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1791801253186,
+        "md5": "d163fc51f9629c2f2ba6b6cc557a1f95"
+      }
+    ]
+  },
+  "CPH2663:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496241,
+    "packages": [
+      {
+        "ota_version": "CPH2663_11.F.18_2180_202611132025",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796974824143,
+        "md5": "44c5539eb7898facff28e2c39222f8cb"
+      }
+    ]
+  },
+  "CPH2709:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496242,
+    "packages": [
+      {
+        "ota_version": "CPH2709_11.C.25_1250_202610142245",
+        "android": "Android 16",
+        "security_patch": "2026-10-01",
+        "published": 1794969567311,
+        "md5": "b009144669546e8e07fe1db606dbec3e"
+      }
+    ]
+  },
+  "CPH2719:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496243,
+    "packages": [
+      {
+        "ota_version": "CPH2719_11.C.39_1390_202611111918",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1798077412563,
+        "md5": "9e9450af6b09cf1765ae22f701203aeb"
+      }
+    ]
+  },
+  "CPH2747:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496244,
+    "packages": [
+      {
+        "ota_version": "CPH2747_11.A.48_0480_202609111034",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1791942742450,
+        "md5": "0bbca58fb5e96afba8afcedf7dc8e771"
+      }
+    ]
+  },
+  "CPH2769:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496245,
+    "packages": [
+      {
+        "ota_version": "CPH2769_11.A.52_0520_202609111127",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1792054226426,
+        "md5": "4a2db16fc788b2a287e2fe069af46c53"
+      }
+    ]
+  },
+  "NE2213:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496246,
+    "packages": [
+      {
+        "ota_version": "NE2213_11.J.94_4940_202606122010",
+        "android": "Android 16",
+        "security_patch": "2026-06-01",
+        "published": 1784541721677,
+        "md5": "99740e725992488be490b2686c0bddc6"
+      }
+    ]
+  },
+  "OPD2203:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496247,
+    "packages": [
+      {
+        "ota_version": "OPD2203_11.H.10_3100_202611110934",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796288517150,
+        "md5": "286e688b28c4e2218ce8d9c11bf7b8bf"
+      }
+    ]
+  },
+  "OPD2403:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496248,
+    "packages": [
+      {
+        "ota_version": "OPD2403_11.F.33_2330_202611102228",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1795773362881,
+        "md5": "f5d02ceab982344a728b201550566d9a"
+      }
+    ]
+  },
+  "OPD2415:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496249,
+    "packages": [
+      {
+        "ota_version": "OPD2415_11.C.28_1280_202609120012",
+        "android": "Android 16",
+        "security_patch": "2026-09-01",
+        "published": 1791529255106,
+        "md5": "b4c760ac5af28253d8bf5e46eee61ae7"
+      }
+    ]
+  },
+  "OPD2504:EU": {
+    "state": "verified_update",
+    "last_status": "ok",
+    "checked_at": 1798496250,
+    "packages": [
+      {
+        "ota_version": "OPD2504_11.A.37_0370_202611111117",
+        "android": "Android 16",
+        "security_patch": "2026-11-01",
+        "published": 1796720416894,
+        "md5": "d040a061e9a5b0d68a705b0129a037fd"
+      }
+    ]
+  }
+}

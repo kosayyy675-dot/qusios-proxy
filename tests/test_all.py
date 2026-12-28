@@ -1,9 +1,9 @@
 import asyncio, os, sys, unittest
 from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-os.chdir(sys.path[0]); os.environ.update(RUN_BOT="0", ADMIN_ID="1")
+os.chdir(sys.path[0]); os.environ.update(RUN_BOT="0", ADMIN_ID="1", OTA_MIN_INTERVAL="0")
 import httpx, requests
-import app, bot, ota_fetch as of
+import app, bot, discovery, ota_fetch as of
 from oplus_ota.protocol import OtaError, Package
 
 def pkg(v, android="Android14"):
@@ -57,5 +57,18 @@ class T(unittest.TestCase):
         self.assertFalse(run(bot.is_sub(b, 2)))
         b.get_chat_member.side_effect = Exception
         self.assertFalse(run(bot.is_sub(b, 2)))
+
+    def test_registry_failure_is_not_unsupported(self):
+        with mock.patch.object(discovery, "REGISTRY", "/tmp/reg_test.json"):
+            if os.path.exists("/tmp/reg_test.json"): os.remove("/tmp/reg_test.json")
+            self.assertEqual(discovery.record("PGP110", "CN", "network_error")["state"], "inconclusive")
+            discovery.record("PGP110", "CN", "no_update")
+            self.assertEqual(discovery.record("PGP110", "CN", "server_error")["state"], "answered_no_offer")
+    def test_scan_stops_after_failures(self):
+        with mock.patch.object(discovery, "REGISTRY", "/tmp/reg_scan.json"), \
+             mock.patch.object(of, "check_chain", return_value=("network_error", [])) as q:
+            if os.path.exists("/tmp/reg_scan.json"): os.remove("/tmp/reg_scan.json")
+            run(discovery.scan(limit=30))
+            self.assertLessEqual(q.call_count, 6)
 
 unittest.main()

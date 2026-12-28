@@ -137,8 +137,14 @@ async def on_btn(u: Update, c: ContextTypes.DEFAULT_TYPE):
 async def on_msg(u: Update, c: ContextTypes.DEFAULT_TYPE):
     track_user(u.effective_user.id)
     m = await u.message.reply_text("Processing...")
-    code = await asyncio.to_thread(detect_model, u.message.text.strip())
+    txt = u.message.text.strip()
+    code = await asyncio.to_thread(detect_model, txt)
     if code != "NONE":
+        if len(txt.split()) > 1:
+            chk = await asyncio.to_thread(ask_gemini, f"User message: \"{txt}\". Extracted OPPO/Realme model code: {code}. Does the phone brand/name mentioned by the user contradict {code}? Reply ONLY with OK if valid/compatible, or a short 1-sentence warning in the user language explaining what phone {code} actually belongs to.")
+            if chk not in ("OK", "ERR", "NO_KEY") and not chk.upper().startswith("OK"):
+                await m.edit_text(f"⚠️ {chk}")
+                return
         await send_link(u.message.chat_id, c, code, m)
     else:
         ans = await asyncio.to_thread(ask_gemini, u.message.text.strip())

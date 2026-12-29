@@ -8,6 +8,7 @@ import time
 from urllib.parse import quote, urlparse, urljoin
 
 import requests
+import urllib3
 from flask import Flask, request, Response, stream_with_context, redirect
 
 app = Flask(__name__)
@@ -44,6 +45,34 @@ if os.environ.get("RUN_BOT", "1") == "1":
     threading.Thread(target=run_tg_bot, daemon=True).start()
 
 
+CHUNK = max(1, int(os.environ.get("DL_CHUNK_MB", "4"))) * 1024 * 1024
+
+
+class ProxyError(Exception):
+    def __init__(self, message, status):
+        super().__init__(message)
+        self.message, self.status = message, status
+
+
+def open_vendor(session, url, headers):
+    """GET with redirects followed only inside the allowed vendor domains."""
+    current = url
+    for _ in range(5):
+        response = session.get(current, headers=headers, stream=True, timeout=(15, 60), allow_redirects=False)
+        if response.status_code not in (301, 302, 303, 307, 308):
+            return response, current
+        location = response.headers.get("Location")
+        response.close()
+        if not location:
+            raise ProxyError("Invalid vendor redirect", 502)
+        current = urljoin(current, location)
+        if not allowed_url(current):
+            p = urlparse(current)  # show only scheme and host, never the signed query
+            print("Blocked redirect:", p.scheme, p.hostname, flush=True)
+            raise ProxyError(f"Redirect outside allowed OTA domains: {p.scheme}://{p.hostname}", 403)
+    raise ProxyError("Too many redirects", 502)
+
+
 @app.route("/")
 def home():
     return "qusiOS Direct OTA Proxy is Active!"
@@ -66,73 +95,111 @@ def download_proxy():
             return "Invalid proxy configuration", 500
         return redirect(worker + ("&" if "?" in worker else "?") + "url=" + quote(url, safe=""), code=302)
 
-    headers = {}
+    headers = {"Accept-Encoding": "identity"}
     if os.environ.get("OTA_CLIENT_HEADERS") == "1":
-        headers = {"userId": VENDOR_USER_ID, "User-Agent": USER_AGENT}
-    for header in ("Range", "If-Range"):
-        if request.headers.get(header):
-            headers[header] = request.headers[header]
-    # Ask the source for a byte range so it answers with exact size information.
-    client_range = "Range" in headers
-    headers.setdefault("Range", "bytes=0-")
-    headers["Accept-Encoding"] = "identity"
-    started = time.monotonic()
+        headers.update({"userId": VENDOR_USER_ID, "User-Agent": USER_AGENT})
 
-    # Follow only a small number of HTTPS redirects that remain on vendor CDN domains.
+    # Like a download manager: many short Range requests, one response to the client.
+    client_range = request.headers.get("Range", "")
+    wanted = re.fullmatch(r"bytes=(\d+)-(\d*)", client_range or "bytes=0-")
+    is_cn = "-cn." in (urlparse(url).hostname or "")
+    chunked = bool(wanted) and (is_cn or not client_range)
+    start = int(wanted[1]) if chunked else 0
+    stop = int(wanted[2]) if chunked and wanted[2] else None
+    if chunked and stop is not None and stop < start:
+        chunked, start, stop = False, 0, None
+
+    first_headers = dict(headers)
+    if chunked:
+        end = start + CHUNK - 1
+        first_headers["Range"] = f"bytes={start}-{end if stop is None else min(end, stop)}"
+    else:
+        for name in ("Range", "If-Range"):
+            if request.headers.get(name):
+                first_headers[name] = request.headers[name]
+
     session = requests.Session()
-    current = url
-    response = None
+    started = time.monotonic()
     try:
-        for _ in range(5):
-            response = session.get(current, headers=headers, stream=True, timeout=(15, 60), allow_redirects=False)
-            if response.status_code not in (301, 302, 303, 307, 308):
-                break
-            location = response.headers.get("Location")
-            response.close()
-            if not location:
-                return "Invalid vendor redirect", 502
-            current = urljoin(current, location)
-            if not allowed_url(current):
-                p = urlparse(current)  # show only scheme and host, never the signed query
-                print("Blocked redirect:", p.scheme, p.hostname, flush=True)
-                return f"Redirect outside allowed OTA domains: {p.scheme}://{p.hostname}", 403
-        else:
-            return "Too many redirects", 502
-
-        excluded = {"content-encoding", "transfer-encoding", "connection", "keep-alive", "proxy-authenticate",
-                    "proxy-authorization", "te", "trailers", "upgrade"}
-        out = [(k, v) for k, v in response.headers.items() if k.lower() not in excluded]
-        out.append(("Content-Disposition", 'attachment; filename="OTA_Update.zip"'))
-        status = response.status_code
-        whole = re.fullmatch(r"bytes 0-(\d+)/(\d+)", response.headers.get("Content-Range", ""))
-        # The client asked for the whole file: a 206 covering all of it is a plain 200.
-        if not client_range and status == 206 and whole and int(whole[1]) + 1 == int(whole[2]):
-            status = 200
-            out = [(k, v) for k, v in out if k.lower() not in ("content-range", "content-length")]
-            out.append(("Content-Length", whole[2]))
-        if status in (200, 206) and not any(k.lower() == "accept-ranges" for k, _ in out):
-            out.append(("Accept-Ranges", "bytes"))
-        print(f"dl {urlparse(current).hostname} status={response.status_code} "
-              f"wait={time.monotonic() - started:.1f}s", flush=True)
-        if request.method == "HEAD":
-            response.close()
-            return Response(status=status, headers=out)
-
-        def generate():
-            try:
-                for chunk in response.raw.stream(amt=1024 * 256, decode_content=False):
-                    if chunk:
-                        yield chunk
-            finally:
-                response.close()
-                session.close()
-
-        return Response(stream_with_context(generate()), status=status, headers=out, direct_passthrough=True)
+        response, final = open_vendor(session, url, first_headers)
+    except ProxyError as exc:
+        session.close()
+        return exc.message, exc.status
     except requests.RequestException:
-        if response is not None:
-            response.close()
         session.close()
         return "Vendor download request failed", 502
+    print(f"dl {urlparse(final).hostname} status={response.status_code} "
+          f"wait={time.monotonic() - started:.1f}s chunked={chunked}", flush=True)
+
+    excluded = {"content-encoding", "transfer-encoding", "connection", "keep-alive", "proxy-authenticate",
+                "proxy-authorization", "te", "trailers", "upgrade", "content-disposition"}
+    out = [(k, v) for k, v in response.headers.items() if k.lower() not in excluded]
+    out.append(("Content-Disposition", 'attachment; filename="OTA_Update.zip"'))
+    status = response.status_code
+
+    total = None
+    if chunked and status == 206:
+        got = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", response.headers.get("Content-Range", ""))
+        if not got or int(got[1]) != start:
+            response.close()
+            session.close()
+            return "Vendor returned an unexpected range", 502
+        total = int(got[3])
+        stop = total - 1 if stop is None else min(stop, total - 1)
+        out = [(k, v) for k, v in out if k.lower() not in ("content-range", "content-length", "accept-ranges")]
+        out += [("Content-Length", str(stop - start + 1)), ("Accept-Ranges", "bytes")]
+        if client_range:
+            out.append(("Content-Range", f"bytes {start}-{stop}/{total}"))
+        else:
+            status = 200
+
+    if request.method == "HEAD":
+        response.close()
+        session.close()
+        return Response(status=status, headers=out)
+
+    def plain():
+        try:
+            yield from response.raw.stream(amt=1024 * 256, decode_content=False)
+        finally:
+            response.close()
+            session.close()
+
+    def chunks():
+        current, position, failures = response, start, 0
+        try:
+            while position <= stop:
+                before = position
+                try:
+                    if current is None:
+                        h = dict(headers, Range=f"bytes={position}-{min(position + CHUNK - 1, stop)}")
+                        current, _ = open_vendor(session, url, h)
+                        expected = f"bytes {position}-"
+                        rng = current.headers.get("Content-Range", "")
+                        if current.status_code != 206 or not rng.startswith(expected) or not rng.endswith(f"/{total}"):
+                            raise ProxyError("unexpected chunk", 502)
+                    for piece in current.raw.stream(amt=1024 * 256, decode_content=False):
+                        piece = piece[:stop - position + 1]
+                        position += len(piece)
+                        if piece:
+                            yield piece
+                except (requests.RequestException, urllib3.exceptions.HTTPError, ProxyError) as exc:
+                    print(f"dl chunk at {position} failed: {type(exc).__name__}", flush=True)
+                finally:
+                    if current is not None:
+                        current.close()
+                    current = None
+                failures = 0 if position > before else failures + 1
+                if failures >= 3:
+                    # Abort so the browser sees an incomplete file and can resume it.
+                    raise IOError("vendor download stopped")
+                if failures:
+                    time.sleep(failures)
+        finally:
+            session.close()
+
+    body = chunks() if total is not None else plain()
+    return Response(stream_with_context(body), status=status, headers=out, direct_passthrough=True)
 
 
 if __name__ == "__main__":

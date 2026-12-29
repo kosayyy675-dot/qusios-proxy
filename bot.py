@@ -3,7 +3,7 @@ from ota_fetch import regions, package_name, base_code, supported_models, androi
 import discovery
 from live_ota import fetch_live_ota_status
 import os, json, re, asyncio, requests, datetime
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, filters, ContextTypes
 
@@ -332,6 +332,13 @@ QUERY_HELP = ("🔧 استعلام يدوي (أي هاتف):\n\nبدون رقم 
               "مثال الصيغة:\n/query CPH0000 GLO CPH0000_11.F.00_0000_000000000000\n\n"
               "انسخ OTA Version من معلومات هاتفك. المناطق: CN, GLO, EU, IN وغيرها.")
 
+def dl_link(url):
+    """Chinese CDN links (-cn.) go straight to the phone; others pass through /dl."""
+    if "-cn." in (urlparse(url).hostname or ""):
+        return url
+    base = os.environ.get("PUBLIC_BASE_URL", "https://qusios-proxy.onrender.com").rstrip("/")
+    return base + "/dl?url=" + quote(url, safe="")
+
 async def query_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
     track_user(u.effective_user.id)
     if not await check_sub(c.bot, u.effective_user.id):
@@ -354,7 +361,7 @@ async def query_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
         await m.edit_text(STATUS_TEXT.get(status, STATUS_TEXT["server_error"]))
         return
     base = os.environ.get("PUBLIC_BASE_URL", "https://qusios-proxy.onrender.com").rstrip("/")
-    kb = InlineKeyboardMarkup([[InlineKeyboardButton("⬇️ تحميل", url=base + "/dl?url=" + quote(p.url, safe=""))], [MENU]])
+    kb = InlineKeyboardMarkup([[InlineKeyboardButton("⬇️ تحميل", url=dl_link(p.url))], [MENU]])
     await m.edit_text(f"📦 {model} - {reg}\n{p.version}\nBuild: {p.ota_version}\n{p.android}\n"
                       f"Security patch: {p.security_patch}\nالحجم: {p.size / 2**30:.2f} GB\nMD5: {p.md5}", reply_markup=kb)
 
@@ -383,7 +390,7 @@ async def scan_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
     lines, rows = [f"📦 {model} - {reg}\nمن الأقدم إلى الأحدث:"], []
     for i, p in enumerate(found, 1):
         lines.append(f"\n{i}. {p.version}\n{p.android} | {p.size / 2**30:.2f} GB | patch {p.security_patch}")
-        rows.append([InlineKeyboardButton(f"⬇️ {i}. {p.version[:40]}", url=base + "/dl?url=" + quote(p.url, safe=""))])
+        rows.append([InlineKeyboardButton(f"⬇️ {i}. {p.version[:40]}", url=dl_link(p.url))])
     lines.append("\nهذه آخر حزمة كاملة لكل فرع، وليست كل التحديثات الصغيرة. لا تثبت إصدارا أقدم من إصدارك.")
     await m.edit_text("\n".join(lines), reply_markup=InlineKeyboardMarkup(rows + [[MENU]]))
 
@@ -415,7 +422,7 @@ async def send_link(msg, code, reg, current, live=None, status="no_update", buil
             if item.get("md5"):
                 details.append(f"\n   MD5: {item['md5']}")
             proxy_base = os.environ.get("PUBLIC_BASE_URL", "https://qusios-proxy.onrender.com").rstrip("/")
-            url = proxy_base + "/dl?url=" + quote(item["url"], safe="")
+            url = dl_link(item["url"])
             short_version = str(version)[:28]
             label = f"خطوة {index}" if len(live) > 1 else "التحديث المتاح"
             rows.append([InlineKeyboardButton(f"⬇️ {label}: {short_version}", url=url)])

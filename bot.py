@@ -391,7 +391,7 @@ async def scan_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
     for i, p in enumerate(found, 1):
         lines.append(f"\n{i}. {p.version}\n{p.android} | {p.size / 2**30:.2f} GB | patch {p.security_patch}")
         rows.append([InlineKeyboardButton(f"⬇️ {i}. {p.version[:40]}", url=dl_link(p.url))])
-    lines.append("\nهذه آخر حزمة كاملة لكل فرع، وليست كل التحديثات الصغيرة. لا تثبت إصدارا أقدم من إصدارك.")
+    lines.append("\nهذه آخر حزمة كاملة لكل فرع، وليست كل التحديثات الصغيرة. لا تثبت إصدارا أقدم من إصدارك.\n🇨🇳 للنسخ الصينية (CN): انسخ رابط الزر والصقه في ADM أو 1DM ليبدأ التحميل بأقصى سرعة (المتصفح يعرض 403).\n")
     await m.edit_text("\n".join(lines), reply_markup=InlineKeyboardMarkup(rows + [[MENU]]))
 
 async def send_link(msg, code, reg, current, live=None, status="no_update", build=None):

@@ -83,6 +83,37 @@ def health():
     return {"status": "ok", "service": "qusiOS OTA proxy"}, 200
 
 
+_FRESH: dict = {}
+_FRESH_LOCK = threading.Lock()
+
+
+def fresh_packages(model, region):
+    """Ask the vendor at click time, so a shared link never carries an expired URL."""
+    from ota_fetch import scan_branches
+    with _FRESH_LOCK:  # one scan at a time protects the vendor from floods
+        hit = _FRESH.get((model, region))
+        if hit and time.monotonic() - hit[0] < 300:
+            return hit[1]
+        status, found = scan_branches(model, region)
+        if status == "ok":
+            if len(_FRESH) >= 200:
+                _FRESH.clear()
+            _FRESH[(model, region)] = (time.monotonic(), found)
+        return found
+
+
+@app.route("/get/<model>/<region>/<int:android>")
+def get_fresh(model, region, android):
+    model, region = model.upper(), region.upper()
+    if not re.fullmatch(r"[A-Z0-9]{5,12}", model) or not re.fullmatch(r"[A-Z]{2,4}", region):
+        return "Bad model or region", 400
+    matches = [p for p in fresh_packages(model, region)
+               if re.sub(r"\D", "", str(p.android)) == str(android)]
+    if not matches:
+        return "No package offered by the vendor right now", 404
+    return redirect("/dl?url=" + quote(matches[-1].url, safe=""))
+
+
 @app.route("/dl", methods=["GET", "HEAD"])
 def download_proxy():
     url = request.args.get("url", "", type=str)

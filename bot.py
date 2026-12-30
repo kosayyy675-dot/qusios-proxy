@@ -332,6 +332,14 @@ QUERY_HELP = ("🔧 استعلام يدوي (أي هاتف):\n\nبدون رقم 
               "مثال الصيغة:\n/query CPH0000 GLO CPH0000_11.F.00_0000_000000000000\n\n"
               "انسخ OTA Version من معلومات هاتفك. المناطق: CN, GLO, EU, IN وغيرها.")
 
+def fresh_link(model, region, package):
+    """Permanent button link: the server fetches a new signed URL on every click."""
+    base = os.environ.get("PUBLIC_BASE_URL", "https://qusios-proxy.onrender.com").rstrip("/")
+    android = re.sub(r"\D", "", str(package.android))
+    if not android:
+        return base + "/dl?url=" + quote(package.url, safe="")
+    return f"{base}/get/{model}/{region}/{android}"
+
 async def query_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
     track_user(u.effective_user.id)
     if not await check_sub(c.bot, u.effective_user.id):
@@ -383,7 +391,7 @@ async def scan_cmd(u: Update, c: ContextTypes.DEFAULT_TYPE):
     lines, rows = [f"📦 {model} - {reg}\nمن الأقدم إلى الأحدث:"], []
     for i, p in enumerate(found, 1):
         lines.append(f"\n{i}. {p.version}\n{p.android} | {p.size / 2**30:.2f} GB | patch {p.security_patch}")
-        rows.append([InlineKeyboardButton(f"⬇️ {i}. {p.version[:40]}", url=base + "/dl?url=" + quote(p.url, safe=""))])
+        rows.append([InlineKeyboardButton(f"⬇️ {i}. {p.version[:40]}", url=fresh_link(model, reg, p))])
     lines.append("\nهذه آخر حزمة كاملة لكل فرع، وليست كل التحديثات الصغيرة. لا تثبت إصدارا أقدم من إصدارك.")
     await m.edit_text("\n".join(lines), reply_markup=InlineKeyboardMarkup(rows + [[MENU]]))
 
